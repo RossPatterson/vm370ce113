@@ -1,0 +1,11 @@
+EMIT                                                      CMS Transient command
+ 
+Use the EMIT command to display a line of text at the terminal.  Unlike the
+&TYPE statement in EXEC, the words passed to the EMIT command are not truncated
+at 8 characters, and multiple blanks between lines are preserved.
++----------+------------------------------------------------------------------+
+| EMIT     | text...                                                          |
++----------+------------------------------------------------------------------+
+where:
+ 
+text     is the line of text to be displayed at the terminal.

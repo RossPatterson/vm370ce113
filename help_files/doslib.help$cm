@@ -1,0 +1,71 @@
+DOSLIB                                                    CMS User Area command
+                                                                               
+   Use the DOSLIB command to delete, compact, or list information about the    
+   executable phases in a CMS/DOS phase  library.  The format of the DOSLIB    
+   command is:                                                                 
++----------+------------------------------------------------------------------+
+| DOSLIB   | DEL libname phasename1 [...phasenamen]                           |
+|          | COMP libname                                                     |
+|          | MAP libname [(options...[)]]                                     |
+|          | options:                                                         |
+|          |    TERM     DISK     PRINT                                       |
++----------+------------------------------------------------------------------+
+   where:                                                                      
+                                                                               
+   DEL       deletes phases from  a CMS/DOS phase library.   The library is    
+             not erased when the last phase is deleted from the library.       
+                                                                               
+   COMP      compacts a CMS/DOS phase library.                                 
+                                                                               
+   MAP       lists  certain  information  about the  phases  of  a  DOSLIB.    
+             Available  information  provided  is  phase  name,  size,  and    
+             relative location in the library.                                 
+                                                                               
+   libname   is the filename of a CMS/DOS phase library.  The filetype must    
+             be DOSLIB.                                                        
+                                                                               
+   phasename1...phasenamen                                                     
+             is the name  of one or more  phases that exist in  the CMS/DOS    
+             phase library.                                                    
+                                                                               
+     MAP Options: The following options specify  the output device for the     
+     MAP function.  If  more than one option is specified,  only the first     
+     option is used.                                                           
+                                                                               
+     TERM   displays the MAP output at the terminal.                           
+                                                                               
+     DISK   writes  the MAP  output  to  a CMS  disk  file  with the  file     
+            identifier of  'libname MAP  A5'.  If  a file  with that  name     
+            already exists, the old file is erased.                            
+                                                                               
+     PRINT  spools the MAP output to the virtual printer.                      
+ 
+Usage Notes:                                                                   
+                                                                               
+   1.  The CMS/DOS environment  does not have to be active  when you issue     
+       the DOSLIB command.                                                     
+                                                                               
+   2.  Phases may only be added to a DOSLIB by the CMS/DOS linkage editor,     
+       as a result of the DOSLKED command.                                     
+                                                                               
+   3.  In order to fetch a program phase  from a DOSLIB for execution, you     
+       must issue the GLOBAL command to  identify the DOSLIB. When a FETCH     
+       command or  dynamic fetch  from a  program is  issued, all  current     
+       DOSLIBs are searched for the specified phases.                          
+                                                                               
+   4.  If DOSLIBs  are very large,  or there are  many of them  to search,     
+       program execution  is slowed down  accordingly. To  avoid excessive     
+       execution times,  you should keep your  DOSLIBs small, and  issue a     
+       GLOBAL command specifying only those libraries that you need.           
+                                                                               
+                                                                               
+Responses:                                                                     
+                                                                               
+   When  you use  the  TERM option  on  the DOSLIB  MAP  command line, the     
+   following is displayed:                                                     
+                                                                               
+        PHASE     INDEX  BLOCKS                                                
+        name1     loc    size                                                  
+          .        .       .                                                   
+          .        .       .                                                   
+          .        .       .                                                   

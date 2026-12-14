@@ -1,0 +1,10 @@
+&END STATEMENT                                                   EXEC statement 
+                                                                                
+Use the &END control statement to terminate a list of one or more lines that    
+began with an &BEGEMSG, &BEGPUNCH, &BEGSTACK, or &BEGTYPE control statement.    
+The format of the &END control statement is:                                    
++-----------+-----------------------------------------------------------------+ 
+| &END      |                                                                 | 
++-----------+-----------------------------------------------------------------+ 
+                                                                                
+The word "&END" must be entered beginning in column 1.                          

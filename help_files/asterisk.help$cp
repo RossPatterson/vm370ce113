@@ -1,0 +1,9 @@
+*                                                      CP Privilege Class:  Any
+ 
+Use the asterisk (*) to annotate the terminal console sheet or terminal display
+screen data with a comment.  This commentary also appears in the virtual
+console spool file (if the console spooling function is invoked for the virtual
+machine).  The format of the * command is:
++----------+------------------------------------------------------------------+
+| *        | any comment...                                                   |
++----------+------------------------------------------------------------------+

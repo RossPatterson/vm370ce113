@@ -1,0 +1,11 @@
+SET                                                       CMS Transient command 
+                                                                                
++----------+------------------------------------------------------------------+ 
+|          |                                                                  | 
+| SET      | NONSHARE CMSDOS|CMSVSAM|CMSAMS|CMSSEG                            | 
+|          |                                                                  | 
++----------+------------------------------------------------------------------+ 
+                                                                                
+NONSHARE CMSDOS | CMSVSAM | CMSAMS | CMSSEG                                     
+         specifies that you want your own nonshared copy of a normally shared   
+         named system.                                                          

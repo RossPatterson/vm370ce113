@@ -1,0 +1,37 @@
+FSWRITE                                           REXX Function Package Routine
+ 
+Use the FSWRITE external subroutine to cause a data stream to be constructed
+and sent to the screen.
+ 
+The FSWRITE external subroutine does not return data to the caller as an
+external function would do, so the CALL instruction of REXX must be used:
+ 
++-----------------------------------------------------------------------------+
+| CALL FSWRITE attribute                                                      |
++-----------------------------------------------------------------------------+
+ 
+where "attribute" is the  sum of one or more of  the "general screen attribute"
+values set by  FSVARS on initialization; if none of  the attributes are wanted,
+either omit the argument or specify 0
+ 
+For  information  on  initializing  the  REXX  full-screen  interface  function
+package, enter---> HELP REXXEXT FSVARS
+ 
+If  FSRESET has  been called  since the  last call  to FSWRITE,  the screen  is
+erased prior  to sending  the data  stream. Otherwise,  only those  data fields
+that have been created since the last FSWRITE are transmitted.
+ 
+If  you  plan to  reuse  fields  on  successive  writes and  reads,  specifying
+RESET_MDT  will improve  response time  by  insuring that  modified fields  are
+copied back to REXX variables only once.
+ 
+You must  specify UNLOCK  as one of  the attributes to  reset the  keyboard and
+allow input. Otherwise, the  keyboard will still be locked, and  no data may be
+entered.
+ 
+If UNLOCK  is specified, FSWRITE waits  for input after the  screen is written.
+For  information  on  the  information  returned as  a  result  of  this  wait,
+enter---> HELP REXXEXT FSEWRITE
+ 
+For general  information on  the REXX  full-screen interface  function package,
+enter---> HELP REXXEXT FULLSCRE

@@ -1,0 +1,40 @@
+STATUS                                            REXX Function Package Routine
+ 
+Use the  STATUS external function  of REXX to  fetch "status" information  on a
+file  (i.e.,   filename,  filetype,  filemode,   record-format,  record-length,
+record-count, last-written-date, and last-written-time).
+ 
+STATUS  can  be  used  as  either   an  external  subroutine  (using  the  CALL
+instruction)  or  an  external  function  (using  it to  set  the  value  of  a
+variable):
+ 
++-----------------------------------------------------------------------------+
+| CALL STATUS fileid                                                          |
+|          or                                                                 |
+| var=status(fileid)                                                          |
++-----------------------------------------------------------------------------+
+ 
+where:
+ 
+fileid is  the filename, filetype,  and filemode  of the target  file; asterisk
+      may be specified for any filemode  element to fetch status information on
+      the first file found that matches the rest of the specified fileid
+ 
+If STATUS is used  in the "CALL" form, then the  variable "RESULT" will contain
+the file  status information; if  used in  the form "var=STATUS(...)"  then the
+specified  variable  ("var"  in  this   case)  will  contain  the  file  status
+information. If the  specified file was not found, then  the status information
+will NOT include anything beyond the fileid.
+ 
+If  STATUS is  used in  the "CALL"  form, on  return from  the STATUS  external
+function, the variable RC will contain:
+ 
+ReturnCode  Meaning
+     0      normal completion
+    20      fileid contains an unacceptable character
+    28      the specified file does not exist
+   100      no fileid specified
+   101      unacceptable fileid specified
+ 
+Any other return code is usually accompanied  by an error message issued by CMS
+to explain the problem.

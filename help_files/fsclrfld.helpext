@@ -1,0 +1,29 @@
+FSCLRFLD                                          REXX Function Package Routine
+ 
+Use  the FSCLRFLD  external subroutine  to drop  or reset  a screen  data field
+previously created by a call to FSDATA
+ 
+The  FSCLRFLD external  subroutine does  not return  data to  the caller  as an
+external function would do, so the CALL instruction of REXX must be used:
+ 
++-----------------------------------------------------------------------------+
+| CALL FSCLRFLD varname,action                                                |
++-----------------------------------------------------------------------------+
+ 
+where:
+ 
+varname  is  the name  given to  the  field by  the "varname"  argument of  the
+         FSDATA subroutine when the field was created
+ 
+action   is either "CLEAR" if you just  want the field contents reset to nulls,
+         or "DROP"  if you want the  field deleted entirely; either  "CLEAR" or
+         "DROP" may  be abbreviated to as  little as one character,  and may be
+         in either upper or lower case
+ 
+For  information  on  initializing  the  REXX  full-screen  interface  function
+package, enter---> HELP REXXEXT FSVARS
+ 
+For information on defining a field, enter---> HELP REXXEXT FSDATA
+ 
+For general  information on  the REXX  full-screen interface  function package,
+enter---> HELP REXXEXT FULLSCRE

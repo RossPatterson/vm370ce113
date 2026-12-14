@@ -1,0 +1,12 @@
++----------+------------------------------------------------------------------+ 
+| SET      | RUN       ON|OFF                                                 | 
++----------+------------------------------------------------------------------+ 
+RUN ON | OFF                                                                    
+         controls whether the virtual machine stops when the attention key is   
+         pressed.  ON allows you to activate the attention key (causing a read  
+         of a CP command) without stopping your virtual machine.  When the CP   
+         command is entered, it is immediately executed and the virtual machine 
+         resumes execution.  OFF places the virtual machine in the normal CP    
+         environment, so that when  the attention key is pressed, the virtual   
+         machine stops.  When you log on VM/370, RUN is set off.                
+                                                                                

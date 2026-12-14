@@ -1,0 +1,53 @@
+FSVARS                                            REXX Function Package Routine
+ 
+Use the FSVARS external subroutine to initialize the REXX full-screen
+interface function package and create REXX variables to ease use of the
+package.
+ 
+The FSVARS external subroutine does not return data to the caller as an
+external function would do, so the CALL instruction of REXX must be used:
+ 
++-----------------------------------------------------------------------------+
+| CALL FSVARS                                                                 |
++-----------------------------------------------------------------------------+
+ 
+(FSVARS takes no arguments.)
+ 
+The screen is erased  immediately.
+ 
+The FSVARS  external subroutine sets  a series of  REXX variables which  may be
+used when specifying arguments to other full-screen functions.
+ 
+The following variables are set for extended highlighting attributes:
+       REVVIDEO - reverse video field attribute
+          BLINK - blinking character field attribute
+      UNDERLINE - underline field attribute
+         NORMAL - none of the above will be set
+ 
+The following variables are set for extended color attributes:
+      RED           BLUE                GREEN
+      PINK          YELLOW              TURQUOISE
+      WHITE
+ 
+The following variables are set for general field attributes:
+        PROTECT - the field cannot be modified
+      AUTO_SKIP - the cursor will automatically skip the field
+      HIGHLIGHT - high-intensity display
+           DARK - data in the field is not displayed
+       MODIFIED - the field is marked as modified
+ 
+The following variables are set for general screen control:
+          ALARM - ring the bell on the terminal
+         UNLOCK - unlock the keyboard and wait for input
+      RESET_MDT - reset all modified fields to unmodified
+ 
+In addition, the following variables are set:
+           ROWS - the number of rows on the screen
+        COLUMNS - the number of columns on the screen
+ 
+FSVARS also  establishes a  screen interrupt handler.  For this  reason, FSVARS
+must be  called prior  to using  any of  the full  screen functions  other than
+FSCLEAR.
+ 
+For general  information on  the REXX  full-screen interface  function package,
+enter---> HELP REXXEXT FULLSCRE

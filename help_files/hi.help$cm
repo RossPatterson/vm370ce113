@@ -1,0 +1,13 @@
+HI                                                        CMS Immediate command
+ 
+Use the HI (Halt Interpretor) Immediate command to stop the execution of a
+REXX program.  The format of the HI command is:
++----------+------------------------------------------------------------------+
+| HI       |                                                                  |
++----------+------------------------------------------------------------------+
+ 
+You can issue an Immediate command only after causing an attention interrupt by
+pressing the Attention key (or its equivalent).  The command is processed as
+soon as it is entered.  It is also executed immediately when stacked in an EXEC
+procedure.  Any program execution in progress is suspended until the Immediate
+command is processed.

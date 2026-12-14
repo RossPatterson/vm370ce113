@@ -1,0 +1,15 @@
+M0037V01MONITOR-- VM/370 contains much timing and performance information that  
+is  essentially inaccessible.  It is contained in the PSA, in VMBLOKS, and      
+various  other fields throughout VM that can only be displayed with the DCP or  
+DMCP  commands.  This monitor, which runs in its own virtual machine, samples   
+many of these fields every thirty seconds, and produces comprehensive reports on
+system and user activity.  All files necessary to run and modify  the monitor   
+are provided.  Document file MONDOC LISTING should be printed  on a printer with
+lower case characters, or one whose lower case characters  are folded into upper
+case characters, or using the UPCASE option on the  print command.  This is     
+verion 2.0A of the monitor.  It can be fully   controlled remotely, and can     
+create a history tape of performance data.  It  supports the standard, MITRE and
+BSEPP/SEPP schedulers.  It supports VM Release  6.  The document includes a     
+performance questionnaire for the SHARE VM  Performance Committee.  Formerly    
+M1153V00 on Release 5.--Gabe Goldberg,  The MITRE Corporation, McLean, Virginia,
+March 6, 1981.                                                                  

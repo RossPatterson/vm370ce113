@@ -1,0 +1,22 @@
+BOTTOM                                                      CMS EDIT subcommand
+ 
+Use the BOTTOM subcommand to make the last line of the file the new current
+line.  The format of the BOTTOM subcommand is:
++----------+------------------------------------------------------------------+
+| Bottom   |                                                                  |
++----------+------------------------------------------------------------------+
+ 
+Usage Note:                                                                     
+                                                                                
+Use the BOTTOM subcommand followed by the INPUT subcommand to begin entering    
+new lines at the end of a file.                                                 
+                                                                                
+Responses:                                                                      
+                                                                                
+When verification is on, the last line in the file is displayed.                
+                                                                                
+Display Mode Considerations                                                     
+                                                                                
+If the BOTTOM subcommand is issued at a 3270 display terminal in display mode,  
+EOF: is displayed on the line following the current line, preceded by the last  
+records of the file; the rest of the screen's output area is blank.             

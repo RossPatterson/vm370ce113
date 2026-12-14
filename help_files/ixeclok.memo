@@ -1,0 +1,45 @@
+PURPOSE:
+     IXECLOK READS THE CP VIRTUAL TIMER AND RETURNS THE DATE, TIME OF
+     DAY, ELAPSED VIRTUAL AND TOTAL TIME.
+ 
+CALLING SEQUENCE:
+ 
+     CALL IXECLOK(CLOCK)
+ 
+      WHERE  CLOCK IS A PLI STRUCTURE IN THE FORM ILLUSTRATED BELOW:
+        DCL 1 CLOCK,
+            2 DATE CHAR(8),      /* DATE IN FORM 01/21/69  */
+            2 TIME CHAR(8)       /* T-O-D IN FORM 21.14.34 */
+            2 VTIME FIXED BIN(31,0),
+                          /* ELAPSED VIRTUAL TIME IN TIMER UNITS */
+            2 TTIME FIXED BIN(31,0);
+                          /* ELAPSED TOTAL CPU TIME IN TIMER UNITS */
+ 
+     DATE AND TIME CONTAIN ACTUAL SLASHES (/) AND PERIODS (.) AS
+     ILLUSTRATED IN THE EXAMPLES ABOVE.  THE PLI "SUBSTR" FUNCTION CAN
+     BE USED TO REARRANGE THE DATE AND TIME AND/OR REMOVE THE PUNCUATION.
+ 
+     VTIME AND TTIME ARE BINARY INTEGERS. THEY REPRESENT ELAPSED TIME
+     CHARGED FOR TOTAL CPU USAGE RUNNING UNDER PROBLEM STATE (VIRTUAL TIME)
+     AND ELAPSED TIME CHARGED FOR TOTAL CPU USAGE (TOTAL TIME).  TO CONVERT
+     FROM TIMER UNITS TO HUNDRETHS OF SECONDS, DIVIDE BY 768 OR X'300'.
+     BOTH TIMES ARE INCREASING NUMBERS, WHEREAS THE NORMAL 360 TIMER DECREASES.
+ 
+EXAMPLE:
+ 
+ TESTCLK: PROC OPTIONS(MAIN);                                           CLO00010
+   DCL IXECLOK ENTRY(1, 2 CHAR(8), 2 CHAR(8), 2 FIXED BIN(31,0),        CLO00020
+                                    2 FIXED BIN(31,0));                 CLO00030
+   DCL 1 CLOCK STATIC,                                                  CLO00040
+       2 DATE CHAR(8),                                                  CLO00050
+       2 TOD  CHAR(8),                                                  CLO00060
+       2 VTIME FIXED BIN(31,0),                                         CLO00070
+       2 TTIME FIXED BIN(31,0);                                         CLO00080
+                                                                        CLO00090
+ LOOP: DISPLAY('BEFORE CLOCK');                                         CLO00100
+       CALL IXECLOK(CLOCK);                                             CLO00110
+       DISPLAY('AFTER CLOCK');                                          CLO00120
+       DISPLAY (DATE); DISPLAY(TOD);                                    CLO00130
+       DISPLAY(VTIME); DISPLAY(TTIME);                                  CLO00140
+                                                                        CLO00150
+ END;                                                                   CLO00160

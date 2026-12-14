@@ -1,0 +1,169 @@
+DOSLKED                                                   CMS User Area command
+                                                                               
+   Use the  DOSLKED command  in CMS/DOS  to link-edit  TEXT files  from CMS    
+   disks  or  object modules  from  DOS/VS  private or  system  relocatable    
+   libraries  and place  them in  executable form  in a  CMS phase  library    
+   (DOSLIB).                                                                   
+                                                                               
+   The format of the DOSLKED command is:                                       
++----------+------------------------------------------------------------------+
+| DOSLKED  | fn [libname|fn] [)options...[)]]                                 |
+|          |                                                                  |
+|          | options:                                                         |
+|          |    DISK    PRINT    TERM                                         |
++----------+------------------------------------------------------------------+
+   where:                                                                      
+                                                                               
+   fn        specifies  the  name  of  the source  file  or  module  to  be    
+             link-edited.  CMS searches for:                                   
+                                                                               
+              1.  A CMS file with a filetype of DOSLNK.                        
+              2.  A module in a private relocatable library (if IJSYSRL has    
+                  been defined).                                               
+              3.  A CMS file with a filetype of TEXT.                          
+              4.  A module in the system relocatable library (if a mode was    
+                  specified on the SET DOS ON command line).                   
+                                                                               
+   libname   designates the name of the  DOSLIB where the link-edited phase    
+             is to be  written. The filetype is DOSLIB.  If  libname is not    
+             specified,  the default  is fn.   The output  filemode of  the    
+             DOSLIB is determined as follows:                                  
+                                                                               
+             *  If  libname  DOSLIB  exists  on  a  read/write  disk,  that    
+                filemode is used and the output is appended to it.             
+                                                                               
+             *  If fn DOSLNK exists on a read/write disk, libname DOSLIB is    
+                written to that disk.                                          
+                                                                               
+             *  If  fn  DOSLNK  exists  on   a  read-only  extension  of  a    
+                read/write disk,  libname DOSLIB is  written to  the parent    
+                disk.                                                          
+                                                                               
+             *  If none  of the above apply,  libname DOSLIB is  written to    
+                your A-disk.                                                   
+                                                                               
+   Options: Only one of the following options should  be specified. If more    
+     than one is specified, only the first one is used.                        
+                                                                               
+     DISK    writes the DOS/VS  linkage editor map produced  by the DOSLKED    
+             command on your A-disk into a file with the filename of fn and    
+             a filetype of MAP. This is the default option.                    
+                                                                               
+     PRINT   spools the linkage editor map to the virtual printer.             
+                                                                               
+     TERM    displays the linkage editor map at your terminal.                 
+                                                                               
+     Note: All error messages  are sent to the terminal as  well as to the     
+     specified device.                                                         
+ 
+Usage Notes:                                                                   
+                                                                               
+   1. You can  create a  CMS file with  a filetype  of DOSLNK  to contain      
+      DOS/VS linkage editor control statements,  and optionally, CMS text      
+      files.                                                                   
+                                                                               
+   2. If  you want  to  link-edit a  module  from  a private  relocatable      
+      library,  you must  issue an  ASSGN  command for  the logical  unit      
+      SYSRLB  and enter  a  DLBL command  using a  ddname  of IJSYSRL  to      
+      identify the library:                                                    
+                                                                               
+           assgn sysrlb c                                                      
+           dlbl ijsysrl c dsn reloc lib (sysrlb                                
+                                                                               
+      If you have defined a private  relocatable library, but do not want      
+      it to be searched, enter                                                 
+                                                                               
+           assgn sysrlb ign                                                    
+                                                                               
+      to temporarily bypass it.                                                
+                                                                               
+   3. CMS TEXT files  may also contain linkage  editor control statements      
+      INCLUDE, PHASE, and  ENTRY. The ACTION statement is  ignored when a      
+      TEXT file is link-edited.                                                
+                                                                               
+   4. To access modules  on the DOS/VS system residence  volume, you must      
+      have specified the  mode letter of the system residence  on the SET      
+      DOS ON command line:                                                     
+                                                                               
+           set dos on z                                                        
+                                                                               
+   5. The  search order  that CMS  uses to  locate object  modules to  be      
+      link-edited is:                                                          
+                                                                               
+      a. The specified  object module on  the DOS/VS  private relocatable      
+         library, if one is available.                                         
+                                                                               
+      b. CMS disks  for a  file with  the specified  filename and  with a      
+         filetype of TEXT.                                                     
+                                                                               
+      c. The specified  object module  on the  DOS/VS system  relocatable      
+         library, if it is available.                                          
+                                                                               
+   6. When a phase is  added to an existing DOSLIB, it  is always written      
+      at the end of  the library. If a phase that is  being added has the      
+      same name as an existing phase,  the DOSLIB directory is updated to      
+      point to the new phase. The old  phase is not deleted, however; you      
+      should issue  the DOSLIB command with  the COMP option  to compress      
+      the space.                                                               
+                                                                               
+      If you  run out of  space in a DOSLIB  while you are  executing the      
+      DOSLKED command, you should reissue  the DOSLKED command specifying      
+      a different  DOSLIB, or  compress the  DOSLIB before  attempting to      
+      reissue the DOSLKED command.                                             
+                                                                               
+                                                                               
+   LINKAGE EDITOR CONTROL STATEMENTS: The CMS/DOS linkage editor recognizes    
+   and supports the DOS/VS linkage editor control statements ACTION, PHASE,    
+   ENTRY, and  INCLUDE. These  control statements  are described  in DOS/VS    
+   System Control Statements.  The CMS/DOS linkage editor ignores:             
+                                                                               
+   * The SVA operand of the PHASE statement.                                   
+   * The F+address form for specifying origin on the PHASE statement.          
+   * The BG, Fl, F2, F3, or F4 operands of the ACTION statement.               
+                                                                               
+   The S-form of  specifying the origin on the  PHASE statement corresponds    
+   to the  CMS user  area under CMS/DOS.  If a  default PHASE  statement is    
+   required, the origin is  assumed to be S. The PBDY  operand of the PHASE    
+   statement indicates that the phase is  link-edited on a 4K page boundary    
+   under CMS/DOS as opposed to a 2K page boundary for DOS/VS.                  
+                                                                               
+      In  DOS/VS,  an ACTION  CLEAR  control  statement clears  the  unused    
+   portion of the core  image library to binary zeros.  In  DOS/VS the core    
+   image library has a defined size, while in CMS/DOS the CMS phase library    
+   varies in size, depending on the number of phases cataloged.  Therefore,    
+   in CMS/DOS an ACTION CLEAR control  statement clears the current buffers    
+   to binary  zeros before  loading them; CMS/DOS  cannot clear  the entire    
+   unused portion of  the CMS phase library because that  portion varies as    
+   phases are added to and deleted from  the CMS phase library.  In CMS/DOS    
+   if you want your  phases cleared you must issue an  ACTION CLEAR control    
+   statement each time you add a phase to the CMS phase library.               
+                                                                               
+                                                                               
+   LINKAGE EDITOR CARD TYPES:  The input to the linkage  editor can consist    
+   of six  card types, produced by  a language translator or  a programmer.    
+   These cards appear in the following order:                                  
+                                                                               
+        Card Type      Definition                                              
+         ESD           External-symbol dictionary                              
+         SYM           Ignored by linkage editor                               
+         TXT           Text                                                    
+         RLD           Relocation list dictionary                              
+         REP           Replacement of text made by the programmer              
+         END           End of module                                           
+                                                                               
+     CMS/DOS supports these six card types  in the same manner that DOS/VS     
+   does.  These card  types are  described  in the  DOS/VS System  Control     
+   Statements.                                                                 
+                                                                               
+                                                                               
+Responses:                                                                     
+                                                                               
+   When you use the TERM option of the DOSLKED command, the linkage editor     
+   map is displayed at the terminal.                                           
+                                                                               
+   2101I INVALID OPERATION IN CONTROL STATEMENT                                
+                                                                               
+        This message  indicates that  a blank card  was encountered in the     
+        process of  link-editing a relocatable  module.  This message also     
+        appears  in  the  MAP  file.   The invalid  card  is  ignored  and     
+        processing continues.                                                  

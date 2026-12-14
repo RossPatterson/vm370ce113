@@ -1,0 +1,7 @@
++----------+------------------------------------------------------------------+ 
+| SET      | STBypass  ON|OFF                                                 | 
++----------+------------------------------------------------------------------+ 
+STBypass VR | OFF                                                               
+         controls whether CP shadow page table maintenance bypass is enabled or 
+         not.  If set to VR, bypass is enabled.  If set to OFF, it is disabled. 
+                                                                                

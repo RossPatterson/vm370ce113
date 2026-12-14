@@ -1,0 +1,11 @@
+SET                                                       CMS Transient command 
+                                                                                
++----------+------------------------------------------------------------------+ 
+|          |                                                                  | 
+| SET      | PROTECT ON|OFF                                                   | 
+|          |                                                                  | 
++----------+------------------------------------------------------------------+ 
+                                                                                
+PROTECT ON | OFF                                                                
+         specifies whether or not the CMS nucleus is protected against writing  
+         in its storage area.  ON turns protection on; OFF turns it off.        

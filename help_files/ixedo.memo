@@ -1,0 +1,15 @@
+*                                                                       IXE00020
+*        ROUTINE TO DO A SVC 202 FOR AN EXECUTING PL/I PROGRAM          IXE00030
+*                                                                       IXE00040
+*        CALL IS                                                        IXE00050
+*                CALL DOCMS(PLIST<,RETCODE>);                           IXE00060
+*                                                                       IXE00070
+*        WHERE PLIST IS A STRUCTURE OF THE FORM                         IXE00080
+*                                                                       IXE00090
+*               DCL 1 PLIST,                                            IXE00100
+*                   2 COMMAND CHAR(8),                                  IXE00110
+*                   2 ........                                          IXE00120
+*                                                                       IXE00130
+*           AND RETCODE IS AN OPTIONAL FIXED BIN (31,0)                 IXE00140
+*               THAT WILL BE SET TO THE RETURN CODE FROM                IXE00150
+*               THE SVC.                                                IXE00160

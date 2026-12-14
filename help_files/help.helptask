@@ -1,0 +1,11 @@
+CMS       HELP$CM  Show CMS commands that you can use
+CP        HELP$CP  Show CP commands that you can use
+COMMAND   HELP$*   Show VM/370 commands you can use
+CMSSET    HELPSET  Show CMS SET commands
+CPSET     HELPCPS  Show CP SET commands
+EDIT      HELPEDT  Show EDIT subcommands
+EXEC      HELPEXC  Show EXEC processor statements
+DEBUG     HELPDBG  Show DEBUG subcommands
+REXXFUNC  HELPEXT  Show REXX Function package routines
+EE        HELPEE   Show EE editor subcommands
+PASCAL    HELPPAS  Show PASCAL compiler information

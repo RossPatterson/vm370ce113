@@ -1,0 +1,14 @@
+B2D                                               REXX Function Package Routine
+ 
+Use the  B2D external  function to  convert an  input binary  string (ones  and
+zeroes) to the equivalent decimal number.
+ 
++-----------------------------------------------------------------------------+
+|  B2D(binary-string)                                                         |
++-----------------------------------------------------------------------------+
+ 
+where "binary-string" is a string of ones and zeroes for which the equivalent
+decimal number is to be returned.
+ 
+e.g. B2D(1)          -->  1
+     B2D(1001)       -->  9

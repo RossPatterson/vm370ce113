@@ -1,0 +1,27 @@
+New Stanford Pascal                                New Stanford Pascal Runtime
+ 
+Runtime Routines:
+ 
+The runtime system needed by Pascal programs is separated into different
+modules.
+ 
+PASMONN   is the so called Pascal monitor, which contains the startup code for
+          the Pascal main program, as well as general I/O routines and error
+          handlers etc.; the generated Pascal program is called like a
+          subroutine from PASMONN. PASMONN contains the primary entry point
+          $PASENT.
+ 
+PASLIBX   is the Pascal extended library and contains more library functions
+          which are not part of PASMONN.
+ 
+PASUTILS  more utility functions. Some of them make the Stanford Pascal
+          compiler behave like IBM's Pascal VS.
+ 
+PASSNAPC  the Pascal snapshot routine for CMS. It writes a short language
+          specific call trace and variable dump in case of a runtime error.
+ 
+PASMATH   is a TXTLIB library which contains math routines like SIN and SQRT
+          to be used by Pascal program. It is, in fact, the same as the FORTLIB
+          TXTLIB which was present in older VM/370 distributions
+ 
+For help on any PASCAL topic, enter HELP PASCAL topic.

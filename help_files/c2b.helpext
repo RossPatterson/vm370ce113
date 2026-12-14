@@ -1,0 +1,25 @@
+C2B                                               REXX Function Package Routine
+ 
+Use the C2B  external function to convert  an input EBCDIC character  string to
+the equivalent binary string.
+ 
++-----------------------------------------------------------------------------+
+|  C2B(EBCDIC-string)                                                         |
++-----------------------------------------------------------------------------+
+ 
+where "EBCDIC-string" is a string of characters for which the equivalent binary
+string is to be returned.
+ 
+e.g. C2B('b') --> '10000010'
+     C2B('B') --> '11000010'
+     C2B('2') --> '11110010'
+ 
+This function  may also be  called via the CALL  instruction of REXX,  in which
+case the output  will be returned in  the variable RESULT, and  the variable RC
+will be set to one of these:
+ 
+ReturnCode  Meaning
+     0      normal completion
+     1      function called with no arguments
+     2      function called with too many (at least 2) arguments
+     3      function called with an unacceptable argument

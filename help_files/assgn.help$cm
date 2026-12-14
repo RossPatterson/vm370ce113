@@ -1,0 +1,136 @@
+ASSGN                                                     CMS Transient command
+                                                                               
+   Use the  ASSGN command  in CMS/DOS  to assign  or unassign  a system  or    
+   programmer logical  unit for a  virtual I/O  device.  The format  of the    
+   ASSGN command is:                                                           
++----------+------------------------------------------------------------------+
+| ASSGN    | SYSxxx Reader|PUnch|PRinter|Terminal|TAP[n|1]|mode|IGN|UA        |
+|          |    [(options...[)]]                                              |
+|          |                                                                  |
+|          | options:                                                         |
+|          |    UPCASE|LOWCASE                                                |
+|          |    7TRACK|9TRACK                                                 |
+|          |    TRTCH a                                                       |
+|          |    DEN den                                                       |
++----------+------------------------------------------------------------------+
+   where:                                                                      
+                                                                               
+   SYSxxx    specifies the system or programmer logical unit to be assigned    
+             to a  particular physical device.   SYSOOO through  SYS241 are    
+             valid  programmer  logical  units  in  CMS/DOS;  they  may  be    
+             assigned to  any valid device.   The system logical  units you    
+             may assign,  and the  devices to which  they may  be assigned,    
+             are:                                                              
+                 SYSRDR   Reader,disk,tape                                     
+                 SYSIPT   Reader,disk,tape                                     
+                 SYSIN    Reader,disk,tape                                     
+                 SYSPCH   Punch,disk,tape                                      
+                 SYSLST   Printer,disk,tape                                    
+                 SYSLOG   Terminal,printer                                     
+                 SYSOUT   Tape                                                 
+                 SYSSLB   Disk                                                 
+                 SYSRLB   Disk                                                 
+                 SYSCLB   Disk                                                 
+                 SYSCAT   Disk                                                 
+                                                                               
+   READER    is  the spooled  card  reader (card  reader  I/O  must not  be    
+             blocked).                                                         
+                                                                               
+   PUNCH     is the spooled punch.                                             
+                                                                               
+   PRINTER   is the spooled printer.                                           
+                                                                               
+   TERMINAL  is your terminal (terminal I/O must not be blocked).              
+                                                                               
+   TAP[n]    is  a magnetic  tape. n  is the  symbolic number  of the  tape    
+             drive.  It is  either  1, 2,  3,  or  4, representing  virtual    
+             addresses  181, 182,  183,  and 184,  respectively.   If n  is    
+             omitted, TAP1 is assumed.                                         
+                                                                               
+   mode      specifies  the  1-character  mode letter  of  the  disk  being    
+             assigned  to the  logical  unit (SYSxxx).   The  disk must  be    
+             accessed when the ASSGN command is issued.                        
+                                                                               
+   IGN       (ignore) specifies that any attempt to read from the specified    
+             device results  in an end-of-file  indication; any  attempt to    
+             write  to  the device  is  ignored.   IGN  is not  valid  when    
+             associated with SYSRDR, SYSIPT, SYSIN, or SYSCLB.                 
+                                                                               
+   UA        indicates that the logical unit is to be unassigned.  When you    
+             release  a disk  for  which an  assignment  is  active, it  is    
+             automatically unassigned.                                         
+                                                                               
+   Options:                                                                    
+                                                                               
+     UPCASE     translates all terminal input data to uppercase.               
+                                                                               
+     LOWCASE    retains all terminal input data as keyed in.                   
+                                                                               
+     7TRACK     is the tape setting.                                           
+     9TRACK                                                                    
+                                                                               
+     TRTCH a    refers to the tape recording technique for 7-track tapes.      
+                Use the following chart to determine the value of a.           
+                                                                               
+                ----------------------------------------                       
+                  a    Parity    Converter   Translator                        
+                ----------------------------------------                       
+                 O      odd         off         off                            
+                 OC     odd         on          off                            
+                 OT     odd         off         on                             
+                 E      even        off         off                            
+                 ET     even        off         on                             
+              ----------------------------------------                         
+                                                                               
+     DEN den    is tape  density: den can be  200, 556, 800, 1600,  or 6250    
+                bits per inch  (bpi).  If 200 or 556  are specified, 7TRACK    
+                is assumed.  If 800, 1600, or 6250 are specified, 9TRACK is    
+                assumed. (See Usage Note 8.)                                   
+ 
+Usage Notes:                                                                   
+                                                                               
+   1.  When you enter the CMS/DOS environment with the command SET DOS ON,     
+       SYSLOG is assigned by default to  TERMINAL. If you specify the mode     
+       letter of  the DOS/VS system  residence on  the SET DOS  ON command     
+       line, SYSRES is assigned to that disk mode.                             
+                                                                               
+   2.  You cannot assign any of the  following DOS/VS system logical units     
+       with the ASSGN command:                                                 
+                                                                               
+            SYSRES   SYSLNK   SYSVIS                                           
+            SYSUSE   SYSREC                                                    
+                                                                               
+   3.  If you  assign the logical unit  SYSIN to a virtual  device, SYSRDR     
+       and SYSIPT are also assigned to that device.  If you make a logical     
+       assignment for SYSOUT, both SYSLST and SYSPCH are assigned.             
+                                                                               
+   4.  To obtain a list of current assignments, use the LISTIO command.        
+                                                                               
+   5.  To cancel all current assignments (that  is, to unassign them), you     
+       can enter, in succession, the commands                                  
+                                                                               
+            set dos off                                                        
+            set dos on [mode]                                                  
+                                                                               
+   6.  If you want to access DOS/VS private libraries, you must assign the     
+       logical   units   SYSSLB   (source   statement   library),   SYSRLB     
+       (relocatable library),  and SISCLB  (core image  library), and  you     
+       must issue the DLBL command to establish a file definition.             
+                                                                               
+   7.  An  assignment to  disk  (mode) should  be  accompanied  by a  DLBL     
+       command that provides the disk file identification.                     
+                                                                               
+       You cannot make an assignment to a 3350 disk in native mode.            
+                                                                               
+   8.  If no tape  options are specified on the command  line, the default     
+       for a seven-track  tape is 800 bpi, data  converter off, translator     
+       off, and odd parity.  If the  tape is 9-track, the density defaults     
+       to the density of the tape drive.   1600 bpi is the reset condition     
+       for  9-track  dual density  tapes.   If  the  tape drive  is  phase     
+       encoded, density defaults to the density  of the tape.  If the tape     
+       drive is NRZI, the reset condition is 800 bpi.                          
+                                                                               
+                                                                               
+Responses:                                                                     
+                                                                               
+   None.                                                                       

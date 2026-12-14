@@ -1,0 +1,58 @@
+NUCXMAP                                                   CMS Transient command 
+                                                                                
+Use the NUCXMAP command to list the currently loaded CMS nucleus extensions.    
+                                                                                
++----------+------------------------------------------------------------------+ 
+| NUCXMAP  | < * | name | ALL> ( Options                                      | 
+|          |                                                                  | 
+|          | Options: SEGinfo                                                 | 
+|          |          SEGMent segname | NOSEGMent                             | 
+|          |          STACK <LIFO | FIFO >                                    | 
+|          |          FIFO                                                    | 
+|          |          LIFO                                                    | 
+|          |          ATTRibutes                                              | 
+|          |                                                                  | 
++----------+------------------------------------------------------------------+ 
+                                                                                
+where:                                                                          
+                                                                                
+NOSEGMent                                                                       
+    returns information on nucleus extensions that do not reside in loaded      
+    logical segments.                                                           
+                                                                                
+SEGMent segname                                                                 
+SEGMent *                                                                       
+    returns information on nucleus extensions that reside in the specified      
+    loaded logical segment.  The variable segname specifies the 1-8 character   
+    name of a logical segment.  An asterisk (*) indicates that all loaded       
+    logical segments are to be searched for the specified nucleus extensions.   
+                                                                                
+ATTRibutes                                                                      
+    returns the attributes of the specified nucleus extensions.  This is the    
+    default unless SEGINFO is specified.                                        
+                                                                                
+SEGInfo                                                                         
+    returns the segment name, if any, that contains the specified nucleus       
+    extensions.                                                                 
+                                                                                
+STACK FIFO                                                                      
+STACK LIFO                                                                      
+    specifies that the information should  be placed in the program stack (for  
+    use by an exec or other program) instead of being displayed at the          
+    terminal.  The information is stacked either FIFO (first in first out) or   
+    LIFO (last in first out).  The default order is FIFO.  The header is not    
+    generated when the STACK option is specified.                               
+                                                                                
+FIFO                                                                            
+    specifies that the information should be placed in the program stack        
+    rather than displayed at the terminal.  The information is stacked FIFO.    
+    The options STACK, STACK FIFO, and FIFO are all equivalent.                 
+                                                                                
+LIFO                                                                            
+    specifies that the information should be placed in the program stack        
+    rather than displayed at the terminal.  The information is stacked LIFO.    
+    This option is equivalent to STACK LIFO.                                    
+                                                                                
+If there are no nucleus extensions loaded, the following message results:       
+                                                                                
+No Nucleus Extensions found.                                                    

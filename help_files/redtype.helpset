@@ -1,0 +1,12 @@
+SET                                                       CMS Transient command 
+                                                                                
++----------+------------------------------------------------------------------+ 
+|          |                                                                  | 
+| SET      | REDTYPE ON|OFF                                                   | 
+|          |                                                                  | 
++----------+------------------------------------------------------------------+ 
+                                                                                
+REDTYPE ON | OFF                                                                
+         sets whether or not CMS error messages are typed in red on certain     
+         terminals equipped with the appropriate terminal feature and a two-    
+         color ribbon.                                                          

@@ -1,0 +1,73 @@
+LISTIO                                                    CMS User Area command
+                                                                               
+   Use  the  LISTIO  command  in  CMS/DOS to  display  a  list  of  current    
+   assignments for system  and/or programmer logical units  in your virtual    
+   machine.                                                                    
+                                                                               
+   The format of the LISTIO command is:                                        
++----------+------------------------------------------------------------------+
+| LISTIO   | SYS|PROG|SYSxxx|A|UA|ALL [(options..[)]]                         |
+|          |                                                                  |
+|          | options:                                                         |
+|          | EXEC|APPEND     STAT                                             |
++----------+------------------------------------------------------------------+
+   where:                                                                      
+                                                                               
+   SYS    requests a  list of the physical  devices assigned to  all system    
+          logical units.                                                       
+                                                                               
+   PROG   requests a  list of the  physical devices assigned  to programmer    
+          logical units SYS000 through SYS241.                                 
+                                                                               
+   SYSxxx requests  a  display  of  the physical  device  assigned  to  the    
+          particular logical unit specified.                                   
+                                                                               
+   A      requests  a list of  only those  logical  units  that  have  been    
+          assigned to physical devices.                                        
+                                                                               
+   UA     requests a  list of only those  logical units that have  not been    
+          assigned to physical devices, that is, that are unassigned.          
+                                                                               
+   ALL    requests a list of the physical  units assigned to all system and    
+          programmer logical units.  If no operand is specified, ALL is the    
+          default                                                              
+                                                                               
+   Options:   The EXEC and APPEBD options  are mutually exclusive; if both     
+   are entered on the command line, the last one entered is in effect.         
+                                                                               
+     EXEC   erases  the existing  $LISTIO EXEC  file, if  one exists,  and     
+            creates a new one.                                                 
+                                                                               
+     APPEND adds new entries to the end  of an existing $LISTIO EXEC file.     
+            If no $LISTIO EXEC file exists, a new one is created.              
+                                                                               
+     STAT   lists the status (read-only or read/write) of all disk devices     
+            current assigned.                                                  
+ 
+Usage Notes:                                                                   
+                                                                               
+   1.  Logical units are  assigned and unassigned with  the ASSGN command.     
+       For  a list  of  logical  units and  valid  device  types, see  the     
+       discussion of the ASSGN command.                                        
+                                                                               
+   2.  The $LISTIO EXEC contains one record  for each logical unit listed.     
+       The format is:                                                          
+                                                                               
+             &1 &2 SYSxxx device                                               
+                          mode [status]                                        
+                                                                               
+       where column 1 is blank.                                                
+                                                                               
+                                                                               
+Responses:                                                                     
+                                                                               
+   Depending on the operands specified, the following is displayed for each    
+   unit requested in the LISTIO command:                                       
+                                                                               
+        SYSxxx  device                                                         
+                mode [status]                                                  
+                                                                               
+   where device is the device type (READER, PRINTER, PUNCH, TERMINAL, TAPn,    
+   IGN, or UA).   If the device is  a disk, the 1-character  mode letter is    
+   displayed. If the STAT  option is specified, the status (R/O  or R/W) is    
+   also displayed.                                                             

@@ -1,0 +1,60 @@
+ASSIST                                                      CMS User Area       
+                                                                                
+A subset of the standard OS/360 Assembler Language accepted by the ASSIST       
+assembler. With a few possible exceptions, any program which assembles and      
+executes correctly under ASSIST should do so using the standard OS/360          
+software, and should produce the same output as under ASSIST.                   
++----------+-----------------------------------------------------------------+  
+| ASSIST   | fn [(options...[)]]                                             |  
++----------+------------------------------------------------------------- ---+  
+where:                                                                          
+                                                                                
+fn       is file with a filetype of ASSIST, ASSEMBLE, or TEXT. Entering a '?'   
+         for fn will display help.                                              
+                                                                                
+Listing control options:                                                        
+                                                                                
+         User Program Output to:             TERMinal                           
+         ASSIST and User Program Output to:  fname LISTING *                    
+         Object DECK and XPNCH Output to:    fname TEXT *                       
+                                                                                
+Program Data Input:                                                             
+   From: TERMinal by default                                                    
+     or: FILEDEF FT05F001 DISK fname ftype fmode (LRECL 80 RECFM F              
+                                                                                
+Options:                                                                        
+                                                                                
+    (NO)ALGN       (NO)BATCH      (NO)CMPRS      (NO)COMNT                      
+    (NO)CPAGE      (NO)DECK       (NO)DISKU      DUMP=                          
+    FREE=          I=             KP=            L=                             
+    (NO)LIBMC      (NO)LIST       (NO)LOAD       MACRO=                         
+    MACTR=         MNEST=         MSTMG=         NERR=                          
+    (NO)OBJIN      P=             PD=            (NO)PUNCH                      
+    PX=            R=             RD=            (NO)RELOC                      
+    (NO)REPL       RFLAG          RX             (NO)SS                         
+    (NO)SSD        (NO)SSX        T=             TD=                            
+    TX=            XREF=                                                        
+                                                                                
+See the ASSIST Imtroductory Assembler User's Manual for descriptions.           
+                                                                                
+Usage Notes:                                                                    
+                                                                                
+The following files on the ASSIST 192 minidisk contain additional               
+documentation for ASSIST. They are from the Pennsylvania State                  
+University, Computation Center.                                                 
+                                                                                
+Filename Filetype  Long Name                                                    
+-------- --------  -----------------------------------------------------------  
+ASASSIGN LISTING   ASSIST General Information, Specific Course Materials,  &    
+                   Sample Programs                                              
+ASASSIGN PDF       ASSIST General Information, Specific Course Materials,  &    
+                   Sample Programs in PDF format                                
+ASMISTXT LISTING   Addresses of 144 Installations as of 12/02/1975              
+ASUSERGD LISTING   ASSIST Introductory Assembler User's Manual                  
+ASUSERGD PDF       ASSIST Introductory Assembler User's Manual in PDF Format    
+ASDISTRB LISTING   ASSIST Distribution Writeup                                  
+XMSYSGEN LISTING   XMACRO Package - Summary, Implementation, System Generation  
+XMSYSGEN PDF       XMACRO Package - Summary, Implementation, System Generation  
+                   in PDF Format                                                
+XMWRITES LISTING   Extended Snap and Dump Macros                                
+XMWRITES PDF       Extended Snap and Dump Macros in PDF Format                  

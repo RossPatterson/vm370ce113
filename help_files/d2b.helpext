@@ -1,0 +1,16 @@
+D2B                                               REXX Function Package Routine
+ 
+Use the D2B external  function to convert an input decimal  whole number to the
+equivalent binary number.
+ 
++-----------------------------------------------------------------------------+
+|  D2B(decimal-whole-number)                                                  |
++-----------------------------------------------------------------------------+
+ 
+where "decimal-whole-number" is any positive whole number (negative numbers and
+numbers with fractions are not accepted) for which the equivalent binary number
+is to be returned.
+ 
+e.g. D2B(2)          -->  0010
+     D2B(15)         -->  1111
+     D2B(32)         -->  00100000

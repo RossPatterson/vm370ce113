@@ -1,0 +1,156 @@
+1                                               EXTERNAL SYMBOL DICTIONARY                                      PAGE    1
+-SYMBOL   TYPE  ID   ADDR  LENGTH LDID                                                            ASM 0201 14.02 08/29/02
+0E61       SD  0001 000000 000262                                                                                        
+1                                                                                                               PAGE    2
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0000000                                1 E61      CSECT                                                          MWC00010
+ 000000 90EC D00C      0000C           2          STM   R14,R12,12(R13)     SAVE REGISTERS IN AREA PROVIDED      MWC00020
+ 000004 1841                           3          LR    R4,R1          POINT TO PLIST                            MWC00030
+                                                                                                                         
+                             00000     5          USING E61,R15        BASE REGISTER                             MWC00050
+                             00000     6          USING PLIST,R4       AND PLIST BASE                            MWC00060
+                                                                                                                         
+ 000006 1B33                           8          SR    R3,R3          CLEAR                                     MWC00080
+ 000008 4330 400B      0000B           9          IC    R3,LCONTROL    AND GET LENGTH                            MWC00090
+ 00000C 5850 4004      00004          10          L     R5,ACONTROL    POINT TO START OF CONTROL FIELD           MWC00100
+                                                                                                                         
+                                      12 * NOW CONVERT CONTROL FIELD TO UPPER CASE                               MWC00120
+ 000010 4430 F05C      0005C          13          EX    R3,UPCASE      OC WITH SOME BLANKS                       MWC00130
+ 000014 4163 5000      00000          14          LA    R6,0(R3,R5)    POINT TO LAST CHAR                        MWC00140
+ 000018 1815                          15          LR    R1,R5          POINT R1 AT START OF CONTROL              MWC00150
+ 00001A 1873                          16          LR    R7,R3          INITIALIZE LENGTH                         MWC00160
+                                                                                                                         
+                                      18 * NEXT, EXECUTE A TRT TO FIND ANY NON ALPHA, NON NUMERIC                MWC00180
+ 00001C 4470 F050      00050          19 BADLOOP  EX    R7,BADFIND     DO IT                                     MWC00190
+ 000020 4780 F044      00044          20          BZ    DONE           NO PROBLEM ...                            MWC00200
+                                      21 * R1 -> A BAD CHARACTER ... WIPE IT OUT                                 MWC00210
+ 000024 1876                          22          LR    R7,R6          GET END POINTER                           MWC00220
+ 000026 1B71                          23          SR    R7,R1          FIGURE LENGTH TO MOVE                     MWC00230
+ 000028 1277                          24          LTR   R7,R7          IS ANY LEFT HERE?                         MWC00240
+ 00002A 4740 F044      00044          25          BM    DONE           NO -- THAT'S ALL                          MWC00250
+ 00002E 4470 F04A      0004A          26          EX    R7,BLKCOMP     SEE IS IT ALL BLANKS?                     MWC00260
+ 000032 4780 F044      00044          27          BE    DONE           IF ALL BLANKS BEYOND HERE, NOTHING TO DO  MWC00270
+ 000036 4470 F056      00056          28          EX    R7,MOVEDN      MOVE REMAINDER DOWN, COVERING BAD         MWC00280
+ 00003A 9240 6000      00000          29          MVI   0(R6),C' '     BLANK OUT LAST                            MWC00290
+ 00003E 0660                          30          BCTR  R6,0           BACK UP NOW                               MWC00300
+ 000040 47F0 F01C      0001C          31          B     BADLOOP        AND TEST IT AGAIN                         MWC00310
+ 000044 98EC D00C      0000C          32 DONE     LM    R14,R12,12(R13)     RESTORE                              MWC00320
+ 000048 07FE                          33          BR    R14            BACK                                      MWC00330
+1                                                                                                               PAGE    3
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+000004A D500 1000 F162 00000 00162    35 BLKCOMP  CLC   0(*-*,R1),BLANKS    EXECUTED TO TEST FOR ALL BLANK       MWC00350
+ 000050 DD00 1000 F062 00000 00062    36 BADFIND  TRT   0(*-*,R1),BADTBL    EXECUTED TO FIND BAD CHAR            MWC00360
+ 000056 D200 1000 1001 00000 00001    37 MOVEDN   MVC   0(*-*,R1),1(R1)     EXECUTIED TO MOVE GOOD DOWN          MWC00370
+ 00005C D600 5000 F162 00000 00162    38 UPCASE   OC    0(*-*,R5),BLANKS    EXECUTED TO TRANS TO UPCASE          MWC00380
+                                                                                                                         
+ 000062                               40 BADTBL   DS    0H             TRANSLATE TABLE TO FIND NON-ALPHA,NON-NUM MWC00400
+ 000062 FFFFFFFFFFFFFFFF              41          DC    193X'FF'                                                 MWC00410
+ 000123 0000000000000000              42          DC    9X'0'          A THRU I                                  MWC00420
+ 00012C FFFFFFFFFFFFFF                43          DC    7X'FF'                                                   MWC00430
+ 000133 0000000000000000              44          DC    9X'0'          J THRU R                                  MWC00440
+ 00013C FFFFFFFFFFFFFFFF              45          DC    8X'FF'                                                   MWC00450
+ 000144 0000000000000000              46          DC    8X'0'          S THRU Z                                  MWC00460
+ 00014C FFFFFFFFFFFF                  47          DC    6X'FF'                                                   MWC00470
+ 000152 0000000000000000              48          DC    10X'0'         0 THRU 9                                  MWC00480
+ 00015C FFFFFFFFFFFF                  49          DC    6X'FF'                                                   MWC00490
+0                                                                                                                        
+ 000162 4040404040404040              51 BLANKS   DC    256C' '                                                  MWC00510
+0                                                                                                                        
+ 000000                               53 PLIST    DSECT                                                          MWC00530
+ 000000 00000000                      54          DC    F'0'                                                     MWC00540
+ 000004 00000000                      55 ACONTROL DC    F'0'                                                     MWC00550
+ 000008 000000                        56          DC    AL3(0)                                                   MWC00560
+ 00000B 00                            57 LCONTROL DC    AL1(0)                                                   MWC00570
+1                                                                                                               PAGE    4
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0                                     59          REGEQU                                                         MWC00590
+                                      60+         PUSH  PRINT                                                    00002200
+                                      61+*                                                                       00003000
+                                      62+***      SYMBOLIC REGISTER EQUATES                                      00004000
+                                      63+*                                                                       00005000
+0                                                                                                                        
+                                      65+* GENERAL PURPOSE REGISTERS                                             00007000
+                                                                                                                         
+                             00000    67+R0       EQU   0                                                        00009000
+                             00001    68+R1       EQU   1                                                        00010000
+                             00002    69+R2       EQU   2                                                        00011000
+                             00003    70+R3       EQU   3                                                        00012000
+                             00004    71+R4       EQU   4                                                        00013000
+                             00005    72+R5       EQU   5                                                        00014000
+                             00006    73+R6       EQU   6                                                        00015000
+                             00007    74+R7       EQU   7                                                        00016000
+                             00008    75+R8       EQU   8                                                        00017000
+                             00009    76+R9       EQU   9                                                        00018000
+                             0000A    77+R10      EQU   10                                                       00019000
+                             0000B    78+R11      EQU   11                                                       00020000
+                             0000C    79+R12      EQU   12                                                       00021000
+                             0000D    80+R13      EQU   13                                                       00022000
+                             0000E    81+R14      EQU   14                                                       00023000
+                             0000F    82+R15      EQU   15                                                       00024000
+                                                                                                                         
+                                      84+* FLOATING POINT REGISTERS                                              00026000
+                                                                                                                         
+                             00000    86+F0       EQU   0                                                        00028000
+                             00002    87+F2       EQU   2                                                        00029000
+                             00004    88+F4       EQU   4                                                        00030000
+                             00006    89+F6       EQU   6                                                        00031000
+                                                                                                                         
+                                      91+* EXTENDED CONTROL REGISTERS                                            00033000
+                                                                                                                         
+                             00000    93+C0       EQU   0                                                        00035000
+                             00001    94+C1       EQU   1                                                        00036000
+                             00002    95+C2       EQU   2                                                        00037000
+                             00003    96+C3       EQU   3                                                        00038000
+                             00004    97+C4       EQU   4                                                        00039000
+                             00005    98+C5       EQU   5                                                        00040000
+                             00006    99+C6       EQU   6                                                        00041000
+                             00007   100+C7       EQU   7                                                        00042000
+                             00008   101+C8       EQU   8                                                        00043000
+                             00009   102+C9       EQU   9                                                        00044000
+                             0000A   103+C10      EQU   10                                                       00045000
+                             0000B   104+C11      EQU   11                                                       00046000
+                             0000C   105+C12      EQU   12                                                       00047000
+                             0000D   106+C13      EQU   13                                                       00048000
+                             0000E   107+C14      EQU   14                                                       00049000
+                             0000F   108+C15      EQU   15                                                       00050000
+1                                                                                                               PAGE    5
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0                                    110+         POP   PRINT                                                    00051100
+                                     111          END                                                            MWC00600
+1                                                  CROSS-REFERENCE                                              PAGE    6
+-SYMBOL    LEN   VALUE   DEFN    REFERENCES                                                       ASM 0201 14.02 08/29/02
+0ACONTROL 00004 00000004 00055  00010                                                                                    
+ BADFIND  00006 00000050 00036  00019                                                                                    
+ BADLOOP  00004 0000001C 00019  00031                                                                                    
+ BADTBL   00002 00000062 00040  00036                                                                                    
+ BLANKS   00001 00000162 00051  00035 00038                                                                              
+ BLKCOMP  00006 0000004A 00035  00026                                                                                    
+ DONE     00004 00000044 00032  00020 00025 00027                                                                        
+ E61      00001 00000000 00001  00005                                                                                    
+ LCONTROL 00001 0000000B 00057  00009                                                                                    
+ MOVEDN   00006 00000056 00037  00028                                                                                    
+ PLIST    00001 00000000 00053  00006                                                                                    
+ R1       00001 00000001 00068  00003 00015 00023 00035 00036 00037 00037                                                
+ R12      00001 0000000C 00079  00002 00032                                                                              
+ R13      00001 0000000D 00080  00002 00032                                                                              
+ R14      00001 0000000E 00081  00002 00032 00033                                                                        
+ R15      00001 0000000F 00082  00005                                                                                    
+ R3       00001 00000003 00070  00008 00008 00009 00013 00014 00016                                                      
+ R4       00001 00000004 00071  00003 00006                                                                              
+ R5       00001 00000005 00072  00010 00014 00015 00038                                                                  
+ R6       00001 00000006 00073  00014 00022 00029 00030                                                                  
+ R7       00001 00000007 00074  00016 00019 00022 00023 00024 00024 00026 00028                                          
+ UPCASE   00006 0000005C 00038  00013                                                                                    
+1                                                  ASSEMBLER DIAGNOSTICS AND STATISTICS                         PAGE    7
+-                                                                                                 ASM 0201 14.02 08/29/02
+0NO STATEMENTS FLAGGED IN THIS ASSEMBLY                                                                                  
+ HIGHEST SEVERITY WAS    0                                                                                               
+ OPTIONS FOR THIS ASSEMBLY                                                                                               
+   ALIGN, ALOGIC, BUFSIZE(STD), NODECK, ESD, FLAG(0), LINECOUNT(55), LIST, NOMCALL, YFLAG, WORKSIZE(2097152)             
+   NOMLOGIC, NUMBER, OBJECT, NORENT, RLD, STMT, NOLIBMAC, TERMINAL, NOTEST, XREF(SHORT)                                  
+   SYSPARM()                                                                                                             
+ WORK FILE BUFFER SIZE/NUMBER = 7294/ 1                                                                                  
+ TOTAL RECORDS READ FROM SYSTEM INPUT         60                                                                         
+ TOTAL RECORDS READ FROM SYSTEM LIBRARY       57                                                                         
+ TOTAL RECORDS PUNCHED                        13                                                                         
+ TOTAL RECORDS PRINTED                       156                                                                         

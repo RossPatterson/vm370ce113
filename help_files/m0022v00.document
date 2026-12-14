@@ -1,0 +1,5 @@
+FORTRAN G Rel.  21 under CMS.   FORTRAN library routines are
+in the file 'FORTLIB TXTLIB'.  INTLIB macros are used in the
+CMS interface - file 'FORTRAN  ASSEMBLE'.   These macros may
+be  found under  another entry  in the  VM library.    Lorne
+Connell, University of Waterloo, October, 1978.

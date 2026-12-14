@@ -1,0 +1,32 @@
+FSCURSOR                                          REXX Function Package Routine
+ 
+Use the FSCURSOR external subroutine to  position the cursor on the next screen
+write.
+ 
+The  FSCURSOR external  subroutine does  not return  data to  the caller  as an
+external function would do, so the CALL instruction of REXX must be used:
+ 
++-----------------------------------------------------------------------------+
+| CALL FSCURSOR row,column                                                    |
++-----------------------------------------------------------------------------+
+ 
+where:
+ 
+row      is the  line on  the screen on  which the cursor  is to  be positioned
+         (and should  be within  the range  whose maximum  is returned  for the
+         "rows" variable by FSVARS)
+ 
+column   is the  screen column  in which  the cursor is  to be  positioned (and
+         should  be  within  the  range  whose  maximum  is  returned  for  the
+         "columns" variable by FSVARS)
+ 
+For  information  on  initializing  the  REXX  full-screen  interface  function
+package, enter---> HELP REXXEXT FSVARS
+ 
+By default,  the cursor  starts at the  upper left corner  on the  first screen
+write  after  FSVARS  initialization.  On   subsequent  screen  writes,  it  is
+positioned wherever it was at on the  preceding read. If you want the cursor in
+any specific location, use FSCURSOR to put it there.
+ 
+For general  information on  the REXX  full-screen interface  function package,
+enter---> HELP REXXEXT FULLSCRE

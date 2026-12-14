@@ -1,0 +1,913 @@
+          _P_u_r_p_o_s_e_:
+ 
+               The PLI command invokes the PL/I (F) compiler to compile programs written
+          in PL/I source language into machine code, and to provide program listings and
+          diagnostics.
+ 
+ 
+          _F_o_r_m_a_t_:
+ 
+ 
+ 
+ 
+              PLI          fnamel...fnameN   (option 1...option N)
+ 
+ 
+ 
+              fnamel...fnameN    are the names of PLI files to be compiled.  A separate
+                                 compilation is performed for each filename specified.
+ 
+              option 1...option N  are one or more of the compiler options described below.
+ 
+ 
+              _O_p_t_i_o_n_s_:
+ 
+ 
+              Control Options:
+ 
+ 
+              SIZE   nnnnnn        specifies the amount of main storage available for the
+                     nnnK          compilation.  nnnnnn specifies that nnnnnn bytes of main
+                     _9_9_9_9_9_9      storage are available; nnnK specifies that nnnK bytes of
+                                 main storage are available.  Leading zeroes need not be
+                                 specified.  999999 instructs the compiler to obtain as
+                                 much  main storage as possible.
+ 
+              OPT    n             specifies the type of optimization required.  0  instructs
+              0     _1              the compiler to keep object-program storage requirements
+                                 to a minimum at the expense of object-program execution
+                                 time;   1 causes object-program execution time to be
+                                 reduced at the expense of storage;  2  has the same effect
+                                 as 1, plus it requests the compiler to optimize the
+                                 machine instructions generated for certain types of DO-
+                                 loops and expressions in subscript lists.
+ 
+ 
+              _S_T_M_T                requests the compiler to produce additional instructions
+              ST                  that allow statement numbers from the source program to
+                                  be included in diagnostic messages produced during execu-
+                                  tion of the compiled program.
+ 
+ 
+ 
+ 
+ 
+ 
+                                                                                         PAGE 2
+ 
+              NOSTMT              suppresses the inclusion statement numbers in diagnostic
+              NST                 messages during program execution.
+ 
+ 
+              OBJNM aaaaaaaa      allows the user to name the load module created for object
+              N                   decks used with the OS/360 Linkage Editor.  This option
+                                  has no meaning with the CMS loader.
+ 
+ 
+              OBJIN               specifies that the compiled program is to be executed on
+                                  an IBM System/360 Model 91 or 195.
+ 
+ 
+ 
+ 
+              _O_B_J_O_U_T              Specifies that the compiled program is not to be executed
+                                  on an IBM System/360 Model 91 or 195.
+ 
+ 
+              EXTDIC              causes the compiler to extend the size of the dictionary
+              ED                  by 1.5 times if the dictionary block size is 1K bytes, and
+                                  by 3.5 times if the block size is greater than 1K bytes.
+ 
+ 
+              _N_O_E_X_T_D_I_C            specifies that the compiler is to use the normal
+              NED                 dictionary.
+ 
+ 
+              SYNCHKE             terminates the compilation if errors of severity ERROR or
+              SKE                 above are found during the syntax checking stages of com-
+                                  pilation.
+ 
+ 
+              SYNCHKS             terminates the compilation if errors of severity SEVERE
+              SKS                 or above are found during the syntax checking stages of
+                                  compilation.
+ 
+ 
+              _S_Y_N_C_H_K_T             terminates the compilation immediately after an error of
+              SKT                 severity TERMINATION is encountered; therefore, in effect,
+                                  the option is turned off.
+ 
+ 
+              MACRO               requests the compiler to invoke the compiler
+              M                   preprocessor.
+ 
+ 
+              _N_O_M_A_C_R_O             requests the compiler preprocessor not be
+              NM                  invoked.
+ 
+ 
+              _C_O_M_P                requests the compiler to continue compiling the source
+              C                   module after the preprocessor phases.
+ 
+ 
+              NOCOMP              requests the compiler not continue after the
+              NC                  preprocessor.
+ 
+ 
+ 
+ 
+ 
+ 
+                                                                                         PAGE 3
+ 
+              MACDCK              requests the compiler to place the output from the pre-
+              MD                  processor in the TEXT file.
+ 
+ 
+              _N_O_M_A_C_D_C_K            requests the output from the preprocessor not placed in
+              NMD                 the TEXT file.
+ 
+ 
+              _I_n_p_u_t__O_p_t_i_o_n_s_:
+ 
+ 
+              CHAR60              specifies that the source statements are written in the
+              C60                 PL/1 60-character set.
+ 
+ 
+              CHAR48              specifies that the source statements are written in the
+              C48                 48-character set.  This option accepts source programs
+                                  written in either character set.
+ 
+ 
+              BCD                 specifies that source statements are represented in binary
+              B                   coded decimal (BCD).
+ 
+ 
+              _E_B_C_D_I_C              specifies that source statements are represented in
+              EB                  extended binary-coded-decimal interchange code.
+ 
+ 
+ 
+ 
+              SORMGIN mm,nn,cc    specifies the extent of the input record that contains
+              SM     1,72         PL/I source statements.  mm represents the number of the
+                                  first character of the field containing source statements,
+                                  nn represents the number of the last character of the
+                                  source statement field, and cc represents the number of
+                                  the character containing the carriage control character.
+                                  cc must be outside the limits set by mm and nn.  The
+                                  default position of cc may be nullified by setting it
+                                  to 0.  Source statements generated by the preprocessor
+                                  have a source margin of 2,72.
+ 
+ 
+              _O_u_t_p_u_t__O_p_t_i_o_n_s_:
+ 
+ 
+              _D_E_C_K                specifies that the compiler output is to be placed in a
+              D                   TEXT file.
+ 
+ 
+              NODECK              specifies that the compiler output is not to be placed
+              ND                  into the TEXT file.
+ 
+ 
+              _L_i_s_t_i_n_g__O_p_t_i_o_n_s_:
+ 
+ 
+              LINECNT xxx         specifies the number of lines to be included in each page
+ 
+ 
+ 
+ 
+ 
+ 
+                                                                                         PAGE 4
+ 
+              LC    55            of a listing, including heading and blank lines.  The
+                                  default is 55 lines.
+ 
+ 
+              _O_P_L_I_S_T              requests a list of the status of all compiler options at
+              OL                  the start of the compilation.
+ 
+ 
+              NOOPLIST            suppresses this list of options.
+              NOL
+ 
+ 
+              _S_O_U_R_C_E_2             requests a listing of the PL/1 source statements input to
+              S2                  the preprocessor.
+ 
+ 
+              NOSOURCE2           suppresses this listing of input to the preprocessor.
+              NS2
+ 
+ 
+              _S_O_U_R_C_E              requests a listing of the PL/1 source statements processed
+              S                   by the compiler.  The source statements are either those
+                                  of the original source program or the output from the pre-
+                                  processor.
+ 
+ 
+              NOSOURCE            suppresses the listing of
+              NS                  source statements.
+ 
+ 
+              _N_E_S_T                specifies that the source program listing indicate for
+              NT                  each statement the block and nesting level for DO-groups.
+ 
+ 
+              NONEST              suppresses the indication of block and nesting level
+              NNT                 for DO-groups.
+ 
+ 
+              _A_T_R                 requests a table of source program identifiers and their
+              A                   attributes.  Attributes of precision (15,0) or less are
+                                  flagged '********'.  An Aggregate Length Table, giving
+                                  the length in bytes of all major structures and non-
+                                  structured arrays in the source program, is also produced.
+              NOATR               suppresses the inclusion of source program identifiers and
+              NA                  their attributes in the LISTING.
+ 
+ 
+              XREF                requests a cross-reference table of identifiers in the
+              X                   source program.  If  ATR  has also been specified, the two
+                                  tables are combined.  An Aggregate Length Table is produced.
+ 
+ 
+              NOXREF              suppresses the cross-reference table.
+              NX
+ 
+ 
+              EXTREF              requests a listing of the external
+              E                   sumbol dictionary (ESD).
+ 
+ 
+ 
+ 
+ 
+ 
+                                                                                         PAGE 5
+ 
+              NOEXTREF            suppresses the external symbol dictionary.
+              NE
+ 
+ 
+              LIST                requests a LISTING of the machine instructions generated
+              L                   by the compiler.
+ 
+ 
+              NOLIST              suppresses a LISTING of the machine instructions generated
+                                  by the compiler.
+ 
+ 
+              FLAGS               lists only severe and
+              FS                  termination errors.
+ 
+ 
+              FLAGW               lists all
+              FW                  diagnostic messages.
+ 
+ 
+              FLAGE               lists all diagnostic messages except 'warning'
+              FE                  messages.
+ 
+ 
+              DUMP DP             requests a formatted listing in the LISTING file of the
+                                  compiler modules, compiler storage, and compiler control
+                                  blocks in the event of an unrecoverable error.
+ 
+ 
+              CMS Options:
+ 
+ 
+              PUNCH               specifies that the TEXT file produced by the compiler is
+              PU                  to be punched onto the offline punch.
+ 
+ 
+              TDECK               specifies that the TEXT file produced by the compiler is
+              TD                  to be written onto a magnetic tape mounted at symbolic
+                                  address TAP2.
+ 
+ 
+              PRINT               specifies that the LISTING file produced by the compiler
+              P                   is to be printed on the offline printer.
+ 
+ 
+              NOPRINT             specifies that no LISTING file
+              NP                  is to be produced.
+ 
+ 
+              TLIST               specifies that the LISTING file is to be written onto a
+              TL                  magnetic tape mounted at symbolic address TAP2.
+ 
+ 
+              NODIAG              specifies that compiler diagnostics are not to be
+              NDG                 typed at the user's terminal.
+ 
+ 
+              If neither P nor NP is specified, the LISTING file is placed on the same disk
+ 
+ 
+ 
+ 
+ 
+ 
+                                                                                         PAGE 6
+ 
+              as the PL/1 source program.
+ 
+ 
+              Usage:
+ 
+ 
+                   The PLI command compiles files of PL/I source language into machine-language
+              object code.  Input files must have a filetype of PLI and a record length less
+              than 100 characters.
+ 
+ 
+              The options governing compiler operation and output are specified in any order
+              in a set of parentheses following the last filename.  Any combination of options
+              is valid.  When conflicting options are specified, the last specified option is
+              used.  Unsupported or misspelled options are ignored.  One set of options governs
+              all compilations performed by one command.  Each of the options has a default
+              value which is selected when none is specified.  These defaults are underlined in
+              "Options" above.
+ 
+ 
+              For a complete discussion of PL/I usage, refer to _I_B_M _S_y_s_t_e_m/__3_6_0 _O_p_e_r_a_t_i_n_g
+              System PLI/F Programmer's Guide GC28-6594 and IBM System/360 Operating System
+              PLI/F Language Reference Manual GC28-8201.  An introduction to PL/I is provided
+              in Manual GC28-6808, A PL/I Primer.
+ 
+ 
+              _R_e_s_p_o_n_s_e_s_:
+ 
+ 
+              None.
+ 
+ 
+              _E_r_r_o_r__M_e_s_s_a_g_e_s_:
+ 
+ 
+              E(00004)
+              Warning messages have been included in the LISTING file.  Successful execution
+              is probable.
+ 
+ 
+              E(00008)
+              Error messages have been included in the LISTING file.  The compilation was
+              completed with errors, and execution may fail.
+ 
+ 
+              E(00012)
+              Severe error messages have been included in the LISTING file.  Successful execu-
+              tion is improbable.
+ 
+ 
+              E(00016)
+              Compilation terminated abnormally.  Successful execution is impossible.
+ 
+ 
+              E(00026)  PLI001:  xxxxxxxx NOT FOUND
+              The file named xxxxxxxx PLI was not found.
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+                                                                                         PAGE 7
+ 
+              E(00026)  PLI000:  NO FILENAME SPECIFIED
+              No filenames was/were specified in the PLI command.  Reissue the command in its
+              proper format.
+ 
+ 
+              E(00026)  PLI002:  xxxxxxxx HAS EXCESSIVE LRECL
+              The file xxxxxxxx is not in 80-byte record format and cannot be processed.
+ 
+ 
+              E(00026)  PLI003:  THE FOLLOWING OPTIONS HAVE BEEN IGNORED:
+                        xxxxxxxx yyyyy zzzz
+              The options specified are invalid.
+ 
+ 
+              E(00026)  PLI004:  NO READ/WRITE DISKS LOGGED IN
+              A read/write disk has not been logged in.  Log one in, then reissue PLI.
+ 
+ 
+              E(00026)  PLI005:  SYSUT1 MUST BE A DISK FILE
+              A previous FILEDEF has been issued for the SYSUT1 file in which DSK was not
+              specified for the device type.  Respecify the FILEDEF command setting the de-
+              vice type to DSK.
+ 
+ 
+              E(00028)
+              An error was encountered in attempting to punch the TEXT file for the program
+              being compiled.
+ 
+ 
+ 
+              _P_L/__I__P_R_O_G_R_A_M_M_I_N_G
+ 
+ 
+              _C_O_M_P_I_L_A_T_I_O_N__N_O_T_E_S_:
+ 
+ 
+              a.  The main procedure must be compiled with the OPTIONS (MAIN) option stated.
+ 
+ 
+              b.  Compiler diagnostics must be examined carefully - do not attempt to execute
+                  a program that has not compiled successfully.
+ 
+ 
+              c.  Conversion subroutines are noted as "warnings" in the compiler diagnostics.
+                  This does _n_o_t indicate an error and should not effect the execution of the
+                  procedure; it merely notifies the user of costly conversions.  The warnings
+                  may be suppressed by the FE option.
+ 
+ 
+              PL/1 MACRO PREPROCESSOR %INCLUDE FACILITY
+ 
+ 
+                   The PL/1 compiler macro preprocessor provides the facility for including
+              groups of PL/1 source statements from a library into a program by using the
+              %INCLUDE statement.  This facility may be used in CMS by creating MACLIB files.
+              The collections of statements in the MACLIB file are grouped into members.
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+                                                                                         PAGE 8
+ 
+                   A MACLIB file for this purpose may be created by using EDIT to create files
+              with the filetype COPY which contain the PL/1 source.  The COPY files are then
+              used with the MACLIB command to generate MACLIB files.  (See the MACLIB Command
+              for the format of MACLIB GEN.)  Before compiling a program containing %INCLUDE
+              statements, the GLOBAL M command must be issued to specify the names of the
+              MACLIB files containing the necessary PL/1 source statements.  (See the GLOBAL
+              Command).
+ 
+ 
+              PL/I LIBRARY
+ 
+ 
+                   CMS uses the PL/I Version 5 Subroutine Library.  The PL/I library is called
+              PLILIB TXTLIB.  Three additional subroutines have added to the library:  IXECMS,
+              IXECLOK, and IXEFILE.
+ 
+ 
+              _L_O_A_D_I_N_G__A__P_L/__I__P_R_O_G_R_A_M
+ 
+ 
+                   Before loading a PL/I program, it is _n_e_c_e_s_s_a_r_y to designate that the PL/I
+              library is to be used (the default library is the FORTRAN library called SYSLIB).
+              This may be done immediately before loading, or automatically at login via the
+              PROFILE EXEC, by the following CMS command:
+                   GLOBAL TXTLIB PLILIB
+ 
+ 
+              Warning:  If the loader indicated that names of the form IHExyz are undefined,
+              the PL/I library was not correctly designated.
+ 
+ 
+              _E_X_E_C_U_T_I_N_G__A__P_L/__I__P_R_O_G_R_A_M
+ 
+ 
+                   A PL/I program may be loaded and executed in a similar manner to all the
+              other language processors.  The only restriction is that the START entryname,
+              if used, must be IXECMS which is a special initialization routine that transfers
+              control to the user's main program.  This routine is automatically invoked under
+              all other cirucmstances.
+ 
+ 
+              The three common techniques are:
+ 
+ 
+                   LOAD progl    prog2...     (START)
+ 
+ 
+                   LOAD progl    prog2...
+                   START
+ 
+ 
+                   LOAD prog1    prog2...
+                   GENMOD prog1
+                   .
+                   .
+                   .
+                   progl
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+                                                                                         PAGE 9
+ 
+              _P_A_S_S_I_N_G__P_A_R_A_M_E_T_E_R_S__T_O__P_L/__I__P_R_O_G_R_A_M
+ 
+ 
+                   The CMS Command Processor automatically converts all parameters on a command
+              line into a series of 8 character fields (left-justified and padded with blanks
+              or truncated as necessary).  These parameters may be passed to the PL/I main pro-
+              cedure that is illustrated in the form below:
+ 
+ 
+                   progl:     PROCEDURE (PARMS) OPTIONS (MAIN);
+                              DECLARE PARMS CHAR(*)  VARYING;
+ 
+ 
+              When using parameter passing, only the two loading techniques described below may
+              be used:
+ 
+ 
+                              LOAD progl     prog2...
+                              START IXECMS parml    parm2    parm3
+ 
+ 
+                              LOAD prog1     prog2...
+                              GENMOD prog1
+                              .
+                              .
+                              .
+                              prog 1   parm1   parm2   parm3
+ 
+ 
+              _N_O_T_E:  The varying character string PARMS contains the concatenation of the
+                     specified parameters.  Its length is always a multiple of eight (or
+                     null, if no parameters are specified).
+ 
+ 
+              _T_E_R_M_I_N_A_L__I/__O
+ 
+ 
+                   Terminal input/output can be performed by using the CMS FILEDEF command
+              to direct file I/O to the user's terminal, or by using the PL/I DISPLAY/REPLY
+              commands.  Although the DISPLAY/REPLY facilities deal _o_n_l_y with character
+              strings, all possible uses can be accomplished by the following techniques:
+ 
+ 
+ 
+                   1.  Character I/O
+                       For simple character strings, the DISPLAY/REPLY facilities
+                       are convenient to use.
+ 
+ 
+                       a.  Output message only:
+                           DISPLAY (message);
+                       Example:  DISPLAY ('HELLO THERE')
+ 
+ 
+                       b.  Output message followed by response:
+                           DISPLAY (message) REPLY (response);
+                       Example:  DISPLAY ('ENTER YOUR NAME')  REPLY  (INPUT)
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+                                                                                        PAGE 10
+ 
+                       where INPUT is declared to be a character variable.
+ 
+ 
+                       c.  Input only:
+                           DISPLAY (' ')  REPLY  (response);
+                       Example:  DISPLAY (' ')  REPLY  (INPUT)
+ 
+ 
+                       where INPUT is declared to be a character variable.
+ 
+ 
+                   2.  Nonformat Simple I/O
+                       For input/output that is not a simple character string, the PL/I con-
+                       versions often work adequately.
+ 
+ 
+                       Examples:
+ 
+ 
+                       a.  DISPLAY (VARIABLE)
+                           Where VARIABLE can be any simple variable (that is, integer, float-
+                           ing-point, character string, etc.) it is converted to a character
+                           string by the default format, and printed.
+ 
+ 
+                       b.  DISPLAY ('THE VALUE OF N IS'    N):
+                           The value of N is converted to a character string, concatenated with
+                           the message "THE VALUE OF N IS", and printed.
+ 
+ 
+                       c.  DISPLAY ('ENTER VALUE OF N')  REPLY  (INPUT):
+                           N = INPUT;
+                           The number entered is accepted as a character string and converted
+                           to a number by the N = INPUT statement.  If INPUT contains an illegal
+                           representation for a number, a CONVERSION error results.
+ 
+ 
+                   3.  Full PL/I Format Capabilities
+                       The full PL/I format capabilities can be used by creating formatted
+                       strings using the GET STRING and PUT STRING commands.  Regular PL/I
+                       input/output utilizes the LIST or EDIT mode format control.
+ 
+ 
+                       a.  A typical output statement might be
+                           PUT FILE (SYSPRINT)  EDIT (A, B, C) F (8,0), F (8,0), F (7,2));
+ 
+ 
+                            To accomplish the same function to the terminal
+                       PUT STRING (OUTPUT) EDIT (A, B, C) F (8,0), F (8,0), F (7,2));
+                       DISPLAY (OUTPUT);
+                            where OUTPUT is declared to be a sufficiently long character string.
+ 
+ 
+                       b.  A typical input statement might be
+                       GET FILE (SYSIN) EDIT (A, B, C) (F(8,0), F(8,0), F(7,2));
+                           To accomplish the same function to the terminal
+                       DISPLAY (' ') REPLY (INPUT);
+                       GET STRING (INPUT)  EDIT (A, B, C), (F(8,0), F(8,0), F(7,2));
+ 
+ 
+ 
+ 
+ 
+ 
+                                                                                        PAGE 11
+ 
+                           where INPUT is declared to be a sufficiently long character string.
+ 
+ 
+              _I/__O__V_I_A__F_I_L_E_S
+ 
+ 
+                   Extensive input/output file capabilities are available in PL/I.  At present,
+              CMS has very limited support for PL/I file I/O.  Those capabilities are briefly
+              described here.
+ 
+ 
+                   1.  File Names
+                       A reference to a file in PL/I requires the use of a filename.  A
+                   filename of DATA in PL/I corresponds to a CMS file named FILE DATA.
+                   Thus, the standard PL/I files SYSPINT and SYSIN correspond to the DMS
+                   files FILE SYSPRINT and FILE SYSIN, respectively.  These may be entered
+                   by FILEDEF:
+                       FI SYSIN DSK Y DATA LRECL80
+                       FI SYSPRINT PTR
+                       PUT FILE (FL00) EDIT (A, B, C) LRCFMS)
+                       FI GLOP TAP1
+ 
+ 
+                   2.  File Descriptions
+                       Block size and record format must be specified for all PL/I files
+                   except SYSPRINT.  This may be done in either one of two ways;  by using
+                   the CMS FILEDEF command to specify these values before program execution,
+                   or by using the PL/I DECLARE statement within the PL/I program.  For
+                   maximum flexibility it is recommended that the CMS FILEDEF facility be
+                   used, thus eliminating the need for recompilation should these descriptions
+                   change.  The file SYSPRINT defaults to V(129).
+ 
+ 
+                   3.  File Operations
+ 
+ 
+                       All forms of files, except INDEXED and teleprocessing, are supported
+                   under CMS.  The following commands may be used:
+ 
+ 
+                       a.  _O_P_E_N
+                       There is no real need for using OPEN, as the first GET/PUT or READ/
+                       WRITE to a file causes it to automatically open.  Since the OPEN
+                       routine is dynamically loaded, there is usually a noticeable pause
+                       when an OPEN occurs.  To save time, you should open all files in a
+                       single statement.
+ 
+ 
+                       b.  _G_E_T/__P_U_T
+                       All forms of GET/PUT can be used - of course, the file must have
+                       been declared as STREAM.
+ 
+ 
+                       c.  _R_E_A_D/__W_R_I_T_E
+                       All forms of SEQUENTAAL forms of READ/WRITE can be used - the
+                       file must have been declared as RECORD.
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+                                                                                        PAGE 12
+ 
+                       d.  _C_L_O_S_E
+                       Before a file is switched from GET to PUT, PUT to GET, READ to
+                       WRITE, WRITE to READ, it must be CLOSED.
+ 
+ 
+ 
+                   _N_o_t_e:  Files are not automatically erased.  Writing into an already
+              existing file results in appending records to the end of the original file
+              or rewriting the records.  This depends upon the position of the file's WRITE
+              POINTER which resulted from the file's previous usage.  The PL/I CLOSE state-
+              ment resets the Write Pointer to the beginning of the file so that later PUT
+              or WRITE statements will overwrite the previous records.  Most CMS commands,
+              such as EDIT, leave the Write Pointer at the end of the file so that later
+              PL/I PUT or WRITE statements will cause records to be appended to the end of
+              the file.  There is one exception - the file SYSPRINT is automatically
+              erased at the beginning of execution.
+ 
+ 
+ 
+                   When creating REGIONAL files, the PL/I access methods format a new file
+              with dummy records.  The XTENT Option of the CMS FILEDEF command must be
+              used to indicate the number of records to be formatted.  Once A REGIONAL file
+              has been created, it cannot be enlarged without being recreated.
+ 
+ 
+ 
+                   _W_A_R_N_I_N_G_:  Although the OPEN statement is not needed, due to the signifi-
+              cant overhead associated with implicit OPEN's (caused by GET, PUT, READ, WRITE),
+              it is recommended that _a_l_l files be OPEN'd explicitly, at the beginning, by a
+              single OPEN statement.  The form of the OPEN statement is
+ 
+ 
+                   OPEN FILE (file1), FILE(file2, FILE (file3),...;
+ 
+ 
+              It is neither necessary nor advisable to OPEN any files that are not used in
+              the program including SYSIN and SYSPRINT.
+ 
+ 
+ 
+              _E_R_R_O_R__R_E_C_O_V_E_R_Y
+ 
+ 
+                   PL/I attempts to catch all execution errors such as invalid conversion,
+              program interrupts, and input/output errors, and prints an appropriate message
+              on SYSPRINT.  The message that is placed into the FILE SYSPRINT is also trans-
+              ferred to the user's terminal.
+ 
+ 
+                   Occasionally, the message INTERRUPT IN ERROR HANDLER occurs.  This means
+              that PL/I has been unable to recover from an error condition.  There are three
+              main reasons:
+                   1.  The compiler has generated incorrect code or there is a malfunction
+                       of a library routine - that is, system error;
+                   2.  A subscript has exceeded its bounds and destroyed some arbitrary area
+                       of memory - usually a part of the program, or;
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+                                                                                        PAGE 13
+ 
+                   3.  Parameters have been passed incorrectly (that is, scalar instead
+                       of array) causing incorrect addresses to be used.  The second problem
+                       can be avoided by enabling the SUBSCRIPTRANGE check by making the
+                       first statement of each subroutine:
+ 
+ 
+                       (SUBSCRIPTRANGE):
+ 
+ 
+              _S_Y_S_I_N/__S_Y_S_P_R_I_N_T__T_O__U_S_E_R_'_S__T_E_R_M_I_N_A_L
+ 
+ 
+                   Occasionally, it is desirable to use the full PL/I GET/PUT LIST, EDIT,
+              and DATA facilities with the user's terminal.  Furthermore, it is often de-
+              sirable to have programs that can use the terminal for testing with small
+              quantities of data, but later use files for large-scale runs.  This can be
+              accomplished by using the CMS FILEDEF facility to direct file input/output to
+              the terminal.
+ 
+ 
+ 
+                   _E_x_a_m_p_l_e:
+ 
+ 
+                   FILEDEF SYSPRINT CON
+                   LOAD prog                     or           FILEDEF SYSPRINT CON
+                   START                                      $ prog
+ 
+ 
+ 
+              where prog is a TEST file created by the PL/I compiler.
+ 
+ 
+              _N_O_T_E_S_:
+ 
+ 
+                   a.  SYSIN and SYSPRINT are STREAM input/output files; as a result, they do
+                   not always respond to the terminal as the user might expect.  In particular,
+                   a PUT statement merely places information into an output buffer; the buffer
+                   is not actually printed until the buffer becomes full, or, until a PUT with
+                   the SKIP option is encountered.  Therefore, the sequence:
+ 
+ 
+                        PUT LIST ('READY');
+                        PUT SKIP LIST ('ENTER ARGS');
+                        GET LIST (A, B, C);
+                        PUT SKIP LIST ('THANK YOU');
+ 
+ 
+                   prints "READY' and then request A, B, and C input _b_e_f_o_r_e printing "ENTER ARGS'
+                   (which is still in the current print buffer).  The "ENTER ARGS' message is not
+                   printed until _a_f_t_e_r reading the arguments|
+ 
+ 
+                   Ways to overcome this problem are use DISPLAY and DISPLAY/REPLY instead of
+                   GET/PUT, or place a PUT SKIP;  after each PUT statement.
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+                                                                                        PAGE 14
+ 
+                   b.  If an explicit OPEN is used for SYSIN, the stream input mechanism of
+                   PL/I will request the first input line immediately even though a GET state-
+                   ment has not been encountered yet.  That input line is saved and used for
+                   later GET statements.  This is not usually a serious problem but can be con-
+                   fusing if output was expected prior to entering input.  Therefore, the
+                   sequence:
+ 
+ 
+                   OPEN FILE (SYSIN), FILE (SYSPRINT);
+                   PUT LIST ('ENTER ARGS');
+                   PUT SKIP;
+                   GET LIST (A, B, C);
+ 
+ 
+                   would unlock the keyboard to accept an input line before printing "ENTER
+                   ARGS' even though the PUT SKIP was used (see Note 1).  This is due to the
+                   explicit OPEN for SYSIN.
+ 
+ 
+                   There are several ways to overcome this problem:  1)  use DISPLAY and
+                   DISPLAY/REPLY instead of GET/PUT, or 2)  do not explicitly open SYSIN but
+                   let first GET statement cause implicit open.
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 

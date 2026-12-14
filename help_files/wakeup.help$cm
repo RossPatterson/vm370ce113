@@ -1,0 +1,13 @@
+$TIMER(number)
+$TIMER('CANCEL')
+$WAIT('TIMER',
+$MSG(
+$SMSG(
+$TAPE('WRITE',data)
+$ACGRP(userID)
+$CONSL(
+$ASCLN(
+$ASCR(
+$ASCW(
+$ASCWP(
+$ASCWR(

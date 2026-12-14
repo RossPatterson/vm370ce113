@@ -1,0 +1,12 @@
+DROPBUF                                                     CMS Nucleus command 
+                                                                                
+Use the DROPBUF command to discard one or more program stack buffers.           
+                                                                                
++----------+------------------------------------------------------------------+ 
+| DROPBUF  | number                                                           | 
++----------+------------------------------------------------------------------+ 
+where:                                                                          
+                                                                                
+number   is the number of the lowest program stack buffer to be discarded.      
+                                                                                
+If number is not specified, the current program stack buffer is discarded.      

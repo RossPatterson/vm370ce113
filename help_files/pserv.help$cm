@@ -1,0 +1,49 @@
+PSERV                                                     CMS User Area command
+                                                                               
+   Use the  PSERV command in  CMS/DOS to copy,  display, print, or  punch a    
+   procedure from  the DOS/VS procedure library.                               
+                                                                               
+   The format of the PSERV command is:                                         
++----------+------------------------------------------------------------------+
+| PSERV    | procedure [ft|PROC] [(options...[)]]                             |
+|          |                                                                  |
+|          | options:                                                         |
+|          | DISK     PRINT     PUNCH     TERM                                |
++----------+------------------------------------------------------------------+
+   where:                                                                      
+                                                                               
+   procedure   specifies the  name of  the procedure  in the  DOS procedure    
+               library that you want to copy, print, punch, or display.        
+                                                                               
+   ft          specifies the  filetype of  the file to  be created  on your    
+               A-disk. ft defaults to PROC if  a filetype is net specified;    
+               the filename is always the same as the procedure name.          
+                                                                               
+   Options:  You may  enter as  many options  as you wish, depending on the    
+   functions you want to perform.                                              
+                                                                               
+     DISK       copies  the procedure  to  a CMS  file. If  no options  are    
+                specified, DISK is the default.                                
+                                                                               
+     PRINT      spools a copy of the procedure to the virtual printer.         
+                                                                               
+     PUNCH      spool a copy of the procedure to the virtual punch.            
+                                                                               
+     TERM       displays the procedure on your terminal.                       
+ 
+Usage Notes:                                                                   
+                                                                               
+   1.  You cannot execute  DOS/VS procedures in CMS/DOS.  You  can use the     
+       PSERV command to copy an existing DOS/VS procedure onto a CMS disk,     
+       use the CMS  Editor to change or add DOS/VS  job control statements     
+       to it, and then spool it to  the reader of a DOS/VS virtual machine     
+       for execution.                                                          
+                                                                               
+   2.  The PSERV command ignores current assignments of logical units, and     
+       directs output according to the option list.                            
+                                                                               
+                                                                               
+Responses:                                                                     
+                                                                               
+   When  you issue  the TERM  option, the  procedure is  displayed at your     
+   terminal.                                                                   

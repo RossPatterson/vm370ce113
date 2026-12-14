@@ -1,0 +1,157 @@
+VM/370 Community Edition CMS Commands and Help Topics
+ 
+ACCESS    Make a CMS minidisk and its files available to your virtual machine.
+AMSERV    Define, alter, list, copy, or delete VSAM objects in CMS/DOS.
+ASSEMBLE  Assemble an Assemble F source statement file.
+ASSGN     Assign or unassign DOS system or logical units in CMS/DOS.
+BASIC     Run a BASIC program with CALL-OS BASIC.
+BISON     Invoke the BISON parser generator.
+BLOCKTAP  Intercept TAPEIO calls to read/write Waterloo and VMSHARE tapes.
+BWBASIC   Run a BASIC program with the Bywater BASIC Interpretor.
+CHECK380  Set return code indicating whether S/380 mode is in effect.
+CKFSTYPE
+CLOAD     Load a C program (compiled with GCCE) into memory.
+CLRSCRN   Clear the screen of a 3270 display terminal.
+CLS       Clear the screen of a 3270 display terminal.
+CMP       CMS port of GNU CMP compare utility.
+CMSBATCH* Invoke the CMSBATCH facility.
+CMSGEND   Generate a new CMS module or loadlib.
+COBOL     Run a COBOL program.
+COMPARE   Compare two CMS disk files and display the differences.
+CONWAIT   Wait until all pending terminal I/O is complete.
+COPYFILE  Copy one or more input files and creates an output file.
+CP        Issue a CP command and display, stack or discard its output.
+CPEREP*   Format and print EREP records.
+CPYFIL    CMS port of GNU CPYFIL copy utility.
+DDR       Dump, restore, or print VM/370 mini-disks.
+DEBUG     Test and debug programs.
+DIAL      Connect a terminal to a logged on multiple-access virtual machine.
+DIFF      CMS port of GNU DIFF file comparison utility.
+DIFF3     CMS port of GNU DIFF3 file comparison utility
+DIR       List information about CMS files.
+DIRECT    Update the VM/370 system user directory.
+DISCOMM   Spool a record of up to 17 parameters to a user.
+DISK      Punch CMS disk files to the virtual punch in a restorable format.
+DISKMAP   REXX program to map the minidisks specified in the USER DIRECT file.
+DLBL      Define VSE, CMS and VSAM files and libraries in CMS/DOS.
+DOSLIB    Delete, compact, or list DOS phase libraries in CMS/DOS.
+DOSLKED   Link edit text and module files into executable form in CMS/DOS.
+DROP      Release and detach a minidisk based on the filemode.
+DROPBUF   Delete a program stack buffer.
+DSERV     Display directory information for libraries in CMS/DOS.
+EDIT      Invoke the CMS file editor.
+EMIT      Display text at the terminal, avoiding tokenization.
+ERASE     Delete CMS files.
+ESERV     Copy VSE source statement libraries to CMS disk files in CMS/DOS.
+EXEC      Execute CMS commands, EXEC or REXX procedures.
+EXECIO    Perform disk, card and print I/O and CP commands from an EXEC.
+EXECUTIL  Utility program for use with EXEC programs.
+EXPLOIT   Utility program to execute a command for each file in a CMS EXEC.
+FETCH     Load CMS/DOS executable into memory for execution in CMS/DOS.
+FILEDEF   Provide data definitions for OS and CMS ddnames.
+FINIS     Close open files.
+FLEX      CMS Port of the GNU FLEX lexical analyser generator.
+FLIST     Manipulate CMS files from a displayed list.
+FORMAT    Initialize or label a mini-disk.
+FORTH     Run a FORTH program.
+FORTRAN   Compile a FORTRAN program with the FORTRAN G compiler.
+FORTRANG  Compile a FORTRAN program with the FORTRAN G compiler.
+FORTRANH  Compile a FORTRAN program with the FORTRAN H compiler.
+GCC       Compile a C program with the GNU C compiler.
+GCCE
+GCCLIB    Information on the GCCLIB native C runtime library.
+GENDIRT   Create or Update a CMS auxiliary directory.
+GENMOD    Create MODULE (executable) files on a CMS mini-disk.
+GIMME     Link to and access a minidisk.
+GLOBAL    Identify libraries to be searched.
+HB        Stop execution of a CMS batch virtual machine after current job.
+HELP      Display helpful information about CMS and CP commands.
+HEXDUMP
+HEXPRINT  Make printable EBCDIC and hexadecimal representation of a CMS file.
+HI        Halt interpretation of a REXX program.
+HO        Halt recording of trace information.
+HT        Stop terminal output from a command.
+HX        Halt execution of CMS or CMS/DOS program.
+IDENTIFY  Display the current userID, RSCS ID, and time information.
+INCLUDE   Read one or more TEXT files and load them into storage.
+IPL       Simulate an Initial Program Load function in a virtual machine.
+LISTDS    List information on accessed OS or DOS disks.
+LISTFILE  List information about CMS files.
+LISTIO    List assigned system and programmer logical units in CMS/DOS.
+LOAD      Load TEXT files into storage in preparation for START or GENMOD.
+LOADMOD   Load a CMS disk resident module into storage.
+LOADVFCB  Load a forms control buffer image into a 3203 or 3211 printer.
+MACLIB    Create or modify CMS macro libraries.
+MATCH     Extended file comparison utility
+MAKEBUF   Create a new program stack buffer.
+MODMAP    Display load map associated with an executable module file.
+MOVEFILE  Move date between VM-supported devices.
+NUCXDROP  Unload a CMS nucleus extension.
+NUCXMAP   List currently loaded CMS nucleus extensions.
+NUCXTEXT  Load a Nucleus Extension from a TEXT file.
+OPTION    Change options for the DOS/VS Cobol Compiler in CMS/DOS.
+PASCAL
+PASCOMP   Compile a Pascal program.
+PASC370
+PASCRUN*  Run a Pascal program.
+PASLINK
+PCODE370* Convert Pascal Pcode into System/370 machine code.
+PLCT      Compile and run a PL/C program.  See PLCTINFO LISTING.
+PLI       Compile a PL/I program with the PL/I F compiler.
+PL360     Compile a PL/360 program.
+PRINT     Print CMS files on a virtual printer.
+PSERV     Copy, list, print, punch a member from a CMS/DOS procedure library.
+PUNCH     Punch a CMS disk file to the virtual punch.
+QUERY     (CMSQUERY) Display information about your CMS virtual machine.
+READCARD  Read from the virtual card reader and create CMS files.
+READY     Set a pending device-end interruption for a virtual device.
+RELEASE   Free an accessed disk.
+RENAME    Change the names of CMS files.
+RESLIB    Load programs into memory as extensions of the CMS nucleus.
+REXX      Information on the REXX interpreter.
+RO        Resume recording of trace information.
+RSERV     Copy, list, print, punch a member from a CMS/DOS relocatable library.
+RT        Resumes typing of the output from a command.
+RUN       Compile, load, and start a program.
+RUNGCIC
+SCAN      Search one or more files for a text pattern.
+SCRIPT*   Format a SCRIPT document.  See SCRIPT LISTING.
+SEGMENT   Load or Delete a Nucleus Extension mapping a saved segment.
+SENTRIES  Count the number of program stack entries.
+SET       (CMSSET) Set attributes of your CMS virtual machine.
+SFBROWSE  Display the contents of a reader spool file.
+SMSG      Send a special message to a virtual machine for processing.
+SNOBOL4*  Run a SNOBOL4 program.
+SO        Temporarily suspend tracing of a program.
+SORT      Sort a fixed length CMS file in ascending EBCDIC order.
+SSERV     Copy, list, print, punch a member from a CMS/DOS source library.
+START     Begin execution of CMS, OS or VSE program previously loaded.
+STATE     Verify the existence a file or files on any accessed disk.
+STATEW    Verify the existence a file or files on any read/write disk.
+SVCTRACE  Turn on or off Supervisor Call tracing.
+SYNONYM   Set synonyms for CMS commands.
+S380      Information on System/380 and 31-bit addressing.
+TAPE      Dump and Load CMS format tapes.
+TAPEMAC   Create a CMS MACLIB from an unloaded partitioned dataset.
+TAPEMAP   Display a map of a tape.
+TAPPDS    Create CMS disk files for use with IEBPTPCH, IBUPDTE or IEHMOVE.
+TE        Stop tracing of REXX programs.
+TS        Begin tracing of REXX programs.
+TXTLIB    Create and manipulate text (object code) libraries.
+TYPE      Display all or part of a CMS file.
+UPDATE    Update a base source program file by applying updates.
+VMARC     Create or read compressed files to/from disk and/or tape.
+VMDUMP    Creates a memory dump for a virtual machine.
+VMFASM*   Update and assemble source file using specified control file.
+VMFMAC*   Update macro libraries.
+VMFPLC2   Process maintenance and other files from VMFPLC2 format tape.
+WELCOME   Information and welcome to the CMS SixPack.
+WATFIV    Runs the Waterloo WATFIV load and go Fortran compiler.
+XCOMPARE  Extended file compare utility.
+ZAP*      Modify or dump MODULE, LOADLIB, or TXTLIB files.
+ 
+Type 'HELP command' to get more information on any of these commands, except
+for QUERY and SET:  type HELP CMSQUERY and HELP CMSSET, respectively.
+ 
+* after the command name means that help is not yet available for that command.
+ 

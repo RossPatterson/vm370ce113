@@ -1,0 +1,31 @@
+PASLINK                                                   Stanford Pascal EXEC
+ 
+Run the Pascal linker.
++----------+------------------------------------------------------------------+
+| PASLINK  | Mainprogram [ Subprogram1 ... Subprogram4 ]                      |
++----------+------------------------------------------------------------------+
+ 
+where:
+ 
+mainpgm     is the name of the Pascal main program to be used as input for the
+            linker. It must have been compiled by the Pascal compiler and must
+            have the filetype TEXT.
+ 
+subpgms     up to 4 Pascal subprograms (modules) compiled by the Pascal
+            compiler with filetype TEXT.
+ 
+Usage:
+ 
+This EXEC LOADs the main program and optional subprograms and builds a MODULE.
+The MODULE has the name of the main program and it contains all the needed
+runtime library functions. see HELP PASCAL PASRUN and Runtime Routines
+for details.
+ 
+The linking process is done using the CMS commands LOAD and GENMOD.
+ 
+Currently, the generated MODULEs do not run successfully. There are some
+problems with file access. A solution is being sought. For the moment, Pascal
+programs must be executed using PASRUN, or PASRUNS, and the executables must be
+stored as object files with filetype TEXT.
+ 
+For help on any PASCAL topic, enter HELP PASCAL topic.

@@ -1,0 +1,54 @@
+SENDFILE                                                  CMS Transient command
+ 
+Use the SENDFILE command to send a CMS disk file to another user on this
+computer or via RSCS to a user on a computer elsewhere in the network.  The
+format of the SENDFILE command is:
++----------+------------------------------------------------------------------+
+| SENDFILE | fn ft [* fm] [TO] address [([CLass c][)]]                        |
++----------+------------------------------------------------------------------+
+where:
+ 
+fn       is the filename of the file to be sent. This field must be specified.
+ 
+ft       is the filetype of the file to be sent. This field must be specified.
+ 
+fm       is the filemode of the file to be sent. If fm is not specified, your
+         A-disk and its extensions are searched.
+ 
+address  identifies the user to whom to send the file. Address can be specified
+         using any of the following formats:
+ 
+           user
+           user@node
+           user AT node
+ 
+         where:
+           user  is the 1 to 8 character identifier of the user to whom you
+                 want to send the file
+           node  is the 1 to 8 character name of the machine on which the user
+                 resides. If this is omitted, the name of the local machine
+                 is used.
+ 
+Options:
+ 
+CLass c  specifies the spool class to be associated with the file. c is a
+         one-character alphameric field whose values can be A through Z, or
+         0 through 9. If the CLass option is not specified, class N is used.
+ 
+The SENDFILE command encodes files in NETDATA format before sending them to
+RSCS for delivery to users on other computers, or to local users' virtual
+readers. The NETDATA encoding enables files to be transmitted between computer
+systems as 80-column punch images. The encoding captures the original file
+name, type, and mode of the original file as well as its format, record length,
+and size. This enables a receiving computer system to reproduce the original
+file as precisely as possible.
+ 
+By default, SENDFILE associates spool class N with the files that it sends.
+This enables a receiving user to identify easily NETDATA-encoded files
+arriving in their virtual reader. The RECEIVE command aligns with this
+default. If you do not specify an explicit spoolid when calling the RECEIVE
+command, it will extract the first class N file in your reader.
+ 
+Typical use of SENDFILE command:
+ 
+  SENDFILE MYPROG FORTRAN TO MYFRIEND@THATHOST

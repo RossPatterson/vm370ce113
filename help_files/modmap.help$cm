@@ -1,0 +1,30 @@
+MODMAP                                                    CMS Transient command
+ 
+Use the MODMAP command to display the load map associated with the specified
+MODULE file.  The format of the MODMAP command is:
++----------+------------------------------------------------------------------+
+| MODmap   | fn                                                               |
++----------+------------------------------------------------------------------+
+where:
+ 
+fn       is the filename of the MODULE file whose load map is to be displayed.
+         The filetype of the file must be MODULE; all of your accessed disks
+         are searched for the specified file.
+ 
+Usage notes:
+ 
+1.  You cannot issue a MODMAP command for modules that are CMS transient area
+    modules or that have been created with the NOMAP option of the GENMOD
+    command.
+ 
+2.  When in CMS SUBSET mode, a MODMAP that requires a LOADMOD into the user
+    area will receive a return code 32 from LOADMOD.
+ 
+Responses:
+ 
+The load map associated with the file is displayed at the terminal, in the
+format:
+   NAME      LOCATION
+    .           .
+    .           .
+    .           .

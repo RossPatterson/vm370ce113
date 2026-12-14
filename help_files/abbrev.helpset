@@ -1,0 +1,20 @@
+SET                                                       CMS Transient command 
+                                                                                
++----------+------------------------------------------------------------------+ 
+|          |                                                                  | 
+| SET      | ABBREV ON|OFF                                                    | 
+|          |                                                                  | 
++----------+------------------------------------------------------------------+ 
+                                                                                
+ABBREV ON | OFF                                                                 
+         controls whether the system accepts system and user abbreviations for  
+         command names, or only full command names or the full synonym.         
+                                                                                
+         ON accepts system and user abbreviations for command names.  The       
+         SYNONYM command makes synonym  abbreviations available.                
+                                                                                
+         OFF accepts only the full command name or the full synonym for the     
+         command name.                                                          
+                                                                                
+         For a discussion of the relationship of the SET ABBREV and SYNONYM     
+         commands, type HELP SYNONYM.                                           

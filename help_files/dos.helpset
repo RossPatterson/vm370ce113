@@ -1,0 +1,24 @@
+SET                                                       CMS Transient command 
+                                                                                
++----------+------------------------------------------------------------------+ 
+|          |                                                                  | 
+| SET      | DOS ON [mode [(VSAM[)]]]|OFF                                     | 
+|          |                                                                  | 
++----------+------------------------------------------------------------------+ 
+                                                                                
+DOS ON [mode [(VSAM[)]]] | OFF                                                  
+         turns on or off the CMS/DOS environment.                               
+                                                                                
+         ON places your CMS virtual machine in the CMS/DOS environment. The     
+         logical unit SYSLOG is assigned to your terminal.                      
+                                                                                
+         'mode' specifies the mode letter at which the VSE system residence is  
+         accessed; the logical assignment of SYSRES is made for the indicated   
+         mode letter.                                                           
+                                                                                
+         VSAM specifies that you are going to use the AMSERV command or you are 
+         going to execute programs to access VSAM data sets.                    
+                                                                                
+         OFF returns your virtual machine to the normal CMS environment.  All   
+         previously assigned system and programmer logical units are            
+         unassigned.                                                            

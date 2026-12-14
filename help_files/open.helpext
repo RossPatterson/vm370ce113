@@ -1,0 +1,51 @@
+OPEN                                              REXX Function Package Routine
+ 
+Use the OPEN external subroutine of REXX to open a disk file for input or
+output.
+ 
+The OPEN external subroutine does not return data to the caller as an external
+function would do, so the CALL instruction of REXX must be used:
+ 
++-----------------------------------------------------------------------------+
+| CALL OPEN fileid <,recfm<,lrecl>>                                           |
++-----------------------------------------------------------------------------+
+ 
+where:
+ 
+fileid is the filename, filetype, and filemode of the target file
+ 
+recfm is the record format of the file, and may be F (for fixed-length records)
+       or V (for variable-length records)
+ 
+lrecl is the record length of the file
+ 
+If no filemode is specified, then '*' is assumed for the filemode.
+ 
+If  the target  file already  exists, then  the recfm  and lrecl  arguments are
+ignored and the actual characteristics of the file are used.
+ 
+If  the  target  file does  not  exist,  and  if  neither recfm  nor  lrecl  is
+specified, then F  is assumed for recfm  and 80 is assumed for  lrecl. If recfm
+is specified as  F but no lrecl is  specified, then 80 is assumed.  If recfm is
+specified as V but no lrecl is specified, then 255 is assumed.
+ 
+Although  the READ  and WRITE  external subroutines  will automatically  OPEN a
+file before  reading or writing,  an explicit call to  OPEN should be  given if
+the  file is  to  be written  and includes  (or  will include)  variable-length
+records longer than 255 bytes.
+ 
+On return from the OPEN external subroutine, the variable RC will contain:
+ 
+ReturnCode  Meaning
+     0      normal completion
+    20      fileid contains an unacceptable character
+    28      file does not exist (it was opened for output)
+   100      no fileid specified
+   101      unacceptable fileid specified
+   102      unacceptable number specified for record length (lrecl)
+   103      file was already open
+   105      unacceptable record length (lrecl) specified
+   106      unacceptable record format (recfm) specified
+ 
+Any other return code is usually accompanied  by an error message issued by CMS
+to explain the problem.

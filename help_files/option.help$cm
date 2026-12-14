@@ -1,0 +1,74 @@
+OPTION                                                    CMS Transient command
+                                                                               
+   Use the OPTION command to change any or all of the options in effect for    
+   the DOS/VS COBOL compiler in CMS/DOS.                                       
+                                                                               
+   The format of the OPTION command is:                                        
++----------+------------------------------------------------------------------+
+| OPTION   | [options...]                                                     |
+|          |                                                                  |
+|          | options:                                                         |
+|          | DUMP|NODUMP     DECK|NODECK     LIST|NOLIST     LISTX|NOLISTX    |
+|          | SYM|NOSYM       XREF|NOXREF     ERRS|NOERRS     48C|60C          |
++----------+------------------------------------------------------------------+
+                                                                               
+   Options:   If an  invalid option is  specified on the command  line, an     
+     error message is issued for that  option; all other valid options are     
+     accepted. Only  those options  specified are  altered, and  all other     
+     options remain unchanged.                                                 
+                                                                               
+     DUMP    dumps the registers and the  virtual partition on the virtual     
+             SYSLST device in the case of abnormal program end.                
+                                                                               
+     NODUMP  suppresses the DUMP option.                                       
+                                                                               
+     DECK    punches the  resulting object  module on  the virtual  SYSPCH     
+             device.  If you do not issue an ASSGN command for the logical     
+             unit SYSPCH  before invoking the  compiler, the text  deck is     
+             written to your CMS A-disk.                                       
+                                                                               
+     NODECK  suppresses the DECK option.                                       
+                                                                               
+     LIST    writes the output listing of the  source module on the SYSLST     
+             device.                                                           
+                                                                               
+     NOLIST  suppresses the LIST  option.  This option overrides  the XREF     
+             option as it does in DOS/VS.                                      
+                                                                               
+     LISTX   produces a procedure division map on the SYSLST device.           
+                                                                               
+     NOLISTX suppresses the LISTX option.                                      
+                                                                               
+     SYM     prints a Data Division map on SYSLST.                             
+                                                                               
+     NOSYM   suppresses the SYM option.                                        
+                                                                               
+     XREF    writes the output symbolic cross-reference list on SYSLST.        
+                                                                               
+     NOXREF  suppresses the XREF option.                                       
+                                                                               
+     ERRS    writes an output listing of all  errors in the source program     
+             on SYSLST.                                                        
+                                                                               
+     NOERRS  suppresses the ERRS option.                                       
+                                                                               
+     48C     Uses the 48-character set.                                        
+     60C     Uses the 60-character set.                                        
+ 
+Usage Notes:                                                                   
+                                                                               
+   1.  If you  enter the OPTION command  with no options, all  options are     
+       reset to their  default values, that is, the  default settings that     
+       are  in effect  when you  enter the  CMS/DOS environment.   CMS/DOS     
+       defaults are not necessarily the same  as the defaults generated on     
+       the DOS/VS system being used and  do not include additional options     
+       that are available with some DOS compilers.                             
+                                                                               
+   2.  The OPTION command has no effect on the DOS/VS PL/I compiler nor on     
+       any of the OS language compilers in CMS.                                
+                                                                               
+                                                                               
+Responses:                                                                     
+                                                                               
+   None.  To display a  list of options currently in effect, use the QUERY     
+   command with the OPTION operand.                                            

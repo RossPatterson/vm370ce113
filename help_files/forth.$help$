@@ -1,0 +1,565 @@
+                                                                                
+!!FORTH                                                                         
+This implementation of FORTH has the following built-in functions:              
+     :        START of a program       0=        equal to zero ?                
+     ;        END   of a program       0<        less than zero ?               
+     +        addition                 0>;        greater than zero ?           
+     -        subtraction              ABS       absolute value                 
+     *        multiplication           ALOG      antilog to base e              
+     /        division                 COS       cosine function                
+     **       exponentiation           DEC       get decimal portion            
+     */       multiply divide          DEG       convert to degrees             
+     MOD      modulus                  INT       get integer portion            
+     /MOD     divide modulus           LOG       log to base e                  
+     */MOD    mult/div modulus         MAX       get max of 2 numbers           
+     +-       change sign              MIN       get min of 2 numbers           
+     =        equal ?                  RAD       convert to radians             
+     <        less than ?              SIN       sine function                  
+     >        greater than ?           SQR       square a number                
+     ^=       not equal ?              TAN       tangent function               
+!!!!                                                                            
+     ROOT     get square root          MINUS     make negative                  
+     .        print top of stack       .S        print all of stack             
+     .'       print characters         .BEGIN    begin block                    
+     .DO      DO loop                  +DO       DO loop with STEP              
+     .CR      carriage return          .IF       IF control                     
+     .VL      list variables           .VAR      create variable                
+     .DELP    delete program           .HELP     display HELP panels            
+     .LEAVE   leave a DO loop          ?         display HELP panels            
+     .LIST    list all programs        .PROG     list a program                 
+     .SAVE    save a program           .UNTIL    goes with BEGIN                
+     .WHILE   goes with BEGIN          .REPEAT   goes with BEGIN                
+     CLEAR    clear the stack          DEPTH     get the stack depth            
+     DROP     remove top of stack      DUP       duplicate top of stack         
+     -DUP     duplicate if nonzero     ?DUP      same as -DUP                   
+     END      exit from FORTH          I        get the control variable        
+     ROT      puts 3rd on top          OVER      copies 2nd to top              
+     PICK     copies nth to top        PULL      get top of stack               
+     SWAP     swap top 2 values                                                 
+!!!!                                                                            
+When FORTH starts, it loads any extensions you may have from a file             
+named FORTH $PROG$ A.  Any extensions you create during a session are           
+optionally saved back to the same file at the end of the session or at          
+any time if requested.                                                          
+                                                                                
+After initialization it displays the ? prompt and awaits input.  FORTH          
+manipulates data on a First-In-Last-Out stack and uses Reverse Polish           
+notation for all calculation steps. For example to add 2 and three you          
+could do the following after the prompt.                                        
+                                                                                
+2  <ENTER>                                                                      
+3  <ENTER>                                                                      
++  <ENTER>                                                                      
+.  <ENTER>                                                                      
+                                                                                
+FORTH responds with the result as follows:                                      
+5.                                                                              
+!!!!                                                                            
+The calculation could also be done on one line of input thus:                   
+2 3 + . <ENTER>                                                                 
+                                                                                
+Other arithmetic operations are:                                                
+      -        subtraction                                                      
+      +        addition                                                         
+      *        multiplication                                                   
+      /        division                                                         
+      **       exponentiation                                                   
+      */       multiply then divide                                             
+      mod      get modulus                                                      
+      /mod     divide then get modulus                                          
+      */mod    multiply then divide then get modulus                            
+      +-       change sign                                                      
+!!!!                                                                            
+Other operations that can be performed are:                                     
+      abs          make the top of stack positive                               
+      minus        make the top of stack negative                               
+      dec          get the decimal portion                                      
+      depth        get the depth of the stack                                   
+      drop         remove the top of stack                                      
+      pull         remove the top of stack                                      
+      dup          duplicate the top of stack                                   
+      -dup         duplicate the top of stack if non-zero                       
+      ?dup         same as -dup                                                 
+      swap         swaps the top two values on the stack                        
+      over         copies 2nd value to the top of the stack                     
+      rot          puts 3rd value to the top of the stack                       
+      pick         copies nth value to top of stack                             
+                   (n is taken from top of stack first)                         
+!!!!                                                                            
+operations continued..........                                                  
+      int          get the integer portion                                      
+      max          get the maximum of the top 2 stack values                    
+      min          get the minimum of the top 2 stack values                    
+      root         get the square root                                          
+      sqr          get the square                                               
+      log          get the log (base e)                                         
+      alog         get the antilog (base e)                                     
+      deg          convert radians to degrees                                   
+      rad          convert degrees to radians                                   
+      sin          get the sine    (the angle must be in radians)               
+      cos          get the cosine  (the angle must be in radians)               
+      tan          get the tangent (the angle must be in radians)               
+!!!                                                                             
+!!-                                                                             
+-  (minus operator)                                                             
+      Removes the top two values from the stack and subtracts the first         
+      from the second, returning the result to the top of the stack.            
+      eg                                                                        
+      Stack before (top at right)  1  2  3  4  5  6                             
+      Stack after  (top at right)  1  2  3  4  -1                               
+!!!                                                                             
+!!+                                                                             
++  (plus operator)                                                              
+      Removes the top two values from the stack and adds them                   
+      together, returning the result to the top of the stack.                   
+      eg                                                                        
+      Stack before (top at right)  1  2  3  4  5  6                             
+      Stack after  (top at right)  1  2  3  4  11                               
+!!!                                                                             
+!!+                                                                             
+/  (divide operator)                                                            
+      Removes the top two values from the stack and divides the first           
+      into the second, returning the result to the top of the stack.            
+      eg                                                                        
+      Stack before (top at right)  1  2  3  4  15  5                            
+      Stack after  (top at right)  1  2  3  4  3                                
+!!!                                                                             
+!!**                                                                            
+** (exponentiation operator)                                                    
+      Removes the top two values from the stack and raises the first to         
+      the power of the second, returning the result to the top of the           
+      stack.                                                                    
+      eg                                                                        
+      Stack before (top at right)  1  2  3  4  3  2                             
+      Stack after  (top at right)  1  2  3  4  8                                
+!!!                                                                             
+!!*/                                                                            
+*/ (multiply-divide operator)                                                   
+      Removes the top three values from the stack and multiplies the            
+      the last two together.  Then it divides the result by the first           
+      returning the final result to the top of the stack.                       
+      eg                                                                        
+      Stack before (top at right)  1  2  3  4  6  2                             
+      Stack after  (top at right)  1  2  3  12                                  
+!!!                                                                             
+!!MOD                                                                           
+mod (modulus operator)                                                          
+      Removes the top two values from the stack and divides the second          
+      by the first and returns the remainder to the top of the stack.           
+      eg                                                                        
+      Stack before (top at right)  1  2  3  4  13  6                            
+      Stack after  (top at right)  1  2  3  4  1                                
+!!!                                                                             
+!!/MOD                                                                          
+/mod (divide-modulus operator)                                                  
+      Removes the top two values from the stack and divides the second          
+      by the first and returns the quotient to the top of the stack             
+      and the remainder just below it (stack-1).                                
+      eg                                                                        
+      Stack before (top at right)  1  2  3  4  13  6                            
+      Stack after  (top at right)  1  2  3  4  1  2                             
+!!!                                                                             
+!!*/MOD                                                                         
+*/mod (multiply-divide-modulus operator)                                        
+      Removes the top three values from the stack and multiplies                
+      the second two together.  Then it divides the result by the first         
+      returning the remainder to the top of the stack.                          
+      eg                                                                        
+      Stack before (top at right)  1  2  3  5  7  4                             
+      Stack after  (top at right)  1  2  3  3  8                                
+!!!                                                                             
+!!+-                                                                            
++-  (change sign operator)                                                      
+      Changes the sign of the value at the top of the stack.                    
+      eg                                                                        
+      Stack before (top at right)  1  2  3  4  6  2                             
+      Stack after  (top at right)  1  2  3  4  6  -2                            
+!!!                                                                             
+!!.ABS                                                                          
+ABS                                                                             
+      Removes the top value from the stack and after forcing it positive        
+      returns it to the top of the stack.                                       
+      eg                                                                        
+      Stack before (top at right)  1  2  3  4  6  -2                            
+      Stack after  (top at right)  1  2  3  4  6  2                             
+!!!                                                                             
+!!.MINUS                                                                        
+MINUS                                                                           
+      Removes the top value from the stack and after forcing it negative        
+      returns it to the top of the stack.                                       
+      eg                                                                        
+      Stack before (top at right)  1  2  3  4  6  2                             
+      Stack after  (top at right)  1  2  3  4  6  -2                            
+!!!                                                                             
+!!DEC                                                                           
+DEC                                                                             
+      Removes the top value from the stack and then extracts the decimal        
+      portion, which is returned to the top of the stack.                       
+      eg                                                                        
+      Stack before (top at right)  1  2  3  4  6.25                             
+      Stack after  (top at right)  1  2  3  4  .25                              
+!!!                                                                             
+!!INT                                                                           
+INT                                                                             
+      Removes the top value from the stack and then extracts the integer        
+      portion, which is returned to the top of the stack.                       
+      eg                                                                        
+      Stack before (top at right)  1  2  3  4  6.25                             
+      Stack after  (top at right)  1  2  3  4  6                                
+!!!                                                                             
+!!DEPTH                                                                         
+DEPTH                                                                           
+      Counts the number of stack entries and places that number at the          
+      top of the stack.                                                         
+      eg                                                                        
+      Stack before (top at right)  1  2  3  4  6.25                             
+      Stack after  (top at right)  1  2  3  4  6.25  5                          
+!!!                                                                             
+!!DROP                                                                          
+DROP                                                                            
+      Removes the top value from the stack.                                     
+      eg                                                                        
+      Stack before (top at right)  1  2  3  4  6.25                             
+      Stack after  (top at right)  1  2  3  4                                   
+!!!                                                                             
+!!PULL                                                                          
+PULL                                                                            
+      Removes the top value from the stack.                                     
+      eg                                                                        
+      Stack before (top at right)  1  2  3  4  6.25                             
+      Stack after  (top at right)  1  2  3  4                                   
+!!!                                                                             
+!!DUP                                                                           
+DUP                                                                             
+      Places a value at the top of the stack which is equal to the              
+      current top of stack value.                                               
+      eg                                                                        
+      Stack before (top at right)  1  2  3  4  6.25                             
+      Stack after  (top at right)  1  2  3  4  6.25  6.25                       
+!!!                                                                             
+!!-DUP                                                                          
+-DUP                                                                            
+      Places a value at the top of the stack which is equal to the              
+      current top of stack value if that value is NON-ZERO.                     
+      eg                                                                        
+      Stack before (top at right)  1  2  3  4  6.25                             
+      Stack after  (top at right)  1  2  3  4  6.25  6.25                       
+!!!                                                                             
+!!?DUP                                                                          
+?DUP                                                                            
+      Places a value at the top of the stack which is equal to the              
+      current top of stack value if that value is NON-ZERO.                     
+      eg                                                                        
+      Stack before (top at right)  1  2  3  4  6.25                             
+      Stack after  (top at right)  1  2  3  4  6.25  6.25                       
+!!!                                                                             
+!!SWAP                                                                          
+SWAP                                                                            
+      Interchanges the top two stack values.                                    
+      eg                                                                        
+      Stack before (top at right)  1  2  3  4  6.25                             
+      Stack after  (top at right)  1  2  3  6.25  4                             
+!!!                                                                             
+!!OVER                                                                          
+OVER                                                                            
+      Place a value at the top of stack which is equal to that of the           
+      current stack-1.                                                          
+      eg                                                                        
+      Stack before (top at right)  1  2  3  4  6.25                             
+      Stack after  (top at right)  1  2  3  4  6.25  4                          
+!!!                                                                             
+!!ROT                                                                           
+ROT                                                                             
+      Removes the current stack-2 value and replaces it on the top of           
+      stack.                                                                    
+      eg                                                                        
+      Stack before (top at right)  1  2  3  4  6.25                             
+      Stack after  (top at right)  1  2  4  6.25  3                             
+!!!                                                                             
+!!PICK                                                                          
+PICK                                                                            
+      Removes the value at the top of stack.  It uses that number as            
+      an index into the stack and removes that entry from the stack.            
+      eg                                                                        
+      Stack before (top at right)  1  2  4  6.25  3                             
+      Stack after  (top at right)  1  2  6.25                                   
+!!!                                                                             
+!!MAX                                                                           
+MAX                                                                             
+      Removes the first two values from the stack and, after comparing          
+      them, places the largest at the top of stack.                             
+      eg                                                                        
+      Stack before (top at right)  1  2  4  6.25  3                             
+      Stack after  (top at right)  1  2  4  6.25                                
+!!!                                                                             
+!!MIN                                                                           
+MIN                                                                             
+      Removes the first two values from the stack and, after comparing          
+      them, places the smallest at the top of stack.                            
+      eg                                                                        
+      Stack before (top at right)  1  2  4  6.25  3                             
+      Stack after  (top at right)  1  2  4  3                                   
+!!!                                                                             
+!!ROOT                                                                          
+ROOT                                                                            
+      Removes the first value from the stack and after computing its            
+      square root puts that value at the top of stack.                          
+      eg                                                                        
+      Stack before (top at right)  1  2  4  6.25  9                             
+      Stack after  (top at right)  1  2  4  6.25  3                             
+!!!                                                                             
+!!SQR                                                                           
+SQR                                                                             
+      Removes the first value from the stack and after squaring it              
+      puts that value at the top of stack.                                      
+      eg                                                                        
+      Stack before (top at right)  1  2  4  6.25  9                             
+      Stack after  (top at right)  1  2  4  6.25  27                            
+!!!                                                                             
+!!LOG                                                                           
+LOG                                                                             
+      Removes the first value from the stack and after computing its            
+      LOG to the base e, puts that value at the top of stack.                   
+      eg                                                                        
+      Stack before (top at right)  1  2  4  6.25  9                             
+      Stack after  (top at right)  1  2  4  6.25  2.19722458                    
+!!!                                                                             
+!!ALOG                                                                          
+ALOG                                                                            
+      Removes the first value from the stack and after computing its            
+      ANTILOG to the base e, puts that value at the top of stack.               
+      (ie  it raises e to the power of the top of stack).                       
+      eg                                                                        
+      Stack before (top at right)  1  2  4  6.25  2.19722458                    
+      Stack after  (top at right)  1  2  4  6.25  9                             
+!!!                                                                             
+!!DEG                                                                           
+DEG                                                                             
+      Removes the first value from the stack.  It is assumed that this          
+      value represents an angle in RADIANS.  This is converted to               
+      DEGREES and placed at the top of stack.                                   
+      eg                                                                        
+      Stack before (top at right)  1  2  4  3.14159265                          
+      Stack after  (top at right)  1  2  4  180                                 
+!!!                                                                             
+!!RAD                                                                           
+RAD                                                                             
+      Removes the first value from the stack.  It is assumed that this          
+      value represents an angle in DEGREES.  This is converted to               
+      RADIANS and placed at the top of stack.                                   
+      eg                                                                        
+      Stack before (top at right)  1  2  4  180                                 
+      Stack after  (top at right)  1  2  4  3.14159265                          
+!!!                                                                             
+!!SIN                                                                           
+SIN                                                                             
+      Removes the first value from the stack.  It is assumed that this          
+      value represents an angle in RADIANS.  The sine is calculated and         
+      placed at the top of stack.                                               
+      eg                                                                        
+      Stack before (top at right)  1  2  4  1.23456789                          
+      Stack after  (top at right)  1  2  4  0.94400573                          
+!!!                                                                             
+!!COS                                                                           
+COS                                                                             
+      Removes the first value from the stack.  It is assumed that this          
+      value represents an angle in RADIANS.  The cosine is calculated           
+      and placed at the top of stack.                                           
+      eg                                                                        
+      Stack before (top at right)  1  2  4  1.23456789                          
+      Stack after  (top at right)  1  2  4  0.32992907                          
+!!!                                                                             
+!!TAN                                                                           
+TAN                                                                             
+      Removes the first value from the stack.  It is assumed that this          
+      value represents an angle in RADIANS.  The tangent is calculated          
+      and placed at the top of stack.                                           
+      eg                                                                        
+      Stack before (top at right)  1  2  4  1.23456789                          
+      Stack after  (top at right)  1  2  4  2.8612384                           
+!!!                                                                             
+!!.HELP                                                                         
+Entering .HELP or ? will display help panels.                                   
+You may display all of the panels or ask for help on a specific topic.          
+!!!                                                                             
+!!?                                                                             
+Entering ? or .HELP will display help panels.                                   
+You may display all of the panels or ask for help on a specific topic.          
+!!!                                                                             
+                                                                                
+!!:                                                                             
+Programming mode is entered when a word prefixed by : is encountered.           
+FORTH remains in this mode until a ; is found whereupon it reverts to           
+execute mode.                                                                   
+                                                                                
+             :test 2 3 * . ;  <ENTER>                                           
+this could also be entered as follows:                                          
+         :test  <ENTER>                                                         
+         2 3    <ENTER>                                                         
+         *      <ENTER>                                                         
+         .      <ENTER>                                                         
+         ;      <ENTER>                                                         
+Thereafter anytime (during this invocation of FORTH) that the word test         
+is encountered, the result 6 will be printed.                                   
+!!!!                                                                            
+!!.SAVE                                                                         
+A program can be saved as an extension on disk - to be reloaded at any          
+time in the future - by entering for example:                                   
+            :test 2 3 * . ;                                                     
+            .save test                                                          
+In any case, whenever you exit FORTH, you will be asked whether you want        
+to save any programs that you have created, as extentions.  These will          
+be reloaded each time FORTH is entered in the future (unless deleted).          
+!!!!                                                                            
+!!.DELP                                                                         
+A program may be deleted by entering for example:                               
+            .delp test                                                          
+In this case that program is deleted from memory, but NOT from disk.            
+!!!!                                                                            
+!!.LIST                                                                         
+A program may be listed by entering for example:                                
+            .list test                                                          
+In this case the program   test   will be listed on the screen.                 
+!!!!                                                                            
+!!.PROG                                                                         
+To list the names of all programs in FORTHs (memory) directory, enter:          
+            .prog                                                               
+The names of all (in memory) programs will be listed on the screen.             
+!!!!                                                                            
+!!.S                                                                            
+The .S command causes the STACK to be printed on the current line. A            
+line feed is executed when the line becomes full.                               
+The STACK is printed FIFO.                                                      
+!!!                                                                             
+!!.                                                                             
+The . command causes the TOP value on the STACK to be REMOVED and               
+printed                                                                         
+!!!                                                                             
+!!.CR                                                                           
+The  .cr  command causes the pointer for printing the next character            
+to be printed, to be moved to the beginning of the next line.                   
+!!!                                                                             
+!!.'                                                                            
+The .' command causes the CHARACTERS following the quote to be printed.         
+The first blank terminates the string.                                          
+!!!                                                                             
+!!CLEAR                                                                         
+CLEAR                                                                           
+The STACK is cleared and its DEPTH is set to ZERO.                              
+!!!                                                                             
+!!.IF                                                                           
+The .IF statement takes the following form:                                     
+        .IF                                                                     
+           operations                                                           
+        .ELSE                                                                   
+           operations                                                           
+        .THEN                                                                   
+   When FORTH encounters the .IF statement, it removes the value at the         
+   top of the stack and tests it.  If it is non-zero then the statements        
+   following the .IF up to the .ELSE statement are executed,  control           
+   then passes to the statement following the .THEN.  If the value is           
+   zero, then the statements between the .ELSE and the .THEN statements         
+   are executed. After, execution continues with the statements                 
+   following the .THEN.                                                         
+   The .ELSE section may be omitted in which case if the result of the          
+   test is zero then execution continues following the .THEN.                   
+!!!!                                                                            
+   IF statements may be nested so long as each is contained totally             
+   within a .ELSE or .THEN section.  Overlapping will produce                   
+   unpredictable results.                                                       
+   The conditionals that can be used with .IF are:                              
+         =         equals ?                                                     
+         ^=        not equal ?                                                  
+         <         less than ?                                                  
+         >         greater than ?                                               
+         0=        equal to zero /                                              
+         0<        less than zero ?                                             
+         0>        greater than zero ?                                          
+!!!                                                                             
+!!.VAR                                                                          
+Variables may be created and later referenced by name as follows:               
+       3.141592 .var pi                                                         
+A variable named 'pi' has been created with value of 3.141592 and               
+may for the duration of this invocation of FORTH, be used instead               
+of the longer numeric value.                                                    
+!!!!                                                                            
+!!.VL                                                                           
+The word  .VL  is used to list all variables and their values.                  
+!!!                                                                             
+!!.BEGIN                                                                        
+Two forms of the BEGIN construct are available:-                                
+ 1.     .BEGIN                                                                  
+           operations for the conditional test                                  
+        .WHILE                                                                  
+           operations forming the body of the loop                              
+        .REPEAT                                                                 
+   When FORTH encounters the .BEGIN-.WHILE-.REPEAT sequence, the                
+   operations between the words .BEGIN and .WHILE are executed. This            
+   forms the conditional part of the loop.  The word .WHILE tests the           
+   value at the top of the stack.  If it is non-zero then the statements        
+   between the words .WHILE and .REPEAT are executed.  On encountering          
+   the word .REPEAT - the process loops back to the .BEGIN and the              
+   sequence repeats.  This will continue until the value at the top             
+   of the stack is zero at the time the word .WHILE is executed.                
+   The loop body may therefore NOT be executed under some circumstances.        
+!!!!                                                                            
+ 2.     .BEGIN                                                                  
+           operations forming the body of the loop                              
+           operations for the conditional test                                  
+        .UNTIL                                                                  
+   In this case all operations are executed until the word .UNTIL is            
+   encountered.  At this time the top of the stack is tested.  If it            
+   is zero then the process starts again at the .BEGIN statement.               
+   This continues until the top of the stack is non-zero when tested.           
+   In which case execution continues with the word following the                
+   .UNTIL statement.                                                            
+   This loop is therefore executed at least ONCE.                               
+!!!                                                                             
+!!.DO                                                                           
+Two forms of the DO construct are available:-                                   
+ 1.        operations determining the LIMIT value and INITIAL value             
+              of the control variables                                          
+        .DO                                                                     
+           operations forming the body of the loop                              
+        .LOOP                                                                   
+   When FORTH encounters the word .DO,  then the value at the top of            
+   the stack is deemed to be the initial value of the loop and the              
+   second value on the stack is taken to be the limiting value.  The            
+   body of the loop is then executed.  When the .LOOP statement is found        
+   the initial value is incremented by 1.  The initial value is then            
+   compared with the limiting value, and, if this value has been reached        
+   or exceeded, the loop terminates and execution continues with                
+   the statement following the .LOOP word.  Otherwise control passes            
+   back to the .DO statement.                                                   
+   This loop is therefore executed at least ONCE.                               
+!!!!                                                                            
+ 2.        operations determining the LIMIT value , the INITIAL value           
+              and INCREMENT value of the control variables                      
+        +DO                                                                     
+           operations forming the body of the loop                              
+        .LOOP                                                                   
+   When FORTH encounters the word +DO,  then the value at the top of            
+   the stack is deemed to be the increment value of the loop, the second        
+   value on the stack is taken to be the initial value of the control           
+   variable and the third value on the stack represents the limit.  The         
+   body of the loop is then executed.  When the .LOOP statement is found        
+   the initial value is incremented by the increment value  and then            
+   this is compared with the limiting value.  If this has been reached          
+   or exceeded then the loop terminates and execution continues with            
+   the statement following the .LOOP word.  Otherwise control passes            
+   back to the .DO statement.                                                   
+   This loop is therefore executed at least ONCE.                               
+!!!!                                                                            
+   The use of the FORTH word I causes the current value of the control          
+   variable to be placed on the stack.                                          
+   eg                                                                           
+                   10 0                                                         
+                   .DO                                                          
+                   .CR I .                                                      
+                   .LOOP                                                        
+    will cause the numbers 0 to 9 to be printed one below the other.            
+!!!!                                                                            
+!!.LEAVE                                                                        
+    On encountering the word .LEAVE  FORTH will force an exit from a            
+    .DO loop by setting the control variable equal to the limit.                
+!!!                                                                             

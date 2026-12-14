@@ -1,0 +1,13 @@
+SET                                                       CMS Transient command 
+                                                                                
++----------+------------------------------------------------------------------+ 
+|          |                                                                  | 
+| SET      | IMPEX ON|OFF                                                     | 
+|          |                                                                  | 
++----------+------------------------------------------------------------------+ 
+                                                                                
+IMPEX ON | OFF                                                                  
+         controls whether or not EXEC files are treated as commands.  ON treats 
+         EXEC files as commands; an EXEC file is invoked when the filename of   
+         the EXEC file is entered.  OFF does not consider EXEC files as         
+         commands.  You must issue the EXEC command to execute an EXEC file.    

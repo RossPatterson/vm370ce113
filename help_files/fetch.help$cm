@@ -1,0 +1,86 @@
+FETCH                                              CMS Nucleus Resident command
+                                                                               
+   Use  the FETCH  command  in CMS/DOS  to load  an  executable phase  into    
+   storage for execution.                                                      
+                                                                               
+   The format of the FETCH command is:                                         
++----------+------------------------------------------------------------------+
+| FETCH    | phasename [(options...[)]]                                       |
++----------+------------------------------------------------------------------+
+   where:                                                                      
+                                                                               
+   phasename is the  name of the phase  to be loaded into  virtual storage.    
+             CMS searches for the phase:                                       
+                                                                               
+              1.  In a  DOS/VS private core  image library, if  IJSYSCL has    
+                  been defined.                                                
+                                                                               
+              2.  In CMS DOSLIBs that have  been identified with the GLOBAL    
+                  command.                                                     
+                                                                               
+              3.  In the DOS/VS system core image library, if you specified    
+                  the mode letter of the DOS/VS system residence on the SET    
+                  DOS ON command line.                                         
+                                                                               
+   Options:                                                                    
+                                                                               
+     START   specifies  that  once  the  phase   is  loaded  into  storage,    
+             execution should begin immediately.                               
+                                                                               
+     COMP    specifies that  when the phase is  to be executed,  register 1    
+             should contain  the address  of its  entry point.   (See Usage    
+             Note 4.)                                                          
+                                                                               
+     ORIGIN  hexloc                                                            
+             fetches the program and loads it  at the location specified by    
+             hexloc;  this location  must be  in  the CMS  user area.   The    
+             location,  hexloc,  is  a  hexadecimal   number  of  up  to  8    
+             characters. (See Usage Note 5.)                                   
+ 
+Usage Notes:                                                                   
+                                                                               
+   1.  If you  do not use  the START option,  FETCH displays a  message at     
+       your terminal  indicating the  name of  the phase  and the  storage     
+       location of  its entry  point.  At  this time  you can  set address     
+       instruction  stops  for  testing.  To  continue,  issue  the  START     
+       command to initiate execution of the phase just loaded.                 
+                                                                               
+   2.  The  fetch  routine  is  also  invoked  by  supervisor  call  (SVC)     
+       instructions  1, 2,  4, or  65.   The search  order for  executable     
+       phases is the same as listed above.                                     
+                                                                               
+   3.  If you want to fetch a phase from a private core image library, you     
+       must issue an ASSGN command for  the logical unit SYSCLB and define     
+       the  library in  a  DLBL command  using  the  ddname IJSSYCL.   For     
+       example,                                                                
+                                                                               
+            assgn sysclb c                                                     
+            dlbl ijsyscl c dsn core image lib (sysclb perm                     
+                                                                               
+   4.  CMS uses  the COMP  option when  it fetches  the DOS P L/I compiler     
+       because that compiler expects register 1 to contain its entry point     
+       address.  This  option is  not required  when you  issue the  FETCH     
+       command to load your own programs.                                      
+                                                                               
+       When CMS  starts executing  a phase  that has  COMP specified,  the     
+       DMSLI07401 EXECUTION BEGINS... message is not displayed.                
+                                                                               
+   5.  The  ORIGIN  option  is  used by  the  CMS/VSAM  installation  EXEC     
+       procedure to load  nonshareable modules on a  segment boundary.  It     
+       is not required when  you issue the FETCH command to  load your own     
+       programs, unless  you want to  load them  at a location  other than     
+       20000.                                                                  
+                                                                               
+                                                                               
+Responses:                                                                     
+                                                                               
+   DMSFET7101 PHASE 'phase' ENTRY POINT AT LOCATION xxxxxx                     
+                                                                               
+       This message is issued when the  START option is not specified.  It     
+       indicates  the  virtual storage  address  at  which the  phase  was     
+        loaded.                                                                
+                                                                               
+   DMSLI07401 EXECUTION BEGINS...                                              
+                                                                               
+       This  message is  issued when  the  START option  is specified;  it     
+       indicates that program execution has begun.                             

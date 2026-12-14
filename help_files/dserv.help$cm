@@ -1,0 +1,87 @@
+DSERV                                                     CMS User Area command
+                                                                               
+   Use the DSERV command in CMS/DOS to obtain information that is contained    
+   in DOS/VS private or system libraries.                                      
+                                                                               
+   The format of the DSERV command is:                                         
++----------+------------------------------------------------------------------+
+| DSERV    | CD [PHASE phasename nn|12] [d1..dn]                              |
+|          |  |RD|SD|PD|TD|ALL [(options[)]]                                  |
+|          |                                                                  |
+|          | options:                                                         |
+|          |    DISK     TERM     SORT                                        |
++----------+------------------------------------------------------------------+
+   where:                                                                      
+                                                                               
+   CD          specifies that information  concerning one or more  types of    
+   RD          directories is to  be displayed  or printed.   The directory    
+   SD          types that can  be specified are:  CD (core  image library),    
+   PD          RD (relocatable  library),  SD (source  statement  library),    
+   TD          PD (procedure  library),   TD  (transient   directory),  and    
+   ALL         ALL (all directories).                                          
+                                                                               
+               There  is no  default  value.   The private  libraries  take    
+               precedence over system libraries.                               
+                                                                               
+   PHASE phasename                                                             
+               specifies  the name  of  the phase  to  be  listed.  If  the    
+               phasename ends with an asterisk,  all phases that start with    
+               the letters preceding the asterisk are listed.  This operand    
+               is only valid for CD.                                           
+                                                                               
+   nn          is the offset  within the phase where the  version and level    
+               are to be found (the default is 12).                            
+                                                                               
+   [d2....dn]  indicates additional  libraries whose directories are  to be    
+               listed. (See Usage Note 1.)                                     
+                                                                               
+   Options:                                                                    
+                                                                               
+     DISK    writes the output on your CMS A-disk to a file named DSERV MAP    
+             A5.   This is  the  default  value if  TERM  or  PRINT is  not    
+             specified.                                                        
+                                                                               
+     TERM    displays the output at your terminal.                             
+                                                                               
+     PRINT   spools the output to the system printer.                          
+                                                                               
+     SORT    sorts the entries for  each library alphamerically; otherwise,    
+             the order is the order in which the entries were cataloged.       
+ 
+Usage Notes:                                                                   
+                                                                               
+   1.  You may specify more than one  directory on DSERV command line, for     
+       example,                                                                
+                                                                               
+            dserv rd sd cd phase $$bopen (term                                 
+                                                                               
+       displays the  directories of the  relocatable and  source statement     
+       libraries, as well as the entry for the phase $$BOPEN from the core     
+       image directory.                                                        
+                                                                               
+       You  can  specify only  one  phasename  or  phasename* at  a  time,     
+       however.  If you specify more than one PHASE operand, only the last     
+       one entered is listed. For example, if you enter                        
+                                                                               
+            dserv cd phase cor* phase idc*                                     
+                                                                               
+       the file DSERV  MAP contains a list  of all phases that  begin with     
+       the characters IDC. The first phasename specification is ignored.       
+                                                                               
+   2.  If you want t o obtain information from the  directories of private     
+       source  statement,  relocatable,  or   core  image  libraries,  the     
+       libraries  must be  assigned  and identified   (via ASSGN and  DLBL     
+       commands) when the DSERV command  is issued.  Otherwise, the system     
+       library  directories   are  used.   System  directories   are  made     
+       available when you specify a mode letter  on the SET DOS ON command     
+       line.                                                                   
+                                                                               
+   3.  The current assignments for logical units  are ignored by the DSERV     
+       command; output is directed only to  the output device indicated by     
+       the option list.                                                        
+                                                                               
+                                                                               
+Responses:                                                                     
+                                                                               
+   When you use the TERM option of the DSERV command,  the contents of the     
+   specified directory are displayed at your terminal.                         

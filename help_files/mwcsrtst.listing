@@ -1,0 +1,1089 @@
+1                                               EXTERNAL SYMBOL DICTIONARY                                      PAGE    1
+-SYMBOL   TYPE  ID   ADDR  LENGTH LDID                                                            ASM 0201 14.02 08/29/02
+0MWCSRTST  SD  0001 000000 0004C0                                                                                        
+ SORTF     LD       000000        0001                                                                                   
+ MWCSRT    ER  0002                                                                                                      
+1                                                                                                               PAGE    2
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0                                      1          MACRO                                                          MWC00010
+                                       2 &NM      MWCERR &MF=I,                I|L|(E,ADDR)|(E,(REG))           *MWC00020
+                                                        &NUM=*-*,               NUM | (REG)                     *MWC00030
+                                                        &NUMA=*-*,              ADDR | (REG)                    *MWC00040
+                                                        &LET=*,                 LETTER | (REG)                  *MWC00050
+                                                        &LETA=*-*,              ADDR | (REG)                    *MWC00060
+                                                        &CSECT=*,               * | NAME                        *MWC00070
+                                                        &TEXT=,                 'MESSAGE-TEXT'                  *MWC00080
+                                                        &TEXTA=*-*,             ADDR | (REG)                    *MWC00090
+                                                        &COMP=YES,              YES | NO                        *MWC00100
+                                                        &DOT=YES,               YES | NO                        *MWC00110
+                                                        &SUB=,                  (TYPE,VALUE,...)                *MWC00120
+                                                        &MAXSUBS=0,             NUMBER                          *MWC00130
+                                                        &DISP=ERRMSG,       ERRMSG|TYPE|SIO|NONE|PRINT|CPCOMM   *MWC00140
+                                                        &BUFFA=*-*,             ADDR | (REG)                    *MWC00150
+                                                        &DIE=NO,                YES | NO                        *MWC00160
+                                                        &HALT=NO,               YES | NO (SAME AS 'DIE')        *MWC00170
+                                                        &RENT=YES,              YES | NO                        *MWC00180
+                                                        &TYPCALL=SVC            SVC | BALR                       MWC00190
+                                       3          LCLC  &NWTXT                                                   MWC00200
+                                       4 &NWTXT   SETC  ''''.'&SYSECT'(1,6).'&NUM'.'&LET'.' '.'&TEXT'(2,254)     MWC00210
+                                       5 &NM      DMSLN DMSHDR=NO,COMP=&COMP,DOT=&DOT,                          *MWC00220
+                                                        MF=&MF,NUM=&NUM,NUMA=&NUMA,LET=&LET,LETA=&LETA,         *MWC00230
+                                                        CSECT=&CSECT,TEXT=&NWTXT,TEXTA=&TEXTA,SUB=&SUB,         *MWC00240
+                                                        MAXSUBS=&MAXSUBS,DISP=&DISP,BUFFA=&BUFFA,DIE=&DIE,      *MWC00250
+                                                        HALT=&HALT,RENT=&RENT,TYPCALL=&TYPCALL                   MWC00260
+                                       6          MEND                                                           MWC00270
+1                                                                                                               PAGE    3
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0000000                                8 MWCSRTST CSECT                                                          MWC00290
+1          MWCSRTST     CALL SORTF INTERFACE  VER 2.1                                                           PAGE    4
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0                                     10 * THIS IS THE 'CALL SORTF' INTERFACE MODULE                             MWC00310
+ 000000                               11 SORTF    DS    0H                                                       MWC00320
+                                      12 *                                                                       MWC00330
+                                      13 * HERE IS HOW YOU CALL THIS FROM FORTRAN                                MWC00340
+                                      14 *                                                                       MWC00350
+                                      15 *      DIMENSION SRTCMD(20),SRTFLD(20)                                  MWC00360
+                                      16 *      DATA SRTCMD /'SAMPLE INDATA A = OUTDATA =%'/                     MWC00370
+                                      17 *      DATA SRTFLD /'1 10 CH D%'/                                       MWC00380
+                                      18 *      CALL SORTF(SRTCMD,SRTFLD,IRETCD)                                 MWC00390
+                                      19 *                                                                       MWC00400
+                                      20 * FROM PL/1, JUST                                                       MWC00410
+                                      21 *                                                                       MWC00420
+                                      22 * DECLARE IRETCD FIXED BINARY(31);                                      MWC00430
+                                      23 *        .                                                              MWC00440
+                                      24 *        .                                                              MWC00450
+                                      25 *        .                                                              MWC00460
+                                      26 * CALL SORTF ('SAMPLE INDATA A = OUTDATA =',                            MWC00470
+                                      27 *    '1 10 CH D',IRETCD);                                               MWC00480
+                                      28 *                                                                       MWC00490
+                                      29 * IF SORTING FROM SEQUENTIAL INPUT, CAN SET LRECL AND NUMBER OF RECS    MWC00500
+                                      30 * AS FOLLOWS:                                                           MWC00510
+                                      31 *                                                                       MWC00520
+                                      32 *  CALL SORTF ('SAMPLE INDATA A = OUTDATA =',                           MWC00530
+                                      33 *    '1 10 CH D SIZE=5000 LENGTH(121)',                                 MWC00540
+                                      34 *    IRETCD);                                                           MWC00550
+                                      35 *                                                                       MWC00560
+                                      36 * IF SIZE IS NOT SPECIFIED, DEFAULT IS 1000 RECORDS.  IF LENGTH IS NOT, MWC00570
+                                      37 * DEFAULT IS 80 CHARACTERS.                                             MWC00580
+                                      38 *                                                                       MWC00590
+                                      39 *                                                                       MWC00600
+                                      40          ENTRY SORTF                                                    MWC00610
+ 000000 90EC D00C      0000C          41          STM   R14,R12,12(R13)                                          MWC00620
+ 000004 18CF                          42          LR    R12,R15        SET BASE REG                              MWC00630
+                             00000    43          USING MWCSRTST,R12                                             MWC00640
+                             00000    44          USING NUCON,R0                                                 MWC00650
+ 000006 50D0 C3C0      003C0          45          ST    R13,SAVE+4                                               MWC00660
+ 00000A 41D0 C3BC      003BC          46          LA    R13,SAVE                                                 MWC00670
+ 00000E 5010 C3B8      003B8          47          ST    R1,SAVE1       SAVE POINTER TO CALLER'S PARAM LIST       MWC00680
+                                                                                                                         
+                                      49          DMSKEY  NUCLEUS                                                MWC00700
+ 000012 0ACB                          50+         SVC   203                                                      00016000
+ 000014 0108                          51+         DC    H'264'                  'DMSKEY' CODE                    00017000
+                                                                                                                         
+                                      53 * FIND OUT IF IT'S PL/1 CALLING, SET FLAG IF SO                         MWC00720
+ 000016 5821 0000      00000          54          L     R2,0(R1)       GET POINTER TO FIRST PARM                 MWC00730
+ 00001A 1B33                          55          SR    R3,R3          CLEAR IT                                  MWC00740
+ 00001C 4332 0000      00000          56          IC    R3,0(R2)       FIRST BYTE OF ADDR IF PL/1 - WILL BE ZERO MWC00750
+ 000020 1233                          57          LTR   R3,R3          IS IT?                                    MWC00760
+ 000022 4770 C02A      0002A          58          BNZ   CHDONE         ZERO?                                     MWC00770
+ 000026 9680 C41C      0041C          59          OI    FLGS,PL1       TURN ON FLAG IF SO                        MWC00780
+ 00002A                               60 CHDONE   DS    0H                                                       MWC00790
+1          MWCSRTST     CALL SORTF INTERFACE  VER 2.1                                                           PAGE    5
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0                                     62 * NOW GET LENGTH OF FIRST PARAMETER STRING                              MWC00810
+ 00002A 9180 C41C      0041C          63          TM    FLGS,PL1       PL/1 CALL?                                MWC00820
+ 00002E 4780 C046      00046          64          BZ    FORTP1         IF NOT                                    MWC00830
+ 000032                               65 PL1P1    DS    0H TAKE CARE OF PL/1 FIRST PARM                          MWC00840
+ 000032 5810 C3B8      003B8          66          L     R1,SAVE1       POINT TO PARM LIST                        MWC00850
+ 000036 5821 0000      00000          67          L     R2,0(R1)       GET POINTER TO DOPE VECTOR                MWC00860
+ 00003A 5832 0000      00000          68          L     R3,0(R2)       FIRST WORD IS ADDR OF STRING              MWC00870
+ 00003E 4842 0004      00004          69          LH    R4,4(R2)       NEXT HALFWORD IS LENGTH OF STRING         MWC00880
+ 000042 47F0 C06C      0006C          70          B     TOKEN1         GO TOKENIZE IT                            MWC00890
+ 000046                               71 FORTP1   DS    0H HERE TO TAKE CARE OF FORTRAN TYPE FIRST PARM          MWC00900
+ 000046 5810 C3B8      003B8          72          L     R1,SAVE1       GET POINTER TO PARM LIST                  MWC00910
+ 00004A 5831 0000      00000          73          L     R3,0(R1)       POINTER TO PARM                           MWC00920
+                                      74 * FIND LENGTH OF STRING                                                 MWC00930
+ 00004E 1B44                          75          SR    R4,R4          CLEAR COUNTER                             MWC00940
+ 000050 4133 0001      00001          76 CTLP1    LA    R3,1(R3)       MOVE TO NEXT CHAR                         MWC00950
+ 000054 4144 0001      00001          77          LA    R4,1(R4)       INCEMENT COUNT                            MWC00960
+ 000058 5940 C4A0      004A0          78          C     R4,=F'132'     CHECK FOR MAX                             MWC00970
+ 00005C 4720 C298      00298          79          BH    ERR5E          ERROR IF OVER                             MWC00980
+ 000060 956C 3000      00000          80          CLI   0(R3),C'%'     END DELIMITER?                            MWC00990
+ 000064 4770 C050      00050          81          BNE   CTLP1          AROUND AGAIN IF NOT                       MWC01000
+ 000068 5831 0000      00000          82          L     R3,0(R1)       POINT TO START OF PARM AGAIN              MWC01010
+                                                                                                                         
+ 00006C                               84 TOKEN1   DS    0H HERE WE GET CMS TO TOKENIZE THE CALL                  MWC01030
+ 00006C 4190 C330      00330          85          LA    R9,INBUF       ADDRESS OF STRING                         MWC01040
+ 000070 4440 C0BE      000BE          86          EX    R4,MOVE        PUT IT THERE                              MWC01050
+ 000074 5040 C32C      0032C          87          ST    R4,SCNCH       SET LENGTH FOR SCAN                       MWC01060
+ 000078 4110 C32C      0032C          88          LA    R1,SCNCH       POINT TO SCANO PLIST                      MWC01070
+ 00007C 58F0 068C      0068C          89          L     R15,ASCANO     ADDR OF SCAN ROUTINE                      MWC01080
+ 000080 05EF                          90          BALR  R14,R15        OFF TO IT                                 MWC01090
+ 000082 4120 C428      00428          91          LA    R2,SORTFTOK    POINT TO START OF RECEIVING FIELD         MWC01100
+ 000086 D207 2000 1000 00000 00000    92 MOVENXT  MVC   0(8,R2),0(R1)  MOVE THE TOKEN TO SORTF PLIST             MWC01110
+ 00008C 95FF 1008      00008          93          CLI   8(R1),X'FF'    FENCE THERE?                              MWC01120
+ 000090 4780 C0A0      000A0          94          BE    MOVEDON2       IF SO, WE'RE DONE MOVING                  MWC01130
+ 000094 4111 0008      00008          95          LA    R1,8(R1)       IF NOT, POINT TO NEXT ONE                 MWC01140
+ 000098 4122 0008      00008          96          LA    R2,8(R2)       AND NEXT HERE, TOO                        MWC01150
+ 00009C 47F0 C086      00086          97          B     MOVENXT                                                  MWC01160
+ 0000A0 4122 0008      00008          98 MOVEDON2 LA    R2,8(R2)       POINT TO NEXT FREE TOKEN                  MWC01170
+ 0000A4 5020 C210      00210          99          ST    R2,ASRTLREC    SAVE ADDRESS WHERE WE WANT SORT LRECL     MWC01180
+ 0000A8 D203 2000 C4A4 00000 004A4   100          MVC   0(4,R2),=F'80' AND FILL IN DEFAULT LRECL                 MWC01190
+ 0000AE D203 2004 C4A8 00004 004A8   101          MVC   4(4,R2),=F'1000'    AND ALSO SIZE                        MWC01200
+ 0000B4 D207 2008 C488 00008 00488   102          MVC   8(8,R2),=XL8'FFFFFFFFFFFFFFFF'    AND FINALLY, THE FENCE MWC01210
+ 0000BA 47F0 C0C4      000C4         103          B     PARM2                                                    MWC01220
+ 0000BE D200 9000 3000 00000 00000   104 MOVE     MVC   0(*-*,R9),0(R3)     EXECUTED MOVE TO FILL BUFFER         MWC01230
+1          MWCSRTST     CALL SORTF INTERFACE  VER 2.1                                                           PAGE    6
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0                                    106 * NOW DO THE SECOND STRING - THE SORT FIELDS                            MWC01250
+ 0000C4 9180 C41C      0041C         107 PARM2    TM    FLGS,PL1       IS IT PL/1 TYPE CALL?                     MWC01260
+ 0000C8 4780 C0E0      000E0         108          BZ    FORTP2         IF NOT...                                 MWC01270
+ 0000CC 5810 C3B8      003B8         109          L     R1,SAVE1       POINT TO PARM LIST                        MWC01280
+ 0000D0 5821 0004      00004         110          L     R2,4(R1)       POINTER TO SECOND D.V.                    MWC01290
+ 0000D4 5832 0000      00000         111          L     R3,0(R2)       FIRST WORD IS ADDR OF STRING              MWC01300
+ 0000D8 4842 0004      00004         112          LH    R4,4(R2)       NEXT HALFWORD IS LENGTH                   MWC01310
+ 0000DC 47F0 C106      00106         113          B     SCAN2          GO STACKIT                                MWC01320
+ 0000E0                              114 FORTP2   DS    0H                                                       MWC01330
+ 0000E0 5810 C3B8      003B8         115          L     R1,SAVE1       GET ADDR OF PARM LIST                     MWC01340
+ 0000E4 5831 0004      00004         116          L     R3,4(R1)       POINT TO SECOND PARM                      MWC01350
+                                     117 * FIND LENGTH OF THIS STRING                                            MWC01360
+ 0000E8 1B44                         118          SR    R4,R4          CLEAR COUNTER                             MWC01370
+ 0000EA 4133 0001      00001         119 CTLP2    LA    R3,1(R3)       POINT TO NEXT CHAR                        MWC01380
+ 0000EE 4144 0001      00001         120          LA    R4,1(R4)       INCREMENT COUNT                           MWC01390
+ 0000F2 5940 C4A0      004A0         121          C     R4,=F'132'     COMPARE TO MAX                            MWC01400
+ 0000F6 4720 C298      00298         122          BH    ERR5E          ERROR IF HIGH                             MWC01410
+ 0000FA 956C 3000      00000         123          CLI   0(R3),C'%'     DELIMITER?                                MWC01420
+ 0000FE 4770 C0EA      000EA         124          BNE   CTLP2          AROUND AGAIN                              MWC01430
+ 000102 5831 0004      00004         125          L     R3,4(R1)       POINT TO START OF PARM AGAIN              MWC01440
+                                     126 * SCAN, LOOKING FOR SIZE AND LENGTH PARMS                               MWC01450
+ 000106                              127 SCAN2    DS    0H                                                       MWC01460
+ 000106 5030 C204      00204         128          ST    R3,SAV3        SAVE IT FOR LATER                         MWC01470
+ 00010A 1853                         129          LR    R5,R3          GET POINTER TO START OF STRING IN R5      MWC01480
+ 00010C 1A54                         130          AR    R5,R4          ADD LENGTH FOR END + 1                    MWC01490
+ 00010E 5050 C208      00208         131          ST    R5,NEWEND      SAVE HERE FOR LATER CALCULATION OF LENGTH MWC01500
+ 000112 4133 0001      00001         132 SCNLOOP2 LA    R3,1(R3)       NEXT CHAR                                 MWC01510
+ 000116 1935                         133          CR    R3,R5          AT END YET?                               MWC01520
+ 000118 47B0 C180      00180         134          BNL   SCNDONE2       IF NOT...                                 MWC01530
+ 00011C D506 3000 C4B4 00000 004B4   135          CLC   0(7,R3),=CL7'LENGTH('    IS IT...?                       MWC01540
+ 000122 4770 C14E      0014E         136          BNE   CHKSIZE        IF NOT                                    MWC01550
+ 000126 5030 C20C      0020C         137          ST    R3,PARMSTRT    MARK START OF THIS PARM FIELD             MWC01560
+ 00012A 4133 0007      00007         138          LA    R3,7(R3)       POINT TO START OF NUMERIC FIELD           MWC01570
+ 00012E 45E0 C1C2      001C2         139          BAL   R14,WORKMOVE   GO MOVE THE NUMERIC                       MWC01580
+ 000132 4130 C214      00214         140          LA    R3,WORK        POINT TO WORK AREA                        MWC01590
+ 000136 45E0 C21C      0021C         141          BAL   R14,BD2BN      AND GO CONVERT NUMERIC FROM WORK AREA     MWC01600
+ 00013A 5820 C210      00210         142          L     R2,ASRTLREC    PICK UP ADDRESS FOR LRECL                 MWC01610
+ 00013E 5042 0000      00000         143          ST    R4,0(R2)    SET LRECL IN SORTF PLIST                     MWC01620
+ 000142 5830 C20C      0020C         144          L     R3,PARMSTRT    GET IT BACK                               MWC01630
+ 000146 4133 0008      00008         145          LA    R3,8(R3)       AND SKIP OVER THE PARM                    MWC01640
+ 00014A 47F0 C112      00112         146          B     SCNLOOP2       AROUND AGAIN, OBVIOUSLY                   MWC01650
+ 00014E D504 3000 C4BB 00000 004BB   147 CHKSIZE  CLC   0(5,R3),=CL5'SIZE='                                      MWC01660
+ 000154 4770 C112      00112         148          BNE   SCNLOOP2       AROUND AGAIN HERE TOO                     MWC01670
+ 000158 5030 C20C      0020C         149          ST    R3,PARMSTRT    MARK START OF THIS PARM                   MWC01680
+ 00015C 4133 0005      00005         150          LA    R3,5(R3)       POINT TO THE NUMERIC PART                 MWC01690
+ 000160 45E0 C1C2      001C2         151          BAL   R14,WORKMOVE   GO MOVE IT                                MWC01700
+ 000164 4130 C214      00214         152          LA    R3,WORK        POINT TO THE WORK AREA                    MWC01710
+ 000168 45E0 C21C      0021C         153          BAL   R14,BD2BN      OFF TO CONVERT THE NUMERIC THERE          MWC01720
+ 00016C 5820 C210      00210         154          L     R2,ASRTLREC    GET LRECL ADDR, RECS IS 4 HIGHER          MWC01730
+ 000170 5042 0004      00004         155          ST    R4,4(R2)    AND SAVE NUMBER OF RECORDS IN SORTF PLIST    MWC01740
+ 000174 5830 C20C      0020C         156          L     R3,PARMSTRT    GET IT BACK                               MWC01750
+ 000178 4133 0006      00006         157          LA    R3,6(R3)       AND SKIP OVER THE PARM                    MWC01760
+ 00017C 47F0 C112      00112         158          B     SCNLOOP2       AROUND AGAIN, AGAIN                       MWC01770
+ 000180 5830 C204      00204         159 SCNDONE2 L     R3,SAV3        GET BACK START OF STRING                  MWC01780
+ 000184 5840 C208      00208         160          L     R4,NEWEND      GET THE POINTER TO END OF STRING          MWC01790
+1          MWCSRTST     CALL SORTF INTERFACE  VER 2.1                                                           PAGE    7
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0                                    161 * WHICH WILL HAVE BEEN RESET IF SIZE OR LENGTH PARMS WERE PRESENT       MWC01800
+ 000188 1B43                         162          SR    R4,R3          CALCULATE REAL LENGTH                     MWC01810
+                                     163 * FOLLOWING CAUSED LOSS OF REAL SORT SPEC. ....                  MW1.16 MWC01820
+                                     164 *        BCTR  R4,0           REDUCE BY ONE...                   MW1.16 MWC01830
+                                     165 * NOW STACK THE SORT FIELDS FOR SORTF                                   MWC01840
+ 00018A                              166 STACK2   DS    0H                                                       MWC01850
+ 00018A 5030 C47C      0047C         167          ST    R3,ADDR        ADDRESS INTO ATTN PLIST                   MWC01860
+ 00018E 4240 C47C      0047C         168          STC   R4,ADDR        FIRST CHAR IS LENGTH                      MWC01870
+ 000192 4110 C470      00470         169          LA    R1,ATNPLST     PLIST ADDR                                MWC01880
+ 000196 0ACA                         170          SVC   202            DO IT                                     MWC01890
+                                     171          DMSKEY RESET                                                   MWC01900
+ 000198 0ACB                         172+         SVC   203                                                      00016000
+ 00019A 0208                         173+         DC    H'520'                  'DMSKEY' CODE                    00017000
+1          MWCSRTST     CALL SORTF INTERFACE  VER 2.1                                                           PAGE    8
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0                                    175 * DO THE SORT...                                                        MWC01920
+ 00019C 4110 C420      00420         176          LA    R1,SORTFLST                                              MWC01930
+ 0001A0 58F0 C4AC      004AC         177          L     R15,=V(MWCSRT) GET ROUTINE ADDR                          MWC01940
+ 0001A4 05EF                         178          BALR  R14,R15        OFF TO IT                                 MWC01950
+ 0001A6 50F0 C3B4      003B4         179          ST    R15,RETCODE    SAVE RETURN CODE                          MWC01960
+                                     180 * ALL DONE SORTING - RESTORE AND GO ON BACK                             MWC01970
+ 0001AA 5810 C3B8      003B8         181 RETURN   L     R1,SAVE1       POINT TO HIS PARM LIST                    MWC01980
+ 0001AE 5821 0008      00008         182          L     R2,8(R1)       POINT TO WHERE HE WANTS RET CODE          MWC01990
+ 0001B2 D203 2000 C3B4 00000 003B4   183          MVC   0(4,R2),RETCODE     PUT THE CODE THERE                   MWC02000
+ 0001B8 58D0 C3C0      003C0         184          L     R13,SAVE+4                                               MWC02010
+ 0001BC 98EC D00C      0000C         185          LM    R14,R12,12(R13)                                          MWC02020
+ 0001C0 07FE                         186          BR    R14                                                      MWC02030
+                                                                                                                         
+                                     188 * HERE TO PUUT A NUMERIC IN A CLEAN WORK BUFFER FOR BD2BN               MWC02050
+ 0001C2                              189 WORKMOVE DS    0H                                                       MWC02060
+ 0001C2 D503 C20C C208 0020C 00208   190          CLC   PARMSTRT(4),NEWEND      IS IT                            MWC02070
+ 0001C8 47B0 C1D2      001D2         191          BNL   BLANKS         LESS THAN OLD END OF STRING?              MWC02080
+ 0001CC D203 C208 C20C 00208 0020C   192          MVC   NEWEND(4),PARMSTRT  IF SO, RESET IT                      MWC02090
+ 0001D2 D207 C214 C490 00214 00490   193 BLANKS   MVC   WORK(8),=CL8' '     CLEAR IT OUT..                       MWC02100
+ 0001D8 5050 C284      00284         194          ST    R5,SAV5        SAVE FOR LATER                            MWC02110
+ 0001DC 4150 C214      00214         195          LA    R5,WORK        POINT TO START OF BLANK BUFFER            MWC02120
+ 0001E0 D200 5000 3000 00000 00000   196 NEXTCHAR MVC   0(1,R5),0(3)   MOVE A CHAR                               MWC02130
+ 0001E6 4133 0001      00001         197          LA    R3,1(R3)       POINT TO NEXT                             MWC02140
+ 0001EA 4155 0001      00001         198          LA    R5,1(R5)       HERE TOO                                  MWC02150
+ 0001EE 95F0 3000      00000         199          CLI   0(R3),C'0'    COMPARE TO LOWEST NUMBER... (WOW!)         MWC02160
+ 0001F2 4740 C1FC      001FC         200          BL    MOVEDONE       IF LOW, WE'RE THRU                        MWC02170
+ 0001F6 1934                         201          CR    R3,R4          BUT DID WE RUN OUT OF INPUT STRING?       MWC02180
+ 0001F8 47B0 C1E0      001E0         202          BNL   NEXTCHAR       IF NOT, GO ON                             MWC02190
+                                     203 * NOTE THAT THAT LOOP PROVIDES NO PROTECTION AGAINST NUMERIC STRINGS    MWC02200
+                                     204 * LONGER THAN 8 CHARACTERS...                                           MWC02210
+ 0001FC 5850 C284      00284         205 MOVEDONE L     R5,SAV5        GET IT BACK AGAIN                         MWC02220
+ 000200 07FE                         206          BR    R14            BACK WHERE WE CAME FROM                   MWC02230
+                                                                                                                         
+ 000202 0000                                                                                                             
+ 000204 00000000                     208 SAV3     DC    F'0'                                                     MWC02250
+ 000208 00000000                     209 NEWEND   DC    F'0'                                                     MWC02260
+ 00020C 00000000                     210 PARMSTRT DC    F'0'                                                     MWC02270
+ 000210 00000000                     211 ASRTLREC DC    F'0'                                                     MWC02280
+ 000214 0000000000000000             212 WORK     DC    2F'0'                                                    MWC02290
+1          MWCSRTST     CALL SORTF INTERFACE  VER 2.1                                                           PAGE    9
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+000021C                              214 BD2BN    DS    0H             HERE TO CONVERT NUMBERS TO BINARY         MWC02310
+                                     215 * R3 POINTS TO START OF NUMBER OR A PRECEDING BLANK.  END IS MARKED     MWC02320
+                                     216 * BY A BLANK.                                                           MWC02330
+ 00021C 5050 C284      00284         217          ST    R5,SAV5        SAVE IT                                   MWC02340
+ 000220 9540 3000      00000         218 BLKLP    CLI   0(R3),C' '     BLANK?                                    MWC02350
+ 000224 4770 C230      00230         219          BNE   NUMSCAN        GOOD - START THE CONVERSION               MWC02360
+ 000228 4133 0001      00001         220          LA    R3,1(R3)       MAYBE NEXT CHAR IS START OF NUMBER?       MWC02370
+ 00022C 47F0 C220      00220         221          B     BLKLP                                                    MWC02380
+ 000230                              222 NUMSCAN  DS    0H             NOW HAVE R3 ON REAL START OF NUMBER       MWC02390
+ 000230 D207 C288 C498 00288 00498   223          MVC   DEC(8),=CL8'0' ZERO OUT RECEIVING FIELD                  MWC02400
+ 000236 1823                         224          LR    R2,R3          SAVE START OF FIELD                       MWC02410
+ 000238 4140 C290      00290         225          LA    R4,DEC+8       END OF REC FIELD+1                        MWC02420
+ 00023C 5850 C4B0      004B0         226          L     R5,=F'-1'      INITIAL COUNT-1 FOR MVC                   MWC02430
+ 000240 95F0 3000      00000         227 VALNUM   CLI   0(R3),C'0'     VALID DIGIT                               MWC02440
+ 000244 4740 C2E6      002E6         228          BL    ERR393E        NOGOOD                                    MWC02450
+ 000248 95F9 3000      00000         229          CLI   0(R3),C'9'     HOWBOUT THIS ?                            MWC02460
+ 00024C 4720 C2E6      002E6         230          BH    ERR393E        ALSO NO GOOD                              MWC02470
+ 000250 4133 0001      00001         231          LA    R3,1(R3)       ADVANCE TO NEXT DIGIT                     MWC02480
+ 000254 0640                         232          BCTR  R4,0           BACK UP HERE, TO MAKE ROOM                MWC02490
+ 000256 4155 0001      00001         233          LA    R5,1(R5)       COUNT                                     MWC02500
+ 00025A 9540 3000      00000         234          CLI   0(R3),C' '     BLANK?                                    MWC02510
+ 00025E 4770 C240      00240         235          BNE   VALNUM         DO IT AGAIN IF NOT                        MWC02520
+                                     236 * START OF NUMERIC IS IN R2, END IN R3,TARGET FOR MVC IN R4, AND        MWC02530
+                                     237 * COUNT-1 IN R5 NOW.                                                    MWC02540
+ 000262 4450 C27E      0027E         238          EX    R5,MOVENUM     EXECUTED MVC                              MWC02550
+ 000266 F277 C290 C288 00290 00288   239          PACK  DECD(8),DEC(8) PACK IT                                   MWC02560
+ 00026C 5830 C294      00294         240          L     R3,DECD+4      PICK UP PACKED NUMBER IN CASE...          MWC02570
+ 000270 8830 0004      00004         241          SRL   R3,4           SHIFT SIGN BITS OUT                       MWC02580
+ 000274 4F40 C290      00290         242          CVB   R4,DECD        CONVERSION TO BINARY                      MWC02590
+ 000278 5850 C284      00284         243          L     R5,SAV5        RESTORE IT                                MWC02600
+ 00027C 07FE                         244          BR    14                                                       MWC02610
+ 00027E D200 4000 2000 00000 00000   245 MOVENUM  MVC   0(*-*,R4),0(R2)     EXECUTED MOVE TO DEC                 MWC02620
+ 000284                              246 SAV5     DS    F                                                        MWC02630
+ 000288                              247 DEC      DS    D                                                        MWC02640
+ 000290                              248 DECD     DS    D                                                        MWC02650
+1          MWCSRTST     CALL SORTF INTERFACE  VER 2.1                                                           PAGE   10
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0000298 5821 0000      00000         250 ERR5E    L     R2,0(R1)       POINT TO START OF BAD PARM                MWC02670
+                                     251          MWCERR               NUM=5,LET=E,SUB=(CHARA,(R2)),            ?MWC02680
+                                                        TEXT='INVALID PARAMETER ''...................'''         MWC02690
+ 00029C 4510 C2D4      002D4         252+         BAL   1,DMSA0004                                               00113000
+ 0002A0 10C0                         253+         DC    AL1(16,192)             FLAG BYTES                       00115000
+ 0002A2 C2                           254+         DC    AL1(DMSC0004)                                            00019000
+ 0002A3 30                           255+DMST0004 DC    AL1(DMSL0004)           LENGTH OF MESSAGE TEXT           00144000
+ 0002A4 D4E6C3E2D9E3F5C5             256+         DC    C'MWCSRT5E INVALID PARAMETER ''...................'''    00147000
+                             00030   257+DMSL0004 EQU   *-DMST0004-1            TEXT LENGTH                      00150000
+ 0002D4                              258+DMSA0004 DS    0H                                                       00152000
+                             000C2   259+DMSC0004 EQU   194                     SUBSTITUTION CODE                00061000
+ 0002D4 1802                         260+         LR    0,R2                                                     00017000
+ 0002D6 0ACB                         261+         SVC   203                                                      00019000
+ 0002D8 FFFA                         262+         DC    H'-6'                                                    00019000
+ 0002DA 41F0 0010      00010         263          LA    R15,16         RETURN CODE                               MWC02700
+ 0002DE 50F0 C3B4      003B4         264          ST    R15,RETCODE    SAVE IT HERE                              MWC02710
+ 0002E2 47F0 C1AA      001AA         265          B     RETURN                                                   MWC02720
+0                                                                                                                        
+                                     267 ERR393E  MWCERR  NUM=393,LET=E,SUB=(CHARA,(R2)),                       ?MWC02740
+                                                        TEXT='INVALID NUMERIC FIELD ''........'''                MWC02750
+ 0002E6                              268+ERR393E  DS    0H                                                       00099000
+ 0002E6 4510 C31A      0031A         269+         BAL   1,DMSA0036                                               00113000
+ 0002EA 10C0                         270+         DC    AL1(16,192)             FLAG BYTES                       00115000
+ 0002EC C2                           271+         DC    AL1(DMSC0036)                                            00019000
+ 0002ED 2B                           272+DMST0036 DC    AL1(DMSL0036)           LENGTH OF MESSAGE TEXT           00144000
+ 0002EE D4E6C3E2D9E3F3F9             273+         DC    C'MWCSRT393E INVALID NUMERIC FIELD ''........'''         00147000
+                             0002B   274+DMSL0036 EQU   *-DMST0036-1            TEXT LENGTH                      00150000
+ 00031A                              275+DMSA0036 DS    0H                                                       00152000
+                             000C2   276+DMSC0036 EQU   194                     SUBSTITUTION CODE                00061000
+ 00031A 1802                         277+         LR    0,R2                                                     00017000
+ 00031C 0ACB                         278+         SVC   203                                                      00019000
+ 00031E FFFA                         279+         DC    H'-6'                                                    00019000
+ 000320 41F0 0020      00020         280          LA    R15,32                                                   MWC02760
+ 000324 50F0 C3B4      003B4         281          ST    R15,RETCODE                                              MWC02770
+ 000328 47F0 C1AA      001AA         282          B     RETURN                                                   MWC02780
+1          MWCSRTST     CALL SORTF INTERFACE  VER 2.1                                                           PAGE   11
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+000032C                              284 SCNCH    DS    F                                                        MWC02800
+ 000330                              285 INBUF    DS    130C                                                     MWC02810
+ 0003B2 0000                                                                                                             
+ 0003B4 00000000                     286 RETCODE  DC    F'0'                                                     MWC02820
+ 0003B8 FFFFFFFF                     287 SAVE1    DC    F'-1'                                                    MWC02830
+ 0003BC FFFFFFFFFFFFFFFF             288 SAVE     DC    24F'-1'                                                  MWC02840
+ 00041C 00                           289 FLGS     DC    X'0'                                                     MWC02850
+                             00080   290 PL1      EQU   X'80'                                                    MWC02860
+                                                                                                                         
+ 000420                              292 SORTFLST DS    0D                                                       MWC02880
+ 000420 E2D6D9E3C6404040             293          DC    CL8'SORTF'                                               MWC02890
+ 000428 4040404040404040             294 SORTFTOK DC    CL48' '                                                  MWC02900
+ 000458 00000050                     295 SORTLREC DC    F'80'                                                    MWC02910
+ 00045C 000003E8                     296 SORTRECS DC    F'1000'                                                  MWC02920
+ 000460 00000000                     297          DC    F'0'           DUMMY SORT CORE SIZE PARM          MW1.03 MWC02930
+ 000464 FFFFFFFFFFFFFFFF             298          DC    8X'FF'                                                   MWC02940
+                                                                                                                         
+ 000470                              300 ATNPLST  DS    0D                                                       MWC02960
+ 000470 C1E3E3D540404040             301          DC    CL8'ATTN'                                                MWC02970
+ 000478 D3C9C6D6                     302          DC    CL4'LIFO'                                                MWC02980
+ 00047C 00000000                     303 ADDR     DC    F'0'                                                     MWC02990
+ 000480 FFFFFFFFFFFFFFFF             304          DC    8X'FF'                                                   MWC03000
+1          MWCSRTST     CALL SORTF INTERFACE  VER 2.1                                                           PAGE   12
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0                                    306          REGEQU                                                         MWC03020
+                                     307+         PUSH  PRINT                                                    00002200
+                                     308+*                                                                       00003000
+                                     309+***      SYMBOLIC REGISTER EQUATES                                      00004000
+                                     310+*                                                                       00005000
+0                                                                                                                        
+                                     312+* GENERAL PURPOSE REGISTERS                                             00007000
+                                                                                                                         
+                             00000   314+R0       EQU   0                                                        00009000
+                             00001   315+R1       EQU   1                                                        00010000
+                             00002   316+R2       EQU   2                                                        00011000
+                             00003   317+R3       EQU   3                                                        00012000
+                             00004   318+R4       EQU   4                                                        00013000
+                             00005   319+R5       EQU   5                                                        00014000
+                             00006   320+R6       EQU   6                                                        00015000
+                             00007   321+R7       EQU   7                                                        00016000
+                             00008   322+R8       EQU   8                                                        00017000
+                             00009   323+R9       EQU   9                                                        00018000
+                             0000A   324+R10      EQU   10                                                       00019000
+                             0000B   325+R11      EQU   11                                                       00020000
+                             0000C   326+R12      EQU   12                                                       00021000
+                             0000D   327+R13      EQU   13                                                       00022000
+                             0000E   328+R14      EQU   14                                                       00023000
+                             0000F   329+R15      EQU   15                                                       00024000
+                                                                                                                         
+                                     331+* FLOATING POINT REGISTERS                                              00026000
+                                                                                                                         
+                             00000   333+F0       EQU   0                                                        00028000
+                             00002   334+F2       EQU   2                                                        00029000
+                             00004   335+F4       EQU   4                                                        00030000
+                             00006   336+F6       EQU   6                                                        00031000
+                                                                                                                         
+                                     338+* EXTENDED CONTROL REGISTERS                                            00033000
+                                                                                                                         
+                             00000   340+C0       EQU   0                                                        00035000
+                             00001   341+C1       EQU   1                                                        00036000
+                             00002   342+C2       EQU   2                                                        00037000
+                             00003   343+C3       EQU   3                                                        00038000
+                             00004   344+C4       EQU   4                                                        00039000
+                             00005   345+C5       EQU   5                                                        00040000
+                             00006   346+C6       EQU   6                                                        00041000
+                             00007   347+C7       EQU   7                                                        00042000
+                             00008   348+C8       EQU   8                                                        00043000
+                             00009   349+C9       EQU   9                                                        00044000
+                             0000A   350+C10      EQU   10                                                       00045000
+                             0000B   351+C11      EQU   11                                                       00046000
+                             0000C   352+C12      EQU   12                                                       00047000
+                             0000D   353+C13      EQU   13                                                       00048000
+                             0000E   354+C14      EQU   14                                                       00049000
+                             0000F   355+C15      EQU   15                                                       00050000
+1          MWCSRTST     CALL SORTF INTERFACE  VER 2.1                                                           PAGE   13
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0                                    357+         POP   PRINT                                                    00051100
+1          MWCSRTST     CALL SORTF INTERFACE  VER 2.1                                                           PAGE   14
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0                                    359          NUCON                                                          MWC03040
+                                     360+         PUSH  PRINT                                                    00002200
+ 000000                              361+NUCON    DSECT                                                          00005000
+                                     362+*                                                                       00020000
+                                     363+***      NUCON - NUCLEUS CONSTANT AREA                                  00021000
+                                     364+*                                                                       00022000
+                                     365+*            0 +-------------------+-------------------+                00023000
+                                     366+*              |      RSTNPSW      |      RSTOPSW      |                00024000
+                                     367+*           10 +-------------------+-------------------+                00025000
+                                     368+*              | ACMSCVT | ASYSREF |      EXTOPSW      |                00026000
+                                     369+*           20 +-------------------+-------------------+                00027000
+                                     370+*              |      SVCOPSW      |      PGMOPSW      |                00028000
+                                     371+*           30 +-------------------+-------------------+                00029000
+                                     372+*              |      MCKOPSW      |      IOOPSW       |                00030000
+                                     373+*           40 +-------------------+---------+---------+                00031000
+                                     374+*              |        CSW        |   CAW   | NUCRSV1 |                00032000
+                                     375+*           50 +---------+---------+---------+---------+                00033000
+                                     376+*              |  TIMER  | NUCRSV2 |      EXTNPSW      |                00034000
+                                     377+*           60 +---------+---------+-------------------+                00035000
+                                     378+*              |      SVCNPSW      |      PGMNPSW      |                00036000
+                                     379+*           70 +-------------------+-------------------+                00037000
+                                     380+*              |      MCKNPSW      |      IONPSW       |                00038000
+                                     381+*           80 +-------------------+-------------------+                00039000
+                                     382+*              |                NUCRSV3                |                00040000
+                                     383+*           90 +---------+----+----+---------+---------+                00041000
+                                     384+*              | NUCRSV4 |N*1 |N*2 | PERADDR | MONCODE |                00042000
+                                     385+*           A0 +---------+----+----+---------+---------+                00043000
+                                     386+*              |                NUCRSV5                |                00044000
+                                     387+*           B0 +---------------------------------------+                00045000
+                                     388+*              |                                       |                00046000
+                                     389+*              =                LOWSAVE                =                00047000
+                                     390+*              |                                       |                00048000
+                                     391+*          160 +---------------------------------------+                00049000
+                                     392+*              |                                       |                00050000
+                                     393+*              =                FPRLOG                 =                00051000
+                                     394+*              |                                       |                00052000
+                                     395+*          180 +---------------------------------------+                00053000
+                                     396+*              |                                       |                00054000
+                                     397+*              =                GPRLOG                 =                00055000
+                                     398+*              |                                       |                00056000
+                                     399+*          1C0 +---------------------------------------+                00057000
+                                     400+*              |                                       |                00058000
+                                     401+*              =                ECRLOG                 =                00059000
+                                     402+*              |                                       |                00060000
+                                     403+*          200 +---------------------------------------+                00061000
+                                     404+*              |                (CONT)                 |                00062000
+                                     405+*                                                                       00063000
+                                     406+***      NUCON - NUCLEUS CONSTANT AREA                                  00064000
+                                     407+*                                                                       00065000
+1          MWCSRTST     CALL SORTF INTERFACE  VER 2.1                                                           PAGE   15
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0                                    409+*                                                                       00067000
+                                     410+***      NUCON - NUCLEUS CONSTANT AREA                                  00068000
+                                     411+*                                                                       00069000
+                                     412+*              |                (CONT)                 |                00070000
+                                     413+*          200 +---------------------------------------+                00071000
+                                     414+*              |                                       |                00072000
+                                     415+*              =               SYSTEMID                =                00073000
+                                     416+*              |                                       |                00074000
+                                     417+*          220 +---------------------------------------+                00075000
+                                     418+*              |                                       |                00076000
+                                     419+*              =               INSTALID                =                00077000
+                                     420+*              |                                       |                00078000
+                                     421+*          260 +-------------------+----+----+---------+                00079000
+                                     422+*              |      SYSNAME      |N*3 |N*4 | NUCRSV6 |                00080000
+                                     423+*          270 +-------------------+----+----+---------+                00081000
+                                     424+*              |                 FEIBM                 |                00082000
+                                     425+*          280 +-------------------+-------------------+                00083000
+                                     426+*              |     CURRDATE      |     CURRTIME      |                00084000
+                                     427+*          290 +---------+---------+---------+---------+                00085000
+                                     428+*              |CURRVIRT |CURRCPUT |LASTVIRT |LASTCPUT |                00086000
+                                     429+*          2A0 +---------+---------+---------+---------+                00087000
+                                     430+*              |     LASTCMND      |     LASTEXEC      |                00088000
+                                     431+*          2B0 +-------------------+-------------------+                00089000
+                                     432+*              |     LASTLMOD      |     LASTTMOD      |                00090000
+                                     433+*          2C0 +-------------------+-------------------+                00091000
+                                     434+*              |                                       |                00092000
+                                     435+*              =                                       =                00093000
+                                     436+*              |                                       |                00094000
+                                     437+*          300 +---------+---------+---------+---------+                00095000
+1          MWCSRTST     CALL SORTF INTERFACE  VER 2.1                                                           PAGE   16
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0                                    439+*        MACHINE USAGE                                                  00097000
+                                                                                                                         
+ 000000                              441+IPLPSW   DS    1D -           INITIAL PROGRAM LOADING PSW               00099000
+ 000008                              442+IPLCCW1  DS    1D -           INITIAL PROGRAM LOADING CCW1              00100000
+ 000010                              443+IPLCCW2  DS    1D -           INITIAL PROGRAM LOADING CCW2              00101000
+ 000018                      00000   444+         ORG   IPLPSW                                                   00102000
+ 000000                              445+RSTNPSW  DS    1D -           PSW RESTART NEW PSW                       00103000
+ 000008                              446+RSTOPSW  DS    1D -           PSW RESTART OLD PSW                       00104000
+ 000010                              447+ACMSCVT  DS    1F -           ADDRESS OF SIMULATED OS CVT               00105000
+ 000014                              448+ASYSREF  DS    1F -           ADDRESS OF NUCLEUS ADDRESS TABLE          00106000
+                                                                                                                         
+ 000018                              450+EXTOPSW  DS    1D -           EXTERNAL OLD PSW                          00108000
+ 000020                              451+SVCOPSW  DS    1D -           SUPERVISOR CALL OLD PSW                   00109000
+ 000028                              452+PGMOPSW  DS    1D -           PROGRAM OLD PSW                           00110000
+ 000030                              453+MCKOPSW  DS    1D -           MACHINE-CHECK OLD PSW                     00111000
+ 000038                              454+IOOPSW   DS    1D -           INPUT/OUTPUT OLD PSW                      00112000
+                                                                                                                         
+ 000040                              456+CSW      DS    1D -           CHANNEL STATUS WORD                       00114000
+ 000048                              457+CAW      DS    1F -           CHANNEL ADDRESS WORD                      00115000
+                                                                                                                         
+ 00004C                              459+NUCRSV1  DS    1F -           RESERVED FOR FUTURE USE                   00117000
+ 000050                              460+TIMER    DS    1F -           INTERVAL TIMER                            00118000
+ 000054                              461+NUCRSV2  DS    1F -           RESERVED FOR FUTURE USE                   00119000
+                                                                                                                         
+ 000058                              463+EXTNPSW  DS    1D -           EXTERNAL NEW PSW                          00121000
+ 000060                              464+SVCNPSW  DS    1D -           SUPERVISOR CALL NEW PSW                   00122000
+ 000068                              465+PGMNPSW  DS    1D -           PROGRAM NEW PSW                           00123000
+ 000070                              466+MCKNPSW  DS    1D -           MACHINE-CHECK NEW PSW                     00124000
+ 000078                              467+IONPSW   DS    1D -           INPUT/OUTPUT NEW PSW                      00125000
+                                                                                                                         
+ 000080                              469+CPULOG   DS    48D -          CPU LOGOUT AREA                           00127000
+ 000200                      00080   470+         ORG   CPULOG                                                   00128000
+ 000080                              471+NUCRSV3  DS    2D -           RESERVED FOR FUTURE USE                   00129000
+ 000090                              472+NUCRSV4  DS    1F -           RESERVED FOR FUTURE USE                   00130000
+ 000094                              473+MONCLASS DS    1H -           N*1 - MONITOR CALL CLASS NUMBER           00131000
+ 000096                              474+PERCODE  DS    1H -           N*2 - PROGRAM EVENT RECORDER CODE         00132000
+ 000098                              475+PERADDR  DS    1F -           PROGRAM EVENT RECORDER ADDRESS            00133000
+ 00009C                              476+MONCODE  DS    1F -           MONITOR CALL CODE                         00134000
+ 0000A0                              477+NUCRSV5  DS    4D -           RESERVED FOR FUTURE USE                   00135000
+                                                                                                                         
+ 0000C0                              479+LOWSAVE  DS    XL160 -        SAVE AREA FOR 1ST 160 BYTES OF STORAGE    00137000
+                                                                                                                         
+ 000160                              481+FPRLOG   DS    4D -           FLOATING POINT REGISTER LOGOUT AREA       00139000
+ 000180                              482+GPRLOG   DS    16F -          GENERAL PURPOSE REGISTER LOGOUT AREA      00140000
+ 0001C0                              483+ECRLOG   DS    16F -          EXTENDED CONTROL REGISTER LOGOUT AREA     00141000
+                                                                                                                         
+1          MWCSRTST     CALL SORTF INTERFACE  VER 2.1                                                           PAGE   17
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0                                    486+*        SYSTEM USAGE                                                   00144000
+                                                                                                                         
+ 000200                              488+SYSTEMID DS    CL32 -         SYSTEM NAME AND DATE                      00146000
+ 000220                              489+INSTALID DS    CL64 -         INSTALLATION IDENTIFICATION               00147000
+ 000260                              490+SYSNAME  DS    CL8 -          NAME OF IPLED SAVED SYSTEM                00148000
+ 000268                              491+IPLADDR  DS    1H -           N*3 - ADDRESS OF IPLED DEVICE             00149000
+ 00026A                              492+SYSADDR  DS    1H -           N*4 - ADDRESS OF SYSTEM DISK              00150000
+ 00026C                              493+DEVICE   DS    1F -           NAME OF DEVICE CAUSING LAST I/O INTERRUPT 00151000
+ 000270                              494+NUCRSV6  DS    1F -           RESERVED FOR FUTURE USE                   00152000
+ 000274 F5F7F4F9C4D4E2F0             495+FEIBM    DC    CL12'5749DMS00   ' COMPONENT ID-IPCS REFERENCED @V67CBE4 00153000
+                                                                                                                         
+ 000280                              497+DIAGTIME DS    CL24 -         BUFFER FOR DIAGNOSE TIMER                 00155000
+ 000298                      00280   498+         ORG   DIAGTIME                                                 00156000
+ 000280                              499+CURRDATE DS    CL8 -          CURRENT DATE - MM/DD/YY                   00157000
+ 000288                              500+CURRTIME DS    CL8 -          CURRENT TIME - HH.MM.SS                   00158000
+ 000290                              501+CURRVIRT DS    1F -           CURRENT ELAPSED VIRTUAL TIME USED         00159000
+ 000294                              502+CURRCPUT DS    1F -           CURRENT ELAPSED CPU TIME USED             00160000
+ 000298                              503+LASTVIRT DS    1F -           PREVIOUS ELAPSED VIRTUAL TIME USED        00161000
+ 00029C                              504+LASTCPUT DS    1F -           PREVIOUS ELAPSED CPU TIME USED            00162000
+                                                                                                                         
+ 0002A0 4040404040404040             506+LASTCMND DC    CL8' ' -       LAST COMMAND ISSUED                       00164000
+ 0002A8 4040404040404040             507+PREVCMND DC    CL8' ' -       NEXT TO LAST COMMAND                      00165000
+ 0002B0 4040404040404040             508+LASTEXEC DC    CL8' ' -       LAST EXEC PROCEDURE                       00166000
+ 0002B8 4040404040404040             509+PREVEXEC DC    CL8' ' -       NEXT TO LAST EXEC                         00167000
+                                                                                                                         
+ 0002C0 4040404040404040             511+LASTLMOD DC    CL8' '         LAST MODULE LOADMODED INTO MAIN STORAGE   00169000
+ 0002C8 C1C3C3C5E2E24040             512+LASTTMOD DC    CL8'ACCESS'    LAST MODULE LOADMODED INTO TRANSIENT AREA 00170000
+                                                                                                                         
+ 0002D0 0000000000000000             514+DATIPCMS DC    D'0'           DATE (MM/DD/YY) AT LAST IPL CMS           00171200
+ 0002D8 0000000000000000             515+CLKVALMD DC    D'0'           TIME (STCK FORM) AT MIDNIGHT (0000 HOURS) 00171300
+                                                                                                                         
+                                     517+*        MACRO AND TEXT LIBRARY POINTERS                                00173000
+ 0002E0 0000000000000000             518+MACDIRC  DC    8A(0) -        ADDRESS OF MACRO LIBRARY DIRECTORIES      00174000
+ 000300 FFFFFFFFFFFFFFFF             519+MACLIBL  DC    18F'-1' -      CURRENT MACRO LIBRARY NAMES               00175000
+ 000348 00000000                     520+TXLIBSV  DC    F'0'           LIBE SAVE AREA TXTLIBS           @VM04102 00175400
+ 00034C 00000000                     521+MACLBSV  DC    F'0'           LIBE SAVE AREA MACLIBS           @VM04102 00175800
+ 000350 00000000                     522+TOTLIBS  DC    F'0'           TOTAL GLOBAL CHAINS (BYTES)      @VM04102 00176200
+ 000354 00000000                     523+TXTDIRC  DC    A(0) -         ADDRESS OF TEXT LIBRARY DIRECTORIES       00177000
+ 000358 FFFFFFFFFFFFFFFF             524+TXTLIBS  DC    18F'-1' -      CURRENT TEXT LIBRARY NAMES                00178000
+                                                                                                                         
+                                     526+*        DEBUG DUMP PARAMETERS                                          00180000
+ 0003A0                              527+DUMPLIST DS    0D -           DEBUG DUMP PARAMETER LIST                 00181000
+ 0003A0 00000180                     528+GRS015   DC    A(GPRLOG) -    ADDRESS OF GPR SAVE AREA                  00182000
+ 0003A4 000000C0                     529+LOC0176  DC    A(LOWSAVE) -   ADDRESS OF LOW CORE SAVE AREA             00183000
+ 0003A8 00000000                     530+FIRSTDMP DC    A(0) -         ADDRESS OF FIRST LOCATION TO DUMP         00184000
+ 0003AC 00000000                     531+LASTDMP  DC    A(0) -         ADDRESS OF LAST LOCATION TO DUMP          00185000
+ 0003B0 00000160                     532+FRS06    DC    A(FPRLOG) -    ADDRESS OF FPR SAVE AREA                  00186000
+ 0003B4 000003BC                     533+DMPTIT   DC    A(DMPTITLE) -  ADDRESS OF DUMP TITLE LINE                00187000
+ 0003B8 FFFFFFFF                     534+         DC    4X'FF' -       RESERVED FOR FUTURE USE                   00188000
+ 0003BC 4040404040404040             535+DMPTITLE DC    CL132' ' -     DUMP TITLE LINE                           00189000
+                                                                                                                         
+ 000440 00000000                     537+GLBLTABL DC    F'0'           RESERVED                                  00191100
+ 000444 0000                         538+         DC    H'0'           RESERVED FOR ALIGNMENT                    00191200
+                                                                                                                         
+ 000446 0ACA                         540+SVC$202  SVC   202            COMMON SVC FOR REENTRANT CODE             00191400
+1          MWCSRTST     CALL SORTF INTERFACE  VER 2.1                                                           PAGE   18
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0000448 0000044C                     541+ERR$202  DC    A(*+4)         USER WILL FILL IN IF NECESSARY            00191500
+ 00044C 07FE                         542+         BR    14             RETURN TO CALLER                          00191600
+                                                                                                                         
+ 00044E 0000                         544+         DC    H'0'           RESERVED FOR FUTURE USE                   00191800
+                                                                                                                         
+                                                                                                                         
+                                     547+*        BATCH MONITOR INFORMATION                                      00193000
+ 000450 00                           548+BATFLAGS DC    1X'00' -       BATCH FLAGS                               00194000
+                             00080   549+BATRUN   EQU   X'80' -        BATCH MONITOR RUNNING                     00195000
+                             00040   550+BATLOAD  EQU   X'40' -        LOADING BATCH PROCESSOR                   00196000
+                             00020   551+BATNOEX  EQU   X'20' -        SUPPRESS USER JOB EXECUTION               00197000
+                             00010   552+BATRERR  EQU   X'10' -        BATCH READER ERROR                        00198000
+                             00008   553+BATCPEX  EQU   X'08' -        CP COMMAND EXECUTING                      00199000
+                             00004   554+BATUSEX  EQU   X'04' -        USER JOB EXECUTING                        00200000
+                             00002   555+BATMOVE  EQU   X'02' -        MOVEFILE EXECUTING FROM TERMINAL          00201000
+                             00001   556+BATTERM  EQU   X'01' -        USER JOB BEING FLUSHED                    00202000
+                                                                                                                         
+ 000451 00                           558+BATFLAG2 DC    1X'00' -       MORE BATCH FLAGS                          00204000
+                             00080   559+BATXLIM  EQU   X'80' -        USER JOB LIMIT EXCEEDED                   00205000
+                             00040   560+BATXCPU  EQU   X'40' -        CPU TIME EXCEEDED                         00206000
+                             00020   561+BATXPRT  EQU   X'20' -        NO. PRINTED LINES EXCEEDED                00207000
+                             00010   562+BATXPUN  EQU   X'10' -        NO. PUNCHED CARDS EXCEEDED                00208000
+                             00008   563+BATDCMS  EQU   X'08' -        DISABLED CMS COMMAND CALLED               00209000
+                             00004   564+BATIPLSS EQU   X'04' -        BATCH IPLING SAVED SYSTEM                 00210100
+                             00002   565+BATSTOP  EQU   X'02' -        BATCH STOPPING AFTER CURRENT JOB          00211000
+                             00001   566+BATSYSAB EQU   X'01'          SYSTEM ABEND IN PROCESS          @VA05162 00211100
+ 000452 00                           567+BATFLAG3 DC    1X'00'         MORE BATCH FLAGS                 @VA12384 00212000
+                             00080   568+BATCPFNG EQU   X'80'          CPF LINK FAILURE                 @VA12384 00212300
+ 000453 00                           569+         DC    1X'00' -       RESERVED FOR FUTURE USE          @VA12384 00212600
+                                                                                                                         
+                                     571+*                             BATCH PROCESSOR ENTRY POINTS              00214000
+ 000454 00000000                     572+ABATPROC DC    A(0) -         MAIN ENTRY                                00215000
+ 000458 00000000                     573+ABATABND DC    A(0) -         USER JOB ABEND ENTRY                      00216000
+ 00045C 00000000                     574+ABATLIMT DC    A(0) -         USER JOB LIMITS TABLE                     00217000
+ 000460 00000000                     575+AUSERRST DC    A(0)       VIRTUAL MACHINE RESTART ENTRY POINT  @V60C5BE 00218500
+ 000464 00000000                     576+NUSERFWD DC    F'0'         FULLWORD FOR EXCLUSIVE USE OF USER @VMI0066 00218610
+ 000468 00000000                     577+NUCRSV7  DC    1F'0'        - RESERVED FOR FUTURE USE          @VMI0066 00218710
+                                                                                                                         
+                                     579+*        DOS LIBRARY POINTERS                                           00220050
+ 00046C 00000000                     580+DOSLBSV  DC    F'0'               LIBE SAVE AREA DOSLIBS       @VM04102 00220060
+ 000470 0000000000000000             581+DOSDIRC  DC    8A(0) -        ADDRESS OF DOS LIBRARY DIRECTORIES        00220075
+ 000490 FFFFFFFFFFFFFFFF             582+DOSLIBL  DC    18F'-1' -      CURRENT DOS LIBRARY NAMES                 00220100
+ 0004D8 00                           583+DOSFLAGS DC    X'00' -        DOS SIMULATION FLAGS                      00220125
+                             00080   584+DOSMODE  EQU   X'80' -        DOS ENVIRONMENT FLAG                      00220150
+                             00040   585+DOSSVC   EQU   X'40' -        DOS SVC SIMULATION FLAG                   00220175
+                             00020   586+DOSVSAM  EQU   X'20' -        DOS VSAM RUNNING FLAG                     00220200
+                             00010   587+DOSCOMP  EQU   X'10' -        DOS COMPILER RUNNING FLAG                 00220225
+                             00008   588+DOSPIO   EQU   X'08'          DOS PRINTER INDICATOR                     00220250
+                             00004   589+VSMINSTL EQU   X'04'          VSAM INSTAL FLAG TO RELOCATE DCSS TABLE   00220260
+ 0004D9 00                           590+DOSRC    DC    X'00' -        DOS RETURN CODE TO USER                   00220275
+ 0004DA 0000                         591+         DC    2X'00' -       RESERVED FOR FUTURE USE                   00220300
+ 0004DC 00000000                     592+ALTASAVE DC    V(LTASAVE)   - ADDRESS OF LTA SAVE AREA                  00220325
+ 0004E0 00000000                     593+ABGCOM   DC    V(BGCOM)   -   ADDRESS OF PARTITION COMM. REGION         00220350
+ 0004E4 00000000                     594+ASYSCOM  DC    V(SYSCOM)   -  ADDRESS OF SYSTEM COMM. REGION            00220375
+ 0004E8 00000000                     595+ADOSDCSS DC    A(0) -         ADDRESS OF DOS DCSS                       00220400
+1          MWCSRTST     CALL SORTF INTERFACE  VER 2.1                                                           PAGE   19
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+00004EC 00000000                     596+SVC12SAV DC    F'0' -         WORK AREA FOR SVC12                       00220425
+ 0004F0 00000000                     597+DOSFIRST DC    A(0) -         ADDRESS OF FIRST DOSCB IN CHAIN           00220450
+ 0004F4 0000                         598+DOSNUM   DC    H'0' -         NUMBER DOSCB'S IN CHAIN                   00220475
+ 0004F6 0000                         599+DOSKPART DC    H'0' -         NUMBER K-BYTES IN DOS PARTITION           00220500
+ 0004F8 00000000                     600+APPSAVE  DC    V(PPSAVE)   -  ADDRESS OF PROB. PROG. SAVE AREA          00220525
+ 0004FC 00000000                     601+DOSTRANS DC    A(0)           ADDRESS OF DOS TRANSIENT AREA             00220550
+                                                                                                                         
+                                     603+*        FREE STORAGE POINTERS                                          00222000
+ 000500 00000000                     604+MAINLIST DC    A(0) -         ADDR 1ST BLK USER FREE STORAGE            00223000
+ 000504 00000000                     605+MAINSTRT DC    V(USERAREA) -  ADDRESS OF THE START OF USER FREE STORAGE 00224000
+ 000508 00000000                     606+FREELIST DC    V(NUCEND)   -    ADDRESS OF 1ST BLOCK OF SYSTEM STORAGE  00225000
+ 00050C 00000001                     607+FREENUM  DC    F'1' -         NUMBER OF BLOCKS OF SYSTEM STORAGE        00226000
+ 000510 00000000                     608+MAINHIGH DC    V(USERAREA) -  HIGH EXTEND OF USER FREE STORAGE          00227000
+ 000514 00000000                     609+FREELOWE DC    V(NUCEND)   -    LOW EXTEND OF SYSTEM FREE STORAGE       00228000
+ 000518 00000000                     610+FREELOWR DC    V(TRANSAR)   -   LOWER LIMIT OF SYSTEM FREE STORAGE      00229000
+ 00051C 00000000                     611+FREEUPPR DC    A(0) -         UPPER LIMIT OF SYSTEM FREE STORAGE        00230000
+ 000520 00000000                     612+ANUCEND  DC    V(NUCEND)   -    ADDRESS OF END OF NUCLEUS STORAGE AREA  00231000
+ 000524 00000000                     613+AUSRAREA DC    V(INITSUB) -   ADDRESS OF BEGINNING OF USER AREA         00232000
+ 000528 00000000                     614+CURRSAVE DC    A(0) -         ADDRESS OF CURRENT SAVE AREA              00233000
+ 00052C 0000                         615+CODE203  DC    H'0' -         CODE NUMBER OF LAST SVC 203               00234000
+ 00052E 0002                         616+FRERESPG DC    H'2' -         AMOUNT OF USER STORAGE TO RESERVE        *00235000
+                                        +                              FOR CMS FREE STORAGE (PAGES: >=2)         00235010
+ 000530 00000000                     617+ADMSFRT  DC    V(DMSFRT)      DMSFRE WORK AREA                          00236000
+                                                                                                                         
+                                     619+* V-CONSTANTS FOR CALLING "ADTLKP/ADTNXT/ADTLKW" VIA BALR CALLS:        00237100
+ 000534 00000000                     620+VCADTLKP DC    V(DMSLAD)      BALR EQUIVALENT OF "ADTLKP"               00237200
+ 000538 00000000                     621+VCADTNXT DC    V(DMSLADN)     BALR EQUIVALENT OF "ADTNXT"               00237300
+ 00053C 00000000                     622+VCADTLKW DC    V(DMSLADW)     BALR EQUIVALENT OF "ADTLKW"               00237400
+                                                                                                                         
+                                     624+*        CONSOLE I/O POINTERS                                           00239000
+ 000540 00000000                     625+CURRIOOP DC    A(0) -         ADDRESS OF CURRENT I/O BUFFER             00240000
+ 000544 00000000                     626+PENDREAD DC    A(0) -         ADDRESS OF PENDING READ OPERATION         00241000
+ 000548 00000A60                     627+PENDWRIT DC    A(CONSTACK) -  ADDRESS OF PENDING WRITE OPERATION        00242000
+ 00054C 00000000                     628+FSTFINRD DC    A(0) -         ADDRESS OF FINISHED READ BUFFER           00243000
+ 000550 00000000                     629+LSTFINRD DC    A(0) -         ADDRESS OF LAST FINISHED READ BUFFER      00244000
+ 000554 00000000                     630+AINTRTBL DC    A(0) -         ADDRESS OF USER INPUT TRANSLATE TABLE     00245000
+ 000558 00000000                     631+AOUTRTBL DC    A(0) -         ADDRESS OF USER OUTPUT TRANSLATE TABLE    00246000
+ 00055C 0000                         632+NUMFINRD DC    H'0' -         NUMBER OF FINISHED READ BUFFERS           00247000
+ 00055E 0000                         633+NUMPNDWR DC    H'0' -         NUMBER OF PENDING WRITE OPERATIONS        00248000
+                                                                                                                         
+                                     635+*        LOADER INFORMATION                                             00250000
+ 000560                              636+VMSIZE   DS    1F -           VIRTUAL MEMORY SIZE                       00251000
+ 000564 00000000                     637+ALDRTBLS DC    1F'0'          ADDRESS OF LOADER TABLES                  00252000
+ 000568 00000000                     638+STRTADDR DC    1F'0'          MODULE STARTING ADDRESS                   00252100
+ 00056C 00000000                     639+FRSTLOC  DC    1F'0'          MODULE BEGINNING ADDRESS                  00252200
+ 000570 00000000                     640+LASTLOC  DC    1F'0'          MODULE ENDING ADDRESS                     00252300
+ 000574 00000000                     641+LOCCNT   DC    1F'0'          LOADER LOCATION COUNTER                   00252400
+ 000578 00000000                     642+LDRADDR  DC    1F'0'          LOADER RETURN ADDRESS                     00252500
+ 00057C 00000000                     643+LDRRTCD  DC    1F'0'          LOADER RETURN CODE                        00252600
+ 000580 0000000000000000             644+PSW      DC    1D'0'          USER'S STARTING PSW                       00252700
+ 000588 00000000                     645+LDRFLAGS DC    1F'0'          LOADER FLAGS                              00252800
+ 00058C 00000000                     646+PRHOLD   DC    1F'0'          PSEUDO REGISTER COUNTER                   00252900
+ 000590 0000                         647+TBENT    DC    H'0'           INITIALIZE TABLE ENTRIES TO               00262000
+                                     648+*                             ZEROES                                    00262100
+ 000592 00                           649+UNRES    DC    X'00'                                                    00263050
+1          MWCSRTST     CALL SORTF INTERFACE  VER 2.1                                                           PAGE   20
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0000593 00                           650+MODFLGS  DC    1X'00'         MOD FLAGS                                 00263150
+                             00080   651+NOMAPFLG EQU   X'80'          NOMAP FLAG                                00263200
+                             00040   652+CLEAROP  EQU   X'40'          CLEAR OPTION FLAG                         00263250
+                             00020   653+MODGNDOS EQU   X'20'          MODULE GENERATED WITH DOS OPTION          00263300
+                             00010   654+MODGNALL EQU   X'10'          MODULE GENERATED WITH ALL OPTION          00263350
+                             00008   655+SYSLOAD  EQU   X'08'          ALLOW LOAD >FREELOWE OR <TRANS   @VA04666 00263410
+                             00004   656+MDPCALL  EQU   X'04'          INDICATE CALL FROM DMSMDP                 00263450
+                             00002   657+MOD6     EQU   X'02'          RESERVED FOR FUTURE USE                   00263500
+                             00001   658+MOD7     EQU   X'01'          RESERVED FOR FUTURE USE                   00263550
+ 000594 00000000                     659+GET1     DC    1F'0'          DMSLSY R1 SAVE LOC                        00264000
+ 000598 0000000000000000             660+DSYM     DC    2F'0' -        DMSLSY WORK SPACE                         00265000
+ 0005A0 00000000                     661+JSYM     DC    F'0' -         DMSLSY UNIQUE SYMBOL BASE                 00266000
+ 0005A4 E9                           662+NXTSYM   DC    C'Z' -         1ST CHAR OF UNIQUE SYMBOL                 00267000
+ 0005A5 00000000000000               663+         DC    XL7'0' -       REST OF UNIQUE SYMBOL                     00268000
+ 0005AC 00000000                     664+ALIASENT DC    1F'0'          ALIAS ENTRY POINT (DYNAMIC LOAD)          00269000
+ 0005B0 00000000                     665+DYNAEND  DC    1F'0'          MAX. LOAD LOC (DYNAMIC LOAD)              00269100
+ 0005B4 00000000                     666+OSMODLDW DC    F'0'           SIZE OF OS SIM. IN DWORDS        @VA05055 00271100
+ 0005B8                              667+         DS    2F             RESERVED FOR FUTURE USE          @VA05055 00271150
+                                                                                                                         
+                                     669+*        OS SIMULATION POINTERS                                         00273000
+ 0005C0                              670+FCBTAB   DS    0D -           FCB CHAIN ANCHOR                          00274000
+ 0005C0 00000000                     671+FCBFIRST DC    A(0) -         ADDRESS OF FIRST FCB                      00275000
+ 0005C4 0000                         672+FCBNUM   DC    H'0' -         NUMBER OF FCB'S IN CHAIN                  00276000
+ 0005C6 00                           673+         DC    X'00' -        RESERVED FOR WPL  ****************        00277000
+ 0005C7 00                           674+OSSFLAGS DC    X'00' -        OS SIMULATION FLAGS                       00278000
+                             00080   675+COMPSWT  EQU   X'80' -        COMPILER SWITCH                           00279000
+                             00040   676+OSSMNU   EQU   X'40' -        DMSSMN UNCONDITIONAL FLAG                 00280000
+                             00020   677+OSRESET  EQU   X'20' -                                                  00281000
+                             00010   678+OSWAIT   EQU   X'10'                                                    00281100
+                             00008   679+DYLD     EQU   X'08' -        DYNAMIC LOADING IN PROCESS                00282000
+                             00004   680+DYLIBO   EQU   X'04' -        OMIT DYNAMIC LIBRARY SCAN                 00283000
+                             00002   681+DYLIBNOW EQU   X'02' -        DYNAMIC LIBRARY SCAN                      00284000
+                             00001   682+DYMBRNM  EQU   X'01' -        LINKED VIA MEMBER NAME                    00285000
+ 0005C8 00000000                     683+         DC    A(0) -         RESERVED FOR WPL  ****************        00286000
+ 0005CC 00000000                     684+LINKLAST DC    A(0) -         ADDRESS OF LAST OS LINKAGE BLOCK          00287000
+ 0005D0 00000000                     685+LINKSTRT DC    A(0) -         ADDRESS OF ENTRY POINT OF LAST MODULE     00288000
+ 0005D4 00000000                     686+TAXEADDR DC    A(0) -         TERMINAL ATTENTION EXIT ELEMENT ADDRESS   00289000
+ 0005D8 00000000                     687+ATSOCPPL DC    V(CPPL)   -      ADDRESS OF TMP PLIST FOR TSO PROGRAMS   00290000
+ 0005DC 00000000                     688+DCBSAV   DC    1F'0'          DCB RESTORATION ADDRESS                   00291000
+                                                                                                                         
+                                     690+*        SWITCHES                                                       00293000
+ 0005E0 00                           691+OPTFLAGS DC    1X'00' -       OPTION FLAGS                              00294000
+                             00080   692+NOIMPEX  EQU   X'80' -        NO IMPLIED EXEC COMMANDS                  00295000
+                             00040   693+NOIMPCP  EQU   X'40' -        NO IMPLIED CP COMMANDS                    00296000
+                             00020   694+NOSTDSYN EQU   X'20' -        NO STANDARD SYNONYMS                      00297000
+                             00010   695+NOABBREV EQU   X'10' -        NO COMMAND ABBREVIATIONS                  00298000
+                             00008   696+NOPAGREL EQU   X'08' -        NO AUTOMATIC PAGE RELEASE                 00299000
+                             00004   697+NOVMREAD EQU   X'04' -        NO AUTOMATIC VM CONSOLE READ              00300000
+                                                                                                                         
+ 0005E1 00                           699+MISFLAGS DC    1X'00' -       MISCELLANEOUS FLAGS                       00302000
+                             00080   700+KXSWITCH EQU   X'80' -        KILL EXECUTION SWITCH                     00303000
+                             00040   701+KOSWITCH EQU   X'40' -        KILL TRACING SWITCH                       00304000
+                             00020   702+RELPAGES EQU   X'20' -        RELEASE PAGES SWITCH                      00305000
+                             00010   703+GRAFDEV  EQU   X'10' -        GRAPHICS CONSOLE                          00306000
+                             00008   704+QSWITCH  EQU   X'08' -        QUIET SW FOR CRD                          00307000
+1          MWCSRTST     CALL SORTF INTERFACE  VER 2.1                                                           PAGE   21
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0                            00004   705+NODDSK   EQU   X'04' -        DON'T ACCESS D DISK..                     00308000
+                             00002   706+NEGITS   EQU   X'02'          NEGATIVE RETURN CODE FROM DMSITS          00309000
+                             00001   707+ATTNHIT  EQU   X'01'              ATTENTION POSTED             @VA05051 00310100
+                                                                                                                         
+ 0005E2 00                           709+MSGFLAGS DC    1X'00' -       MESSAGE FLAGS                             00312000
+                             00080   710+NOTYPOUT EQU   X'80' -        NO TYPING - SET BY EXEC                   00313000
+                             00040   711+NOTYPING EQU   X'40' -        NO TYPING - SET BY KT                     00314000
+                             00020   712+NORDYMSG EQU   X'20' -        NO READY MESSAGE TO BE TYPED              00315000
+                             00010   713+NORDYTIM EQU   X'10' -        NO TIME ON READY MESSAGE                  00316000
+                             00008   714+REDERRID EQU   X'08' -        ERROR CODE TO BE TYPED IN RED             00317000
+                             00004   715+NOERRMSG EQU   X'04' -        NO ERROR MESSAGES TO BE TYPED             00318000
+                             00002   716+NOERRTXT EQU   X'02' -        NO TEXT ON ERROR MESSAGES                 00319000
+                             00001   717+SPECLF   EQU   X'01' -        LINEFEED FOR TYPEWRITER CCW               00319100
+                                                                                                                         
+ 0005E3 00                           719+DBGFLAGS DC    1X'00' -       DEBUG FLAGS                               00321000
+                             00080   720+DBGEXEC  EQU   X'80' -        DEBUG EXECUTING                           00322000
+                             00040   721+DBGPGMCK EQU   X'40' -        DEBUG ENTERED BY A PROGRAM CHECK          00323000
+                             00020   722+DBGEXINT EQU   X'20' -        DEGUB ENTERED BY AN EXTERNAL INTERRUPT    00324000
+                             00010   723+DBGABN   EQU   X'10' -                 DEBUG ENTERED FROM DMSABN        00325000
+                             00008   724+DBGNSHR  EQU   X'08' -        NO SHARED-SEGMENT PRESENT                 00326000
+                             00004   725+DBGSHR   EQU   X'04' -        SHARED-SEGMENT PRESENT                    00327000
+                             00002   726+DBGRECUR EQU   X'02' -        RECURSION FLAG                            00328000
+                                                                                                                         
+ 0005E4 0000                         728+         DC    2X'00' -       RESERVED                                  00330000
+                                                                                                                         
+ 0005E6 00                           730+EXECFLAG DC    1X'00' -       EXEC FLAGS                                00332000
+                             00080   731+EXECRUN  EQU   X'80' -        EXEC COMMAND RUNNING                      00333000
+                                                                                                                         
+ 0005E7 00                           733+PROTFLAG DC    1X'00' -       STORAGE PROTECTION FLAGS                  00335000
+                             00080   734+PRFPOFF  EQU   X'80' -        STORAGE PROTECTION IS SHUT OFF            00336000
+                             00040   735+PRFTSYS  EQU   X'40' -        SYSTEM ROUTINE IN TRANSIENT AREA          00337000
+                             00020   736+PRFUSYS  EQU   X'20' -        SYSTEM ROUTINE IN USER AREA               00338000
+                                                                                                                         
+ 0005E8 00                           738+TSOFLAGS DC    1X'00' -       TSO FLAG BYTE                             00340000
+                             00080   739+TSOATCNL EQU   X'80' -        READ CANCELED BY ATTENTION                00341000
+                                                                                                                         
+ 0005E9 00                           741+SUBFLAG  DC    1X'00' -       CMS SUBSET FLAG-BYTE                      00343000
+                             00008   742+SUBREJ   EQU   X'08'          SUBSET COMMAND REJECT                     00343100
+                             00004   743+SUBRTN   EQU   X'04' -        SUBSET-RETURN                             00344000
+                             00002   744+SUBINIT  EQU   X'02' -        SUBSET INITIALIZATION                     00345000
+                             00001   745+SUBACT   EQU   X'01' -        SUBSET ACTIVE                             00346000
+                                                                                                                         
+ 0005EA 00                           747+DCSSFLAG DC    X'00'          DCSS INDICATORS                           00348100
+                             00080   748+DCSSAVAL EQU   X'80'          CMSSEG SEGMENT EXISTS                     00348200
+                             00040   749+DCSSLDED EQU   X'40'          CMSSEG LOADED                             00348300
+                             00020   750+DCSSCPNV EQU   X'20'          CP OR NOTVALID COMMAND ISSUED             00348400
+                             00010   751+DCSSLDSD EQU   X'10'          LOADING 'S' DISK                          00348500
+                             00008   752+DCSSVTNA EQU   X'08'          SVT MODULE NOT AVAILABLE                  00348600
+                             00004   753+DCSSVTLD EQU   X'04'          SVT MODULE IS LOADED                      00348700
+                             00002   754+DCSSOVLP EQU   X'02'          VM STORAGE OVERLAY BY DCSS                00348800
+                             00001   755+DCSSJLNS EQU   X'01'          CMSSEG JUST LOADED NON-SHARED             00348900
+                                                                                                                         
+ 0005EB 00                           757+         DC    X'00'          RESERVED FOR FUTURE USE                   00349100
+ 0005EC 00000000                     758+ASYSNAMS DC    V(SYSNAMES)    -                                         00349200
+ 0005F0 00000000                     759+ACMSSEG  DC    F'0'           ADR OF CMS SAVED SEGMENT                  00349300
+1          MWCSRTST     CALL SORTF INTERFACE  VER 2.1                                                           PAGE   22
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+00005F4 00000000                     760+ADMSLIO  DC    V(DMSLIO)                                                00349400
+                                                                                                                         
+                                     762+* V-CONSTANTS FOR CALLING "FSTLKP/FSTLKW" VIA BALR CALLS:               00349600
+ 0005F8 00000000                     763+VCFSTLKP DC    V(DMSLFS)      BALR EQUIVALENT OF "FSTLKP"               00349700
+ 0005FC 00000000                     764+VCFSTLKW DC    V(DMSLFSW)     BALR EQUIVALENT OF "FSTLKW"               00349800
+1          MWCSRTST     CALL SORTF INTERFACE  VER 2.1                                                           PAGE   23
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0                                    766+*        NUCLEUS ADDRESS TABLE                                          00351000
+                                                                                                                         
+ 000600                              768+SYSREF   DS    0D                                                       00353000
+ 000600 00000000                     769+AFVS     DC    V(FVS)   -                                               00354000
+ 000604 00000000                     770+AOPSECT  DC    V(OPSECT)   -                                            00355000
+ 000608 00000000                     771+ADEVTAB  DC    V(DEVTAB)   -                                            00356000
+ 00060C 00000000                     772+AFSTLKP  DC    V(FSTLKP) -                                              00357000
+ 000610 00000000                     773+AGETCLK  DC    V(DMSINM) -                                              00358000
+ 000614 00000000                     774+AFSTLKW  DC    V(FSTLKW) -                                              00359000
+ 000618 00000000                     775+APIE     DC    V(PIE)   -                                               00360000
+ 00061C 00000000                     776+AIADT    DC    V(IADT)   -                                              00361000
+ 000620 00000000                     777+AUSER    DC    V(USERSECT)   -                                          00362000
+ 000624 00000000                     778+ARDTK    DC    V(DMSDIOR) -                                             00363000
+ 000628 00000000                     779+ASCANN   DC    V(DMSSCNN) -                                             00364000
+ 00062C 00000000                     780+ASSTAT   DC    A(0) -                                                   00365000
+ 000630 00000000                     781+ATABEND  DC    V(TABEND)   -                                            00366000
+ 000634 00000000                     782+ASUBSECT DC    V(SUBSECT)   -                                           00367000
+ 000638 00000000                     783+AOSMODL  DC    A(0)                                                     00368100
+ 00063C 00000000                     784+AWRTK    DC    V(DMSDIOW) -                                             00369000
+ 000640 00000000                     785+ASTRINIT DC    V(DMSSTGST)                                              00370100
+ 000644 00000000                     786+IADT     DC    V(ADTSECT)   -                                           00371000
+ 000648 00000000                     787+AFREE    DC    V(FREE) -                                                00372000
+ 00064C 00000000                     788+AFRET    DC    V(FRET) -                                                00373000
+ 000650 00000000                     789+ADMSPIOC DC    V(DMSPIOCC) -                                            00374000
+ 000654 00000000                     790+APGMSECT DC    V(PGMSECT)   -                                           00375000
+ 000658 00000000                     791+AIOSECT  DC    V(IOSECT)   -                                            00376000
+ 00065C 00000000                     792+ADMPEXEC DC    V(DMSDBD) -                                              00377000
+ 000660 00000000                     793+ADIOSECT DC    V(DIOSECT)   -                                           00378000
+ 000664 00000000                     794+AABNSVC  DC    V(DMSABNUA)                                              00379100
+ 000668 00000000                     795+ADMSERL  DC    V(DMSERL)   -                                            00380000
+ 00066C 00000000                     796+ADMSCRD  DC    V(DMSCRD) -                                              00381000
+ 000670 00000000                     797+ADMSFREB DC    V(DMSFREB) -                                             00382000
+ 000674 00000000                     798+ASVCSECT DC    V(SVCSECT)   -                                           00383000
+ 000678 00000000                     799+AADTLKP  DC    V(ADTLKP) -                                              00384000
+ 00067C 00000000                     800+AUPUFD   DC    V(DMSAUDUP) -                                            00385000
+ 000680 00000000                     801+ASTATEXT DC    A(0) -                                                   00386000
+ 000684 00000000                     802+AOSRET   DC    V(OSRET) -                                               00387000
+ 000688 00000000                     803+ACMSRET  DC    V(CMSRET) -                                              00388000
+ 00068C 00000000                     804+ASCANO   DC    V(DMSSCNO) -                                             00389000
+ 000690 00000000                     805+AEXEC    DC    V(DMSEXC) -                                              00390000
+ 000694 00000000                     806+ASTART   DC    V(DMSLDRA)                                               00391000
+ 000698 00000000                     807+AADTLKW  DC    V(ADTLKW) -                                              00392000
+ 00069C 00000000                     808+AUSABRV  DC    V(USABRV)   -                                            00393100
+ 0006A0 00000000                     809+AEXTSECT DC    V(EXTSECT)   -                                           00394000
+ 0006A4 00000000                     810+ASCBPTR  DC    V(SCBPTR)   -                                            00395000
+ 0006A8 00000000                     811+ADMSROS  DC    A(0) -                                                   00396000
+ 0006AC 0000                         812+LDMSROS  DC    H'0' -                                                   00397000
+ 0006AE 0000                         813+CDMSROS  DC    H'0' -                                                   00398000
+ 0006B0 00000000                     814+AACTLKP  DC    V(DMSLAF) -                                              00399000
+ 0006B4 00000000                     815+AACTNXT  DC    V(DMSLAFNX) -                                            00400000
+ 0006B8 00000000                     816+AACTFREE DC    V(DMSLAFFE) -                                            00401000
+ 0006BC 00000000                     817+AACTFRET DC    V(DMSLAFFT) -                                            00402000
+ 0006C0 00000000                     818+AADTNXT  DC    V(ADTNXT)                                                00403000
+ 0006C4 00000000                     819+ATRKLKP  DC    V(DMSTRK) -                                              00404000
+ 0006C8 00000000                     820+ATRKLKPX DC    V(DMSTRKX) -                                             00405000
+1          MWCSRTST     CALL SORTF INTERFACE  VER 2.1                                                           PAGE   24
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+00006CC 00000000                     821+AQQTRK   DC    V(DMSTQQ) -                                              00406000
+ 0006D0 00000000                     822+AQQTRKX  DC    V(DMSTQQX) -                                             00407000
+ 0006D4 00000000                     823+AERASE   DC    V(DMSERS) -                                              00408000
+ 0006D8 00000000                     824+ATYPSRCH DC    V(TYPSRCH)                                               00409000
+ 0006DC 00000000                     825+AUPDISK  DC    V(DMSAUD) -                                              00410000
+ 0006E0 00000000                     826+AKILLEX  DC    V(KILLEX)                                                00411000
+ 0006E4 00000000                     827+ATFINIS  DC    V(DMSFNST) -                                             00412000
+ 0006E8 00000000                     828+ARDBUF   DC    V(DMSBRD) -                                              00413000
+ 0006EC 00000000                     829+AWRBUF   DC    V(DMSBWR) -                                              00414000
+ 0006F0 00000000                     830+AFINIS   DC    V(DMSFNS) -                                              00415000
+ 0006F4 00000000                     831+ASTATE   DC    V(DMSSTTE)                                               00416000
+ 0006F8 00000000                     832+ASTATEW  DC    V(DMSSTTW)                                               00417000
+ 0006FC 00000000                     833+APOINT   DC    V(POINT) -                                               00418000
+1          MWCSRTST     CALL SORTF INTERFACE  VER 2.1                                                           PAGE   25
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0                                    835+*        TERMINAL BUFFERS                                               00420000
+                                                                                                                         
+ 000700                              837+         DS    0D                                                       00422000
+ 000700 0000000060000000             838+CONCCWS  CCW   0,0,X'60',0    CONSOLE READ AND WRITE CCW                00423000
+ 000708 0300000020000001             839+         CCW   3,0,X'20',1    NOP TO GET CE AND DE TOGETHER             00424000
+                                                                                                                         
+ 000710 00000000                     841+CONINBLK DC    A(0) -                                                   00426000
+ 000714 0A                           842+         DC    XL1'0A' -                                                00427000
+ 000715 86                           843+         DC    AL1(134) -                                               00428000
+ 000716                              844+CONINBUF DS    CL134 -                                                  00429000
+ 0007A0                              845+         DS    0D                                                       00430000
+ 0007A0                              846+CMNDLINE DS    CL160 -                                                  00431000
+ 000840                              847+         DS    0D                                                       00432000
+ 000840 C5E7C5C340404040             848+         DC    CL8'EXEC' -                                              00433000
+ 000848                              849+CMNDLIST DS    CL536 -                                                  00434000
+ 000A60                              850+         DS    0D                                                       00435000
+ 000A60                              851+CONSTACK DS    CL320 -                                                  00436000
+-                                                                                                                        
+                                     853+*        SAVE AREAS                                                     00438000
+                                                                                                                         
+ 000BA0                              855+FREESAVE DS    16F -                                                    00440000
+ 000BE0                              856+BALRSAVE DS    16F -                                                    00441000
+ 000C20                              857+WAITSAVE DS    16F -                                                    00442000
+1          MWCSRTST     CALL SORTF INTERFACE  VER 2.1                                                           PAGE   26
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0                                    859+* VSAM AND AMSERV CONTROL WORDS:                                        00443150
+ 000C60                              860+         DS    0D                                                       00443200
+                                     861+* PERCENT OF AVAILABLE USER STORAGE TO RESERVE                          00443250
+                                     862+* FOR GETVIS/FREEVIS USE WHEN RUNNING VSAM:                             00443300
+ 000C60 0032                         863+PCTVSAM  DC    H'50' -        50 PERCENT FOR CMS/VSAM USE               00443350
+ 000C62                              864+         DS    1H -           RESERVED FOR FUTURE USE                   00443400
+ 000C64                              865+         DS    1F -           RESERVED FOR FUTURE USE                   00443450
+                                                                                                                         
+                                     867+* BEGINNING AND END OF "IKQLAB" (WHEN IN STORAGE):                      00443550
+ 000C68 00FFFFFF                     868+ADIKQLAB DC    A(X'FFFFFF') - SET TO A(IKQLAB) WHEN IT IS IN STORAGE    00443600
+ 000C6C 00000000                     869+NDIKQLAB DC    A(0) -         SET TO END OF IKQLAB WHEN IN STORAGE      00443650
+                                                                                                                         
+ 000C70 00000000                     871+ARURTBL  DC    V(RURTBL)   -  VSAM RESOURCE TABLE ADDR                  00443750
+ 000C74 00000000                     872+ADMSVIB  DC    V(DMSVIB) -    ADDR OF VSAM INTERFACE BOOTSTRAP          00443760
+ 000C78 00000000                     873+AVIPWORK DC    A(0) -         ADDRESS OF DMSVIP WORK AREA               00443800
+ 000C7C 00                           874+VSAMFLG1 DC    X'00' -        VSAM INFORMATION FLAG                     00443850
+                             00080   875+VSAMRUN  EQU   X'80' -        VSAM SYSTEM LOADED                        00443900
+                             00040   876+VSJOBCAT EQU   X'40' -        VSAM JOB CATALOG ACTIVE                   00443950
+                             00020   877+VIPINIT  EQU   X'20' -        DMSVIP HAS BEEN INITIALIZED               00444000
+                             00010   878+VSAMSERV EQU   X'10' -        CMS/AMS SYSTEM LOADED (AMSERV RUNNING)    00444050
+                             00008   879+VIPSOP   EQU   X'08' -        OS INTERFACE SVC 2 CALL                   00444075
+                             00004   880+VIPTCLOS EQU   X'04' -        OS 'TCLOSE' CALL                          00444080
+                             00002   881+VSAMSOS  EQU   X'02' -        OS AMSERV RUNNING                         00444085
+ 000C7D                              882+         DS    3X -           RESERVED FOR FUTURE USE                   00444100
+ 000C80 00000000                     883+AVSAMSYS DC    A(0) -         ADDR OF VSAM SAVED SYSTEM                 00444150
+ 000C84 00000000                     884+AAMSSYS  DC    A(0) -         ADDR OF CMSAMS SAVED SYSTEM               00444200
+ 000C88 00000000                     885+AVSREOJ  DC    V($$BEOJ4) -   DMSVSR ENTRY POINT FROM VSAM $$BACLOS     00444250
+ 000C8C 00000000                     886+AVSRWORK DC    A(0) -         ADDR OF DMSVSR WORKAREA                   00444300
+ 000C90 00000000                     887+ACBLIST  DC    A(0) -         ACB LIST BUILT BY OPEN/CLOSE              00444350
+ 000C94                              888+         DS    1F             RESERVED FOR FUTURE USE          @V67CBE4 00444400
+ 000C98 00000000                     889+AABWSECT DC    V(DMSABWSE)    POINTER FOR IPCS                 @V67CBE4 00444500
+ 000C9C 00000000                     890+ADMSZIT  DC    V(DMSZITEP)   POINTER FOR IPCS                  @V67CBE4 00444600
+ 000CA0                              891+         DS    0D                                                       00445000
+1          MWCSRTST     CALL SORTF INTERFACE  VER 2.1                                                           PAGE   27
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0                                    893+         POP   PRINT                                                    00446100
+                                     894          END                                                            MWC03050
+ 000488 FFFFFFFFFFFFFFFF             895                =XL8'FFFFFFFFFFFFFFFF'                                           
+ 000490 4040404040404040             896                =CL8' '                                                          
+ 000498 F040404040404040             897                =CL8'0'                                                          
+ 0004A0 00000084                     898                =F'132'                                                          
+ 0004A4 00000050                     899                =F'80'                                                           
+ 0004A8 000003E8                     900                =F'1000'                                                         
+ 0004AC 00000000                     901                =V(MWCSRT)                                                       
+ 0004B0 FFFFFFFF                     902                =F'-1'                                                           
+ 0004B4 D3C5D5C7E3C84D               903                =CL7'LENGTH('                                                    
+ 0004BB E2C9E9C57E                   904                =CL5'SIZE='                                                      
+1                                                  RELOCATION DICTIONARY                                        PAGE   28
+-POS.ID   REL.ID   FLAGS   ADDRESS                                                                ASM 0201 14.02 08/29/02
+0 0001     0002      1C     0004AC                                                                                       
+                                                                                                                         
+1                                                  CROSS-REFERENCE                                              PAGE   29
+-SYMBOL    LEN   VALUE   DEFN    REFERENCES                                                       ASM 0201 14.02 08/29/02
+0ADDR     00004 0000047C 00303  00167 00168                                                                              
+ ASCANO   00004 0000068C 00804  00089                                                                                    
+ ASRTLREC 00004 00000210 00211  00099 00142 00154                                                                        
+ ATNPLST  00008 00000470 00300  00169                                                                                    
+ BD2BN    00002 0000021C 00214  00141 00153                                                                              
+ BLANKS   00006 000001D2 00193  00191                                                                                    
+ BLKLP    00004 00000220 00218  00221                                                                                    
+ CHDONE   00002 0000002A 00060  00058                                                                                    
+ CHKSIZE  00006 0000014E 00147  00136                                                                                    
+ CONSTACK 00320 00000A60 00851  00627                                                                                    
+ CPULOG   00008 00000080 00469  00470                                                                                    
+ CTLP1    00004 00000050 00076  00081                                                                                    
+ CTLP2    00004 000000EA 00119  00124                                                                                    
+ DEC      00008 00000288 00247  00223 00225 00239                                                                        
+ DECD     00008 00000290 00248  00239 00240 00242                                                                        
+ DIAGTIME 00024 00000280 00497  00498                                                                                    
+ DMPTITLE 00132 000003BC 00535  00533                                                                                    
+ DMSA0004 00002 000002D4 00258  00252                                                                                    
+ DMSA0036 00002 0000031A 00275  00269                                                                                    
+ DMSC0004 00001 000000C2 00259  00254                                                                                    
+ DMSC0036 00001 000000C2 00276  00271                                                                                    
+ DMSL0004 00001 00000030 00257  00255                                                                                    
+ DMSL0036 00001 0000002B 00274  00272                                                                                    
+ DMST0004 00001 000002A3 00255  00257                                                                                    
+ DMST0036 00001 000002ED 00272  00274                                                                                    
+ ERR393E  00002 000002E6 00268  00228 00230                                                                              
+ ERR5E    00004 00000298 00250  00079 00122                                                                              
+ FLGS     00001 0000041C 00289  00059 00063 00107                                                                        
+ FORTP1   00002 00000046 00071  00064                                                                                    
+ FORTP2   00002 000000E0 00114  00108                                                                                    
+ FPRLOG   00008 00000160 00481  00532                                                                                    
+ GPRLOG   00004 00000180 00482  00528                                                                                    
+ INBUF    00001 00000330 00285  00085                                                                                    
+ IPLPSW   00008 00000000 00441  00444                                                                                    
+ LOWSAVE  00160 000000C0 00479  00529                                                                                    
+ MOVE     00006 000000BE 00104  00086                                                                                    
+ MOVEDONE 00004 000001FC 00205  00200                                                                                    
+ MOVEDON2 00004 000000A0 00098  00094                                                                                    
+ MOVENUM  00006 0000027E 00245  00238                                                                                    
+ MOVENXT  00006 00000086 00092  00097                                                                                    
+ MWCSRTST 00001 00000000 00008  00043                                                                                    
+ NEWEND   00004 00000208 00209  00131 00160 00190 00192                                                                  
+ NEXTCHAR 00006 000001E0 00196  00202                                                                                    
+ NUCON    00001 00000000 00361  00044                                                                                    
+ NUMSCAN  00002 00000230 00222  00219                                                                                    
+ PARMSTRT 00004 0000020C 00210  00137 00144 00149 00156 00190 00192                                                      
+ PARM2    00004 000000C4 00107  00103                                                                                    
+ PL1      00001 00000080 00290  00059 00063 00107                                                                        
+ RETCODE  00004 000003B4 00286  00179 00183 00264 00281                                                                  
+ RETURN   00004 000001AA 00181  00265 00282                                                                              
+ R0       00001 00000000 00314  00044                                                                                    
+ R1       00001 00000001 00315  00047 00054 00066 00067 00072 00073 00082 00088 00092 00093 00095 00095 00109 00110 00115
+                                00116 00125 00169 00176 00181 00182 00250                                                
+ R12      00001 0000000C 00326  00041 00042 00043 00185                                                                  
+ R13      00001 0000000D 00327  00041 00045 00046 00184 00185                                                            
+1                                                  CROSS-REFERENCE                                              PAGE   30
+-SYMBOL    LEN   VALUE   DEFN    REFERENCES                                                       ASM 0201 14.02 08/29/02
+0R14      00001 0000000E 00328  00041 00090 00139 00141 00151 00153 00178 00185 00186 00206                              
+ R15      00001 0000000F 00329  00042 00089 00090 00177 00178 00179 00263 00264 00280 00281                              
+ R2       00001 00000002 00316  00054 00056 00067 00068 00069 00091 00092 00096 00096 00098 00098 00099 00100 00101 00102
+                                00110 00111 00112 00142 00143 00154 00155 00182 00183 00224 00245 00250 00260 00277      
+ R3       00001 00000003 00317  00055 00055 00056 00057 00057 00068 00073 00076 00076 00080 00082 00104 00111 00116 00119
+                                00119 00123 00125 00128 00129 00132 00132 00133 00135 00137 00138 00138 00140 00144 00145
+                                00145 00147 00149 00150 00150 00152 00156 00157 00157 00159 00162 00167 00197 00197 00199
+                                00201 00218 00220 00220 00224 00227 00229 00231 00231 00234 00240 00241                  
+ R4       00001 00000004 00318  00069 00075 00075 00077 00077 00078 00086 00087 00112 00118 00118 00120 00120 00121 00130
+                                00143 00155 00160 00162 00168 00201 00225 00232 00242 00245                              
+ R5       00001 00000005 00319  00129 00130 00131 00133 00194 00195 00196 00198 00198 00205 00217 00226 00233 00233 00238
+                                00243                                                                                    
+ R9       00001 00000009 00323  00085 00104                                                                              
+ SAVE     00004 000003BC 00288  00045 00046 00184                                                                        
+ SAVE1    00004 000003B8 00287  00047 00066 00072 00109 00115 00181                                                      
+ SAV3     00004 00000204 00208  00128 00159                                                                              
+ SAV5     00004 00000284 00246  00194 00205 00217 00243                                                                  
+ SCAN2    00002 00000106 00127  00113                                                                                    
+ SCNCH    00004 0000032C 00284  00087 00088                                                                              
+ SCNDONE2 00004 00000180 00159  00134                                                                                    
+ SCNLOOP2 00004 00000112 00132  00146 00148 00158                                                                        
+ SORTF    00002 00000000 00011  00040                                                                                    
+ SORTFLST 00008 00000420 00292  00176                                                                                    
+ SORTFTOK 00048 00000428 00294  00091                                                                                    
+ TOKEN1   00002 0000006C 00084  00070                                                                                    
+ VALNUM   00004 00000240 00227  00235                                                                                    
+ WORK     00004 00000214 00212  00140 00152 00193 00195                                                                  
+ WORKMOVE 00002 000001C2 00189  00139 00151                                                                              
+1                                                  LITERAL CROSS-REFERENCE                                      PAGE   31
+-SYMBOL    LEN   VALUE   DEFN    REFERENCES                                                       ASM 0201 14.02 08/29/02
+0=XL8'FFFFFFFFFFFFFFFF'                                                                                                  
+          00008 00000488 00895  00102                                                                                    
+ =CL8' '  00008 00000490 00896  00193                                                                                    
+ =CL8'0'  00008 00000498 00897  00223                                                                                    
+ =F'132'  00004 000004A0 00898  00078 00121                                                                              
+ =F'80'   00004 000004A4 00899  00100                                                                                    
+ =F'1000' 00004 000004A8 00900  00101                                                                                    
+ =V(MWCSRT)                                                                                                              
+          00004 000004AC 00901  00177                                                                                    
+ =F'-1'   00004 000004B0 00902  00226                                                                                    
+ =CL7'LENGTH('                                                                                                           
+          00007 000004B4 00903  00135                                                                                    
+ =CL5'SIZE='                                                                                                             
+          00005 000004BB 00904  00147                                                                                    
+1                                                  ASSEMBLER DIAGNOSTICS AND STATISTICS                         PAGE   32
+-                                                                                                 ASM 0201 14.02 08/29/02
+0NO STATEMENTS FLAGGED IN THIS ASSEMBLY                                                                                  
+ HIGHEST SEVERITY WAS    0                                                                                               
+ OPTIONS FOR THIS ASSEMBLY                                                                                               
+   ALIGN, ALOGIC, BUFSIZE(STD), NODECK, ESD, FLAG(0), LINECOUNT(55), LIST, NOMCALL, YFLAG, WORKSIZE(2097152)             
+   NOMLOGIC, NUMBER, OBJECT, NORENT, RLD, STMT, NOLIBMAC, TERMINAL, NOTEST, XREF(SHORT)                                  
+   SYSPARM()                                                                                                             
+ WORK FILE BUFFER SIZE/NUMBER = 7294/ 1                                                                                  
+ TOTAL RECORDS READ FROM SYSTEM INPUT        305                                                                         
+ TOTAL RECORDS READ FROM SYSTEM LIBRARY     1113                                                                         
+ TOTAL RECORDS PUNCHED                        25                                                                         
+ TOTAL RECORDS PRINTED                      1089                                                                         

@@ -1,0 +1,93 @@
++----------+------------------------------------------------------------------+ 
+|          |        +-                                        -+              | 
+|          |        | [DELayed | IMMED] [pfdata1#pfdata2#...]  |              | 
+| SET      |  PFnn  | RECALL | RETRIEVE                        |              | 
+|          |        | TAB n1 n2 ...                            |              | 
+|          |        | COPY [cuu | resid]                       |              | 
+|          |        +-                                        -+              | 
++----------+------------------------------------------------------------------+ 
+                                                                                
+PFnn  [DELayed | IMMED] [pfdata1#pfdata2#...]                                   
+         defines a program function for a program function key on a 3270        
+         Display station and indicates when that function is to be executed.    
+         If PFnn is specified with no operands, that program function key is    
+         considered "undefined."  See the VM/370 Terminal User's Guide for a    
+         description of how to use the 3270 program function keys.              
+                                                                                
+         nn      is a number from 1 (or 01) to 24 that corresponds to a key on  
+                 a 3270 display station.  The program function is a             
+                 programming capability you create by defining a series of      
+                 VM/370 commands or data you want executed.  This series of     
+                 commands is executed when you press the appropriate program    
+                 function key.                                                  
+                                                                                
+         IMMED   specifies that the program function is executed immediately    
+                 after you press the program function key.                      
+                                                                                
+         DELAYED specifies that execution of the program function is delayed    
+                 for a display terminal.  When the program function is entered, 
+                 it is displayed in the input area and not executed until you   
+                 press the Enter key.  DELAYED is the default value for display 
+                 terminals.                                                     
+                                                                                
+         pfdata1#pfdata2#...                                                    
+                 defines the VM/370 command or data lines that constitute the   
+                 program function.  If more than one command line is to be      
+                 entered, the pound sign (#) must separate the lines.  If you   
+                 use the pound sign (#) to separate commands that you want      
+                 executed with the designated PF key, you must precede the      
+                 command line with #CP, turn line editing off, or precede each  
+                 pound sign with the logical escape character (").  If no       
+                 command lines are entered following the PFnn designation, then 
+                 the program function is marked undefined.  Program functions   
+                 cannot be embedded within one another.                         
+                                                                                
+PFnn RECALL | RETRIEVE                                                          
+         specifies that the program function key numbered nn carries out the    
+         RETRIEVE function on a 3270 display terminal.  The number of the PF    
+         key, nn, can be a value from 1 (or 01) to 24.                          
+                                                                                
+         Once you have defined a RETRIEVE program function key, CP begins       
+         saving your input lines.  When you press the designated PF key, VM/370 
+         displays either the most recently saved input line so that you can     
+         modify and reenter the data.  When you first press the RETRIEVE        
+         program function key, VM/370 displays the most current input line.  If 
+         you press the key again, VM/370 displays the previous input line.      
+         Each time you press the key, VM/370 scrolls through the input lines,   
+         retrieving older input lines, and displaying them one at a time.       
+         After VM/370 reaches the oldest line stored, it returns to the most    
+         current line once again.                                               
+                                                                                
+PFnn [TAB n1 n2 ...]                                                            
+         specifies a program function key number to be associated with tab      
+         settings on a terminal.  The number of the PF key, nn, can be a value  
+         from 1 (or 01) to 24.  TAB is a keyword identifying the tab function.  
+         The tab settings (n1 n2 ...) may be entered in any sequence:           
+            SET PF09 TAB 20 30 40                                               
+         defines tab settings on columns 20, 30, and 40 of your command line.   
+                                                                                
+PFnn [COPY [cuu | resid]]                                                       
+         specifies that the program function key numbered nn performs a COPY    
+         function for a remote 3270 Information Display terminal.  The number,  
+         nn, must be a value from 1 (or 01) to 24.  The COPY function produces  
+         a printed output of the entire screen display at the time the PF key   
+         is pressed.  The output is printed on an IBM printer connected to the  
+         same control unit as your display terminal; if no printer is           
+         connected, the copy function is not available.                         
+                                                                                
+         cuu     represents the real hardware address of the display printer,   
+                 and may specify a printer that is on a different control unit  
+                 than the one to which your 3270 is attached.  If you do not    
+                 specify cuu, the printer with the lowest cuu that is available 
+                 on the same control unit as your 3270 is selected.             
+                                                                                
+         resid   may be specified if more than one printer is connected to the  
+                 same control unit as your display terminal.  It is a two-      
+                 character hexadecimal resource identification number assigned  
+                 to a specific printer.  If resid is entered, the printed copy  
+                 is directed to a specific printer; if not, the copy is printed 
+                 on the printer with the lowest resid number.  The resid        
+                 numbers of the printers available to your display terminal can 
+                 be obtained from your system operator.  If only one printer is 
+                 available, as with the 3275 Display Station, resid need not be 
+                 specified.                                                     

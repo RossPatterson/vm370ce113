@@ -1,0 +1,7 @@
+BOOGIE is a test program written by Ronald Page at SAS Institute that
+shows a spaceship animation on the screen. It accepts no input, except
+for the ENTER key to start and exit the program
+ 
++----------+---------------------------------------------------------+
+| BOOGIE   |                                                         |
++----------+---------------------------------------------------------+

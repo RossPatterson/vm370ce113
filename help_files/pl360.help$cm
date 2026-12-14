@@ -1,0 +1,56 @@
+PL360                                                                CMS MODULE
+ 
+Runs the PL360 Compiler.
+ 
++-----------------------------------------------------------------------------+
+| PL360    | fn-1 [fn-2 ... fn-n] [( options  ]                               |
+|          |                                                                  |
+|          | Options:                                                         |
+|          |  LIst|NOLIst   LOad|NoLoad   Deck|NODeck  Print|Noprint          |
+|          |  TErm|NOTErm   DIsk|NODIsk                                       |
++-----------------------------------------------------------------------------+
+where:
+ 
+fn-1 [fn-2 ... fn-n]
+           is the filename of the PL360 file, or files to be compiled.
+Options:
+ 
+ LIst|NOLIst
+          enables or disables a source listing.
+ 
+ LOad|NOLoad
+          controls loading the compiled program.
+ 
+ Deck|NODeck
+          controls generating an OBJECT deck.
+ 
+ Print|NoPrint
+          put the output on DISK.
+ 
+ TErm|NOTErm
+          write diagnostics to the terminal.
+ 
+ DIsk|NODIsk
+          put the listing on DISK.
+ 
+Notes:
+ 
+1. The user manual is available as PL360MAN LISTING U
+ 
+2. Some sample PL360 programs are provided on the U disk.
+Example Use:
+To compile the "99 Bottles of Beer" program, enter:
+   PL360 BOTTLES
+ 
+To run this program, issue:
+   GLOBAL TXTLIB PL360LIB
+ 
+Then, issue:
+   LOAD BOTTLES (START
+to run it immediately, or to create a module, enter:
+   LOAD BOTTLES
+   GENMOD BOTTLES
+ 
+To run the program BOTTLES, issue:
+ 
+   BOTTLES

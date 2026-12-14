@@ -1,0 +1,13 @@
+TE                                                        CMS Immediate command
+ 
+Use the TE (Trace End) Immediate command to stop tracing execution of a
+REXX program.  The format of the TE command is:
++----------+------------------------------------------------------------------+
+| TE       |
++----------+------------------------------------------------------------------+
+ 
+You can issue an Immediate command only after causing an attention interrupt by
+pressing the Attention key (or its equivalent).  The command is processed as
+soon as it is entered.  It is also executed immediately when stacked in an EXEC
+procedure.  Any program execution in progress is suspended until the Immediate
+command is processed.

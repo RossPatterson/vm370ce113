@@ -1,0 +1,780 @@
+1                                               EXTERNAL SYMBOL DICTIONARY                                      PAGE    1
+-SYMBOL   TYPE  ID   ADDR  LENGTH LDID                                                            ASM 0201 14.02 08/29/02
+0MWCSRTCB  SD  0001 000000 0006E6                                                                                        
+ ILBOSRT0  LD       000000        0001                                                                                   
+ E15       LD       000270        0001                                                                                   
+ E35       LD       000308        0001                                                                                   
+ MWCSRT    ER  0002                                                                                                      
+1         MWCSRTCB - COBOL V4 / SORTF INTERFACE   VER 2.1                                                       PAGE    2
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0                                      2          MACRO                                                          MWC00020
+                                       3 &NM      MWCERR &MF=I,                I|L|(E,ADDR)|(E,(REG))           *MWC00030
+                                                        &NUM=*-*,               NUM | (REG)                     *MWC00040
+                                                        &NUMA=*-*,              ADDR | (REG)                    *MWC00050
+                                                        &LET=*,                 LETTER | (REG)                  *MWC00060
+                                                        &LETA=*-*,              ADDR | (REG)                    *MWC00070
+                                                        &CSECT=*,               * | NAME                        *MWC00080
+                                                        &TEXT=,                 'MESSAGE-TEXT'                  *MWC00090
+                                                        &TEXTA=*-*,             ADDR | (REG)                    *MWC00100
+                                                        &COMP=YES,              YES | NO                        *MWC00110
+                                                        &DOT=YES,               YES | NO                        *MWC00120
+                                                        &SUB=,                  (TYPE,VALUE,...)                *MWC00130
+                                                        &MAXSUBS=0,             NUMBER                          *MWC00140
+                                                        &DISP=ERRMSG,       ERRMSG|TYPE|SIO|NONE|PRINT|CPCOMM   *MWC00150
+                                                        &BUFFA=*-*,             ADDR | (REG)                    *MWC00160
+                                                        &DIE=NO,                YES | NO                        *MWC00170
+                                                        &HALT=NO,               YES | NO (SAME AS 'DIE')        *MWC00180
+                                                        &RENT=YES,              YES | NO                        *MWC00190
+                                                        &TYPCALL=SVC            SVC | BALR                       MWC00200
+                                       4          LCLC  &NWTXT                                                   MWC00210
+                                       5 &NWTXT   SETC  ''''.'&SYSECT'(1,6).'&NUM'.'&LET'.' '.'&TEXT'(2,254)     MWC00220
+                                       6 &NM      DMSLN DMSHDR=NO,COMP=&COMP,DOT=&DOT,                          *MWC00230
+                                                        MF=&MF,NUM=&NUM,NUMA=&NUMA,LET=&LET,LETA=&LETA,         *MWC00240
+                                                        CSECT=&CSECT,TEXT=&NWTXT,TEXTA=&TEXTA,SUB=&SUB,         *MWC00250
+                                                        MAXSUBS=&MAXSUBS,DISP=&DISP,BUFFA=&BUFFA,DIE=&DIE,      *MWC00260
+                                                        HALT=&HALT,RENT=&RENT,TYPCALL=&TYPCALL                   MWC00270
+                                       7          MEND                                                           MWC00280
+1         MWCSRTCB - COBOL V4 / SORTF INTERFACE   VER 2.1                                                       PAGE    3
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0000000                                9 MWCSRTCB  CSECT                                                         MWC00300
+                                      10 * THIS IS THE COBOL/SORT INTERFACE.                                     MWC00310
+ 000000                               11 ILBOSRT0 DS    0H                                                       MWC00320
+                                      12 *                                                                       MWC00330
+                                      13 *        CALLING SEQUENCE:                                              MWC00340
+                                      14 *                                                                       MWC00350
+                                      15 *        LA    R0, (SORT CONTROL CARD)                                  MWC00360
+                                      16 *        LA    R1, (END OF SORT CONTROL CARD)                           MWC00370
+                                      17 *        LA    R2, (RECORD CONTROL CARD)                                MWC00380
+                                      18 *        LA    R3, (END OF RECORD CONTROL CARD)                         MWC00390
+                                      19 *        LA    R4, (INPUT PROCEDURE)                                    MWC00400
+                                      20 *        LA    R5, (OUTPUT PROCEDURE)                                   MWC00410
+                                      21 *        L     R15,=V(ILBOSRT0)                                         MWC00420
+                                      22 *        BALR  R14,R15                                                  MWC00430
+                                      23 *                                                                       MWC00440
+                                      24          ENTRY ILBOSRT0                                                 MWC00450
+                             00000    25          USING TGTMAP,R13                                               MWC00460
+                                      26 * NOTE FUNNY SAVE AREA....                                              MWC00470
+ 000000 90EC D060      00060          27          STM   R14,R12,TGTWRK                                           MWC00480
+ 000004 18CF                          28          LR    R12,R15                                                  MWC00490
+                             00000    29          USING MWCSRTCB,R12                                             MWC00500
+ 000006 58AD 01B8      001B8          30          L     R10,440(R13)    PICK UP SUBCOM ADDRESS                   MWC00510
+ 00000A 4190 C508      00508          31          LA    R9,SORT                                                  MWC00520
+ 00000E 509A 0064      00064          32          ST    R9,100(R10)                                              MWC00530
+ 000012 D7B7 C508 C508 00508 00508    33          XC    SORTWK,SORTWK  CLEAR SORT WORK AREA                      MWC00540
+ 000018 50E0 C51C      0051C          34          ST    R14,COBRETRN   SAVE COBOL'S FINAL RETURN ADDRESS         MWC00550
+ 00001C 50D0 C528      00528          35          ST    R13,SRSAVE+4   AND R13                                   MWC00560
+ 000020 50B0 C520      00520          36          ST    R11,SAVER11    AND THIS ONE TOO                          MWC00570
+ 000024 9005 C580      00580          37          STM   R0,R5,PARAMS   SAVE IT                                   MWC00580
+ 000028 9280 C5BA      005BA          38          MVI   OPTNSW,FIRSTIME     INITIALIZE                    MW1.08 MWC00590
+ 00002C 1211                          39 TSTSRA   LTR   R1,R1          SAME RECORD AREA SPECFIED?                MWC00600
+ 00002E 4720 C03C      0003C          40          BP    TSTCORSZ       NOPE                               MW1.03 MWC00610
+ 000032 9601 C5BA      005BA          41          OI    OPTNSW,SRA     FLAG IT, IF SO                            MWC00620
+ 000036 1011                          42          LPR   R1,R1          FIX THIS                                  MWC00630
+ 000038 5010 C584      00584          43          ST    R1,PARM2       AND SAVE                                  MWC00640
+                                      44 *                                                                       MWC00650
+                                      45 * CHECK OUT SORT-CORE-SIZE SPECIAL REG.                                 MWC00660
+                             0003C    46 TSTCORSZ EQU   *                                                 MW1.03 MWC00670
+ 00003C 5860 D058      00058          47          L     R6,TGTCORSZ    LOAD CORE-SIZE SPECIAL REG         MW1.03 MWC00680
+ 000040 5560 C4FC      004FC          48          CL    R6,PLUS9S      IF IT IS THIS                      MW1.03 MWC00690
+ 000044 4780 C050      00050          49          BE    CLEARIT        OR                                 MW1.03 MWC00700
+ 000048 5560 C500      00500          50          CL    R6,ALL9S       IF IT IS THIS                      MW1.03 MWC00710
+ 00004C 4770 C052      00052          51          BNE   TESTIT         NO                                 MW1.03 MWC00720
+ 000050 1F66                          52 CLEARIT  SLR   R6,R6          YES -- USE ALL AVAIL. CORE         MW1.03 MWC00730
+ 000052 1266                          53 TESTIT   LTR   R6,R6          ZERO ?                             MW1.03 MWC00740
+ 000054 4780 C05C      0005C          54          BZ    TSTFILSZ       YES -- SKIP                        MW1.03 MWC00750
+ 000058 5060 C4E8      004E8          55          ST    R6,SORTCORE    SAVE CORE SIZE FOR SORT            MW1.03 MWC00760
+                                      56 * TEST FOR SORT-FILE-SIZE SPECIAL REGISTER - IF FOUND, DO SOMETHING     MWC00770
+                                      57 * WITH IT                                                               MWC00780
+                                      58 *                                                                       MWC00790
+ 00005C 5850 D190      00190          59 TSTFILSZ L     R5,TGTFILSZ    LOAD FILE SIZE SPECIAL REGISTER           MWC00800
+                                      60          DROP  R13                                                      MWC00810
+ 000060 1255                          61          LTR   R5,R5          IS IT ZERO?                               MWC00820
+ 000062 4780 C06A      0006A          62          BZ    NOFLSZ         SKIP IF SORT-FILE-SIZE NOT GIVEN          MWC00830
+ 000066 5050 C4E4      004E4          63          ST    R5,SORTRECS    PUT IT HERE FOR SORTF                     MWC00840
+1         MWCSRTCB - COBOL V4 / SORTF INTERFACE   VER 2.1                                                       PAGE    4
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+000006A                               64 NOFLSZ   DS    0H                                                       MWC00850
+                                      65 * PICK UP SORT FIELDS, SCAN, FIX WHERE REQUIRED, AND STACK FOR          MWC00860
+                                      66 * SORTF.  A TYPICAL SORT FIELD STATEMENT WOULD BE:                      MWC00870
+                                      67 *                                                                       MWC00880
+                                      68 *        SORT FIELDS=(1,16,CH,A)                                        MWC00890
+                                      69 *                                                                       MWC00900
+                                      70 * WE PASS THE CONTENTS OF THE PARENS, AFTER REMOVING THE COMMAS.        MWC00910
+ 00006A 5830 C580      00580          71          L     R3,PARM1       FIRST WORD IS STRING ADDR                 MWC00920
+ 00006E 5840 C584      00584          72          L     R4,PARM2       SECOND WORD IS END OF STRING              MWC00930
+ 000072 1B43                          73          SR    R4,R3          USE THAT TO FIGURE LENGTH                 MWC00940
+                                      74 * R3 IS POINTER TO START OF STRING CONTAINING SORT STATEMENT            MWC00950
+                                      75 * NOW SCAN THE STRING, LOOKING FOR LEFT PAREN - IGNORE EVERYTHING       MWC00960
+                                      76 * PRECEEDING THE LEFT PAREN.                                            MWC00970
+ 000074 4133 0001      00001          77 LFTPNLP  LA    R3,1(R3)       NEXT CHAR.                                MWC00980
+ 000078 954D 3000      00000          78          CLI   0(R3),C'('      IS THIS IT?                              MWC00990
+ 00007C 4780 C088      00088          79          BE    LFTPNFD        IF SO                                     MWC01000
+ 000080 4640 C074      00074          80          BCT   R4,LFTPNLP     IF NOT, GO AROUND AGAIN                   MWC01010
+ 000084 47F0 C1DA      001DA          81          B     ERR5E          A BAD ERROR IF WE GET HERE                MWC01020
+ 000088 9240 3000      00000          82 LFTPNFD  MVI   0(R3),C' '     BLANK IT OUT                              MWC01030
+ 00008C 5030 C4A4      004A4          83          ST    R3,ADDR        ADDRESS INTO PLIST TO STACK SORT FIELDS   MWC01040
+ 000090 4240 C4A4      004A4          84          STC   R4,ADDR        FIRST BYTE IS LENGTH OF SORT FIELDS       MWC01050
+                                      85 * NEXT, BLANK OUT ALL OTHER BAD STUFF                                   MWC01060
+ 000094 4133 0001      00001          86 FIXLP    LA    R3,1(R3)       MOVE TO NEXT CHAR                         MWC01070
+ 000098 956B 3000      00000          87          CLI   0(R3),C','     IS IT A COMMA?                            MWC01080
+ 00009C 4770 C0A8      000A8          88          BNE   TST2           IF NOT                                    MWC01090
+ 0000A0 9240 3000      00000          89          MVI   0(R3),C' '     BLANK OUT THE COMMA                       MWC01100
+ 0000A4 47F0 C0B4      000B4          90          B     CTLP           AND GO AROUND AGAIN                       MWC01110
+ 0000A8 955D 3000      00000          91 TST2     CLI   0(R3),C')'      MAYBE THE RIGHT PAREN?                   MWC01120
+ 0000AC 4770 C0B4      000B4          92          BNE   CTLP           GO AROUND IF NOT                          MWC01130
+ 0000B0 47F0 C0BC      000BC          93          B     SCANDONE       AND QUIT THIS                             MWC01140
+ 0000B4 4640 C094      00094          94 CTLP     BCT   R4,FIXLP       AROUND                                    MWC01150
+ 0000B8 47F0 C0C8      000C8          95          B     NOMRBLKS                                                 MWC01160
+ 0000BC                               96 SCANDONE DS    0H             SCAN FINISHED - ASSUME ALL OK.            MWC01170
+                                      97 * NOW BLANK OUT ANYTHING THAT REMAINS....                               MWC01180
+ 0000BC 9240 3000      00000          98 MOREBLKS MVI   0(R3),C' '     BLANK THIS ONE OUT                        MWC01190
+ 0000C0 4133 0001      00001          99          LA    R3,1(R3)       NEXT CHAR                                 MWC01200
+ 0000C4 4640 C0BC      000BC         100          BCT   R4,MOREBLKS    LOOP TO DO IT AGAIN                       MWC01210
+ 0000C8                              101 NOMRBLKS DS    0H                                                       MWC01220
+                                     102 * PROCESS RECORD STATEMENT IF PROVIDED - CHECK TYPE OF RECORD           MWC01230
+                                     103 * A TYPICAL RECORD STATEMENT WOULD BE:                                  MWC01240
+                                     104 *                                                                       MWC01250
+                                     105 *        RECORD TYPE=F,LENGTH=(80)                                      MWC01260
+                                     106 *                                                                       MWC01270
+                                     107 * WE VERIFY F FORMAT, THEN PICK UP THE LENGTH IF PROVIDED               MWC01280
+ 0000C8 5830 C588      00588         108          L     R3,PARM3       POINT TO START OF RECORD STATEMENT        MWC01290
+ 0000CC 5840 C58C      0058C         109          L     R4,PARM4       AND END                                   MWC01300
+ 0000D0 1B43                         110          SR    R4,R3          AND FIGURE LENGTH                         MWC01310
+                                     111 * FIRST FIND THE TYPE FIELD - IMMEDIATELY FOLLOWS '=' SIGN              MWC01320
+ 0000D2 4133 0001      00001         112 EQULP    LA    R3,1(R3)       NEXT CHAR.                                MWC01330
+ 0000D6 957E 3000      00000         113          CLI   0(R3),C'='     ?                                         MWC01340
+ 0000DA 4780 C0E6      000E6         114          BE    EQUFND         IF SO                                     MWC01350
+ 0000DE 4640 C0D2      000D2         115          BCT   R4,EQULP       AROUND AGAIN                              MWC01360
+ 0000E2 47F0 C1DA      001DA         116          B     ERR5E          ERROR IF NOT FOUND                        MWC01370
+ 0000E6 4133 0001      00001         117 EQUFND   LA    R3,1(R3)       NEXT CHAR AGAIN                           MWC01380
+ 0000EA 95C6 3000      00000         118          CLI   0(R3),C'F'     SHOULD BE F FOR FIXED RECFM FILE          MWC01390
+1         MWCSRTCB - COBOL V4 / SORTF INTERFACE   VER 2.1                                                       PAGE    5
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+00000EE 4780 C0FE      000FE         119          BE    LGTHLP         OK IF F                            MW1.08 MWC01400
+ 0000F2 95E5 3000      00000         120          CLI   0(R3),C'V'     MAYBE V?                           MW1.08 MWC01410
+ 0000F6 4770 C1DA      001DA         121          BNE   ERR5E                                                    MWC01420
+ 0000FA 9602 C5BA      005BA         122          OI    OPTNSW,VARLEN  IF SO, SET FLAG                    MW1.08 MWC01430
+                                     123 * HERE WE PICK UP AND CONVERT THE LENGTH FIELD                          MWC01440
+ 0000FE 4133 0001      00001         124 LGTHLP   LA    R3,1(R3)       NEXT CHAR                                 MWC01450
+ 000102 D506 3000 C6C0 00000 006C0   125          CLC   0(7,R3),=CL8'LENGTH=('   IS THIS IT?                     MWC01460
+ 000108 4780 C114      00114         126          BE    LGTHFND        IF SO                                     MWC01470
+ 00010C 4640 C0FE      000FE         127          BCT   R4,LGTHLP      IF NOT, AROUND AGAIN                      MWC01480
+ 000110 47F0 C144      00144         128          B     NOREC          GIVE UP - NO LENGTH FIELD                 MWC01490
+ 000114 4133 0008      00008         129 LGTHFND  LA    R3,8(R3)       POINT TO POSSIBLE START OF NUMERIC        MWC01500
+ 000118 9034 C490      00490         130          STM   R3,R4,SAV34    SAVE REGS USED BY BD2BN                   MWC01510
+ 00011C 4133 0001      00001         131 RTPNLP3  LA    R3,1(R3)       NEXT CHAR                                 MWC01520
+ 000120 955D 3000      00000         132          CLI   0(R3),C')'     IS THIS THE RIGHT PAREN?                  MWC01530
+ 000124 4780 C134      00134         133          BE    RTPNFD3        IF SO                                     MWC01540
+ 000128 956B 3000      00000         134          CLI   0(R3),C','     IS THIS THE RIGHT PAREN?           MW1.08 MWC01550
+ 00012C 4780 C134      00134         135          BE    RTPNFD3        IF SO                              MW1.08 MWC01560
+ 000130 4640 C11C      0011C         136          BCT   R4,RTPNLP3     AROUND AGAIN                              MWC01570
+ 000134 9240 3000      00000         137 RTPNFD3  MVI   0(R3),C' '     BLANK THE RIGHT PAREN                     MWC01580
+ 000138 5830 C490      00490         138          L     R3,SAV34       GET BACK THE START OF THE NUMERIC         MWC01590
+ 00013C 45E0 C410      00410         139          BAL   R14,BD2BN      GO CONVERT THE NUMBER                     MWC01600
+ 000140 5040 C4E0      004E0         140          ST    R4,SORTLREC    AND SAVE THE LRECL HERE                   MWC01610
+ 000144                              141 NOREC    DS    0H                                                       MWC01620
+                                     142 * GET THE E15 AND E35 ROUTINE ADDRESSES                                 MWC01630
+ 000144 D203 C5A4 C590 005A4 00590   143          MVC   ADINPUT(4),PARM5    SAVE COBOL INPUT PROC ADDR           MWC01640
+ 00014A 4150 C270      00270         144          LA    R5,E15        AND PUT OUR ROUTINE                        MWC01650
+ 00014E 5050 C590      00590         145          ST    R5,PARM5                                                 MWC01660
+ 000152 D203 C5A8 C594 005A8 00594   146          MVC   ADOUTPUT(4),PARM6                                        MWC01670
+ 000158 D203 C404 C594 00404 00594   147          MVC   E35ADR(4),PARM6                                          MWC01680
+ 00015E 4150 C308      00308         148          LA    R5,E35                                                   MWC01690
+ 000162 5050 C594      00594         149          ST    R5,PARM6                                                 MWC01700
+                                     150 * DO WHATEVER IS NEEDED ABOUT A BUFFER                                  MWC01710
+ 000166 9101 C5BA      005BA         151          TM    OPTNSW,SRA     SAME RECORD AREA SPECIFIED?               MWC01720
+ 00016A 4710 C17A      0017A         152          BO    INPUT1         IF SO, SKIP THIS                          MWC01730
+ 00016E 4150 C5C0      005C0         153          LA    R5,BUFFER      BUFFER ADDRESS                            MWC01740
+ 000172 5050 C5AC      005AC         154          ST    R5,ADBUFFER    BELONGS HERE                              MWC01750
+ 000176 47F0 C188      00188         155          B     INPUT2                                                   MWC01760
+ 00017A 5810 C580      00580         156 INPUT1   L     R1,PARM1       ADR OF END OF SORT STATEMENT              MWC01770
+ 00017E 5B10 C6D0      006D0         157          S     R1,=F'4'       BACK UP                                   MWC01780
+ 000182 D203 C5AC 1000 005AC 00000   158          MVC   ADBUFFER(4),0(R1)   MOVE SRA BL TO BUFF ADDR             MWC01790
+                                     159 * TEST FOR AND SET UP RECFM V                                    MW1.08 MWC01800
+ 000188                              160 INPUT2   DS    0H                                                       MWC01810
+ 000188 9102 C5BA      005BA         161          TM    OPTNSW,VARLEN  IS IT?                             MW1.03 MWC01820
+ 00018C 47E0 C19C      0019C         162          BNO   STACK          NO, CONTINUE                       MW1.03 MWC01830
+ 000190 D201 C5B8 C6E0 005B8 006E0   163          MVC   VARLNADJ(2),=H'4'   MOVE IN PROPER LENGTH CORRECTIMW1.03 MWC01840
+ 000196 D201 1002 C6E2 00002 006E2   164          MVC   2(2,R1),=C'  ' AND BLANKS TO 3RD&4TH BYTES OF LGTHMW1.03 MWC01850
+1         MWCSRTCB - COBOL V4 / SORTF INTERFACE   VER 2.1                                                       PAGE    6
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+000019C 4150 C524      00524         166 STACK    LA    R5,SRSAVE      GETSAVE AREA ADDR                         MWC01870
+ 0001A0 505D 018C      0018C         167          ST    R5,396(R13)    PUT IT IN SR SAVE AREA                    MWC01880
+ 0001A4 18D5                         168          LR    R13,R5         POINT TO AREA                             MWC01890
+ 0001A6 4110 C498      00498         169          LA    R1,ATNPLST                                               MWC01900
+ 0001AA 0ACA                         170          SVC   202            DO IT                                     MWC01910
+ 0001AC 4110 C4B0      004B0         171          LA    R1,STPLST                                                MWC01920
+ 0001B0 58F0 C6D4      006D4         172          L     R15,=V(MWCSRT) ADDRESS OF SORTF ENTRY POINT              MWC01930
+ 0001B4 05EF                         173          BALR  R14,R15        AND GO OFF                                MWC01940
+0                                                                                                                        
+                                     175 * WHEN WE GET HERE, ALL DONE WITH THE SORT PROPER. JUST GO BACK TO USER MWC01960
+ 0001B6 50F0 C4F8      004F8         176          ST    R15,RETCODE    SET RETURN CODE                           MWC01970
+                             00000   177          USING TGTMAP,R13                                               MWC01980
+ 0001BA 58DD 0004      00004         178 RETURN   L     R13,4(R13)     RESTORE R13                               MWC01990
+ 0001BE 58F0 C4F8      004F8         179          L     R15,RETCODE    PICK UP THE RETURN CODE                   MWC02000
+ 0001C2 12FF                         180          LTR   R15,R15        ZERO ?                                    MWC02010
+ 0001C4 4780 C1CC      001CC         181          BZ    CODEOK         AN OK CODE IF SO                          MWC02020
+ 0001C8 41F0 0010      00010         182          LA    R15,16         SET TO WHAT COBOL WANTS, IF NOT           MWC02030
+ 0001CC 58E0 C51C      0051C         183 CODEOK   L     R14,COBRETRN   GET THE RETURN ADDRESS                    MWC02040
+ 0001D0 980C D068      00068         184          LM    R0,R12,TGTSAV0                                           MWC02050
+ 0001D4 40F0 D05E      0005E         185          STH   R15,TGTSRTCD   SET SORT-RETURN SPECIAL REGISTER          MWC02060
+                                     186          DROP  R13                                                      MWC02070
+ 0001D8 07FE                         187          BR    R14            BACK TO USER PROGRAM                      MWC02080
+                                                                                                                         
+1         MWCSRTCB - COBOL V4 / SORTF INTERFACE   VER 2.1                                                       PAGE    7
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+00001DA 5822 0000      00000         190 ERR5E    L     R2,0(R2)       POINT TO START OF BAD PARM                MWC02110
+                                     191          MWCERR TEXT='INVALID PARAMETER ''...................''',      ?MWC02120
+                                                        NUM=5,LET=E,SUB=(CHARA,(R2))                             MWC02130
+ 0001DE 4510 C216      00216         192+         BAL   1,DMSA0002                                               00113000
+ 0001E2 10C0                         193+         DC    AL1(16,192)             FLAG BYTES                       00115000
+ 0001E4 C2                           194+         DC    AL1(DMSC0002)                                            00019000
+ 0001E5 30                           195+DMST0002 DC    AL1(DMSL0002)           LENGTH OF MESSAGE TEXT           00144000
+ 0001E6 D4E6C3E2D9E3F5C5             196+         DC    C'MWCSRT5E INVALID PARAMETER ''...................'''    00147000
+                             00030   197+DMSL0002 EQU   *-DMST0002-1            TEXT LENGTH                      00150000
+ 000216                              198+DMSA0002 DS    0H                                                       00152000
+                             000C2   199+DMSC0002 EQU   194                     SUBSTITUTION CODE                00061000
+ 000216 1802                         200+         LR    0,R2                                                     00017000
+ 000218 0ACB                         201+         SVC   203                                                      00019000
+ 00021A FFFA                         202+         DC    H'-6'                                                    00019000
+ 00021C 41F0 0010      00010         203          LA    R15,16         RETURN CODE                               MWC02140
+ 000220 50F0 C4F8      004F8         204          ST    R15,RETCODE    SAVE RETURN CODE                          MWC02150
+ 000224 47F0 C1BA      001BA         205          B     RETURN                                                   MWC02160
+0                                                                                                                        
+                                     207 ERR393E  MWCERR  NUM=393,LET=E,SUB=(CHARA,R3),                         ?MWC02180
+                                                        TEXT='INVALID NUMERIC FIELD ''........'''                MWC02190
+ 000228                              208+ERR393E  DS    0H                                                       00099000
+ 000228 4510 C25C      0025C         209+         BAL   1,DMSA0034                                               00113000
+ 00022C 10C0                         210+         DC    AL1(16,192)             FLAG BYTES                       00115000
+ 00022E C2                           211+         DC    AL1(DMSC0034)                                            00019000
+ 00022F 2B                           212+DMST0034 DC    AL1(DMSL0034)           LENGTH OF MESSAGE TEXT           00144000
+ 000230 D4E6C3E2D9E3F3F9             213+         DC    C'MWCSRT393E INVALID NUMERIC FIELD ''........'''         00147000
+                             0002B   214+DMSL0034 EQU   *-DMST0034-1            TEXT LENGTH                      00150000
+ 00025C                              215+DMSA0034 DS    0H                                                       00152000
+                             000C2   216+DMSC0034 EQU   194                     SUBSTITUTION CODE                00061000
+ 00025C 4100 0003      00003         217+         LA    0,R3                                                     00017000
+ 000260 0ACB                         218+         SVC   203                                                      00019000
+ 000262 FFFA                         219+         DC    H'-6'                                                    00019000
+ 000264 41F0 0010      00010         220          LA    R15,16                                                   MWC02200
+ 000268 50F0 C4F8      004F8         221          ST    R15,RETCODE                                              MWC02210
+ 00026C 47F0 C1BA      001BA         222          B     RETURN                                                   MWC02220
+0                                                                                                                        
+1         MWCSRTCB - COBOL V4 / SORTF INTERFACE   VER 2.1                                                       PAGE    8
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0000270                              225 E15      DS    0H  HERE FROM SORT TO GET A RECORD                       MWC02250
+                                     226          ENTRY E15                                                      MWC02260
+                                     227          DROP  R12                                                      MWC02270
+                             00270   228          USING E15,R15                                                  MWC02280
+ 000270 90EC D00C      0000C         229 INPROC   STM   R14,R12,12(R13)     SAVE SORT REGS                       MWC02290
+ 000274 585D 0004      00004         230          L     R5,4(R13)      POINTER TO SUBROUT SAVE AREA              MWC02300
+ 000278 50D5 0008      00008         231          ST    R13,8(R5)      CHAIN                                     MWC02310
+ 00027C 50D0 F094      00304         232          ST    R13,E15R13     SAVE IT LOCALLY FOR LATER RESTORE         MWC02320
+ 000280 58D0 F2B8      00528         233          L     R13,SRSAVE+4      POINT TO COBOL SAVE AREA               MWC02330
+ 000284 5810 F33C      005AC         234          L     R1,ADBUFFER    POINT TO THE BUFFER                       MWC02340
+ 000288 4A10 F348      005B8         235          AH    R1,VARLNADJ    ADD 4 IF RECFMV (0 OTHERWIZE)      MW1.08 MWC02350
+ 00028C 58F0 F334      005A4         236          L     R15,ADINPUT    GET INPUT ROUTINE ADDR                    MWC02360
+ 000290 580D 0068      00068         237          L     R0,104(R13)    RESTORE COBOL R0                          MWC02370
+ 000294 982C D070      00070         238          LM    R2,R12,112(R13)     GET REMAINDER OF COBOL REGS          MWC02380
+ 000298 05EF                         239          BALR  R14,R15        GO TO INPUT PROC                          MWC02390
+                                     240          DROP  R15                                                      MWC02400
+                             0029A   241          USING MORERECI,R14                                             MWC02410
+ 00029A 47F0 E028      002C2         242 MORERECI B     RELEASE        GO RELEASE THE RECORD TO SORT             MWC02420
+ 00029E 90EC D060      00060         243 LASTRECI STM   R14,R12,96(R13)     SAVE COBOL'S REGS                    MWC02430
+ 0002A2 41F0 0008      00008         244          LA    R15,8          PRESET CLOSE CODE FOR SORTF               MWC02440
+ 0002A6 D501 D05E E44A 0005E 006E4   245          CLC   94(2,R13),=H'16'                                         MWC02450
+ 0002AC 4770 E01A      002B4         246          BNE   RELEASE1       NO                                        MWC02460
+ 0002B0 41F0 0010      00010         247          LA    R15,16         SET TERMINATE CODE TO SORTF               MWC02470
+ 0002B4 58D0 E06A      00304         248 RELEASE1 L     R13,E15R13     GET IT BACK AGAIN                         MWC02480
+                                     249 *        L     R13,396(R13)  POINT TO SUBROUTINE SAVE AREA              MWC02490
+                                     250 *        L     R13,8(R13)     POINT TO SORT SAVE AREA                   MWC02500
+ 0002B8 58ED 000C      0000C         251          L     R14,12(R13)    LOAD SORT                                 MWC02510
+ 0002BC 980C D014      00014         252          LM    R0,R12,20(R13)      REGISTERS                            MWC02520
+ 0002C0 07FE                         253          BR    R14            AND BACK TO SORT                          MWC02530
+                                     254 *                                                                       MWC02540
+                                     255 * SET UP TO RELEASE THE RECORD TO SORT                                  MWC02550
+                                     256 *                                                                       MWC02560
+ 0002C2 90EC D060      00060         257 RELEASE  STM   R14,R12,96(R13)     SAVE COBOL REGS IN HERE              MWC02570
+ 0002C6 41F0 000C      0000C         258          LA    R15,12         PRESET INSERT THIS RECORD CODE            MWC02580
+ 0002CA D501 D05E E44A 0005E 006E4   259          CLC   94(2,R13),=H'16'    BUT SHOULD SORT TERMINATE?           MWC02590
+ 0002D0 4770 E03E      002D8         260          BNE   RELEASE2       NO                                        MWC02600
+ 0002D4 41F0 0010      00010         261          LA    R15,16         YES                                       MWC02610
+ 0002D8 58D0 E06A      00304         262 RELEASE2 L     R13,E15R13     RESTORE R13                               MWC02620
+                                     263 *        L     R13,396(R13) POINT TO SUBROUTINE SAVE AREA               MWC02630
+                                     264 *        L     R13,8(R13)     POINT TO SORT SAVE AREA                   MWC02640
+ 0002DC 5810 E312      005AC         265          L     R1,ADBUFFER    LOAD R1 WITH BUFFER ADDR                  MWC02650
+                                     266 * RECFM V? IF SO, LENGHT IN R3                                   MW1.08 MWC02660
+ 0002E0 9102 E320      005BA         267          TM    OPTNSW,VARLEN  ?                                  MW1.08 MWC02670
+ 0002E4 47E0 E056      002F0         268          BNO   SAVINRET                                          MW1.08 MWC02680
+ 0002E8 4130 3004      00004         269          LA    R3,4(,R3)      ADD 4 AND                          MW1.08 MWC02690
+ 0002EC 4030 1000      00000         270          STH   R3,0(,R1)      INSERT LENGTH AT START OF REC      MW1.08 MWC02700
+ 0002F0 5020 E30A      005A4         271 SAVINRET ST    R2,ADINPUT     SAVE RETURN ADDRESS TO INPUT PROC  MW1.08 MWC02710
+ 0002F4 58ED 000C      0000C         272          L     R14,12(R13)    LOAD                                      MWC02720
+ 0002F8 580D 0014      00014         273          L     R0,20(R13)     SORT                                      MWC02730
+ 0002FC 982C D01C      0001C         274          LM    R2,R12,28(R13) REGISTERS                                 MWC02740
+ 000300 07FE                         275          BR    R14                                                      MWC02750
+                                     276          DROP  R14                                                      MWC02760
+ 000302 0000                                                                                                             
+ 000304 00000000                     277 E15R13   DC    F'0'           SAVE FOR SORT'S R13                       MWC02770
+1         MWCSRTCB - COBOL V4 / SORTF INTERFACE   VER 2.1                                                       PAGE    9
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0000308                              279 E35      DS    0H  HERE FROM SORT TO DISPOSE OF A RECORD                MWC02790
+                                     280          ENTRY E35                                                      MWC02800
+ 000308 90EC D00C      0000C         281 OUTPROC  STM   R14,R12,12(R13)     SAVE SORT REGS                       MWC02810
+ 00030C 05A0                         282          BALR  R10,0          LOAD A BASE REGISTER                      MWC02820
+                             0030E   283          USING OUTPROC1,R10                                             MWC02830
+ 00030E 585D 0004      00004         284 OUTPROC1 L     R5,4(R13)                                                MWC02840
+ 000312 50D5 0008      00008         285          ST    R13,8(R5)      CHAIN SAVE AREAS                          MWC02850
+ 000316 50D0 A0E2      003F0         286          ST    R13,E35R13     SAVE IT LOCALLY FOR LATER RESTORE         MWC02860
+ 00031A 58C5 0044      00044         287          L     R12,68(R5)     LOAD SUBROUTINE BASE REG                  MWC02870
+ 00031E 58D0 A21A      00528         288          L     R13,SRSAVE+4       POINT TO COBOL SAVE AREA              MWC02880
+ 000322 5010 A2A2      005B0         289          ST    R1,ADLIST      SAVE ADR OF LIST RETURNED BY SORTF        MWC02890
+ 000326 58F0 A29A      005A8         290          L     R15,ADOUTPUT                                             MWC02900
+ 00032A 9180 A2AC      005BA         291          TM    OPTNSW,FIRSTIME     FIRST TIME THROUGH?                  MWC02910
+ 00032E 4710 A032      00340         292          BO    OPINIT         IF YES, SKIP                              MWC02920
+ 000332 D503 1000 A3CA 00000 006D8   293          CLC   0(4,R1),=F'0'  MAYBE LAST RECORD?                        MWC02930
+ 000338 4780 A032      00340         294          BE    OPINIT         IF SO, SKIP                               MWC02940
+ 00033C 41FF 0006      00006         295 COMMINIT LA    R15,6(R15)     IF NOT FIRST OR LAST, SKIP FIRST 6 BYTES  MWC02950
+                                     296 *                             OF THE OUTPUT PROC                        MWC02960
+ 000340 580D 0068      00068         297 OPINIT   L     R0,104(R13)    LOAD COBOL'S R0                           MWC02970
+ 000344 5811 0000      00000         298          L     R1,0(R1)       ADDR OF RECORD IN SORT BUFFER             MWC02980
+ 000348 1211                         299          LTR   R1,R1          IS THIS THE LAST RECORD?                  MWC02990
+ 00034A 4780 A06C      0037A         300          BZ    OPINIT1                                                  MWC03000
+ 00034E 9101 A2AC      005BA         301          TM    OPTNSW,SRA     SAME RECORD AREA SPECIFIED?               MWC03010
+ 000352 4780 A06C      0037A         302          BZ    OPINIT1        NO, SKIP MOVE CODING                      MWC03020
+                                     303 *                                                                       MWC03030
+                                     304 * THIS SECTION, WHICH IS ENTERED WITHIN THE E35 EXIT ONLY WHEN THE      MWC03040
+                                     305 * SD OF THE SORT-FILE HAS BEEN SPECIFIED IN A SAME RECORD AREA          MWC03050
+                                     306 * CLAUSE, MOVES THE RECORD FROM SORT'S BUFFER TO THE SRA RESERVED       MWC03060
+                                     307 * WITHIN THE COBOL PROGRAM.                                             MWC03070
+ 000356 1821                         308 SRAMOVE  LR    R2,R1          ADDR OF RECORD IN R2                      MWC03080
+ 000358 5830 A29E      005AC         309          L     R3,ADBUFFER    ADDRESS OF AREA                           MWC03090
+ 00035C 9102 A2AC      005BA         310          TM    OPTNSW,VARLEN  RECFM V?                           MW1.08 MWC03100
+ 000360 47E0 A062      00370         311          BNO   SRAMOVE1       NO, REGULAR WAY                    MW1.08 MWC03110
+ 000364 4120 2004      00004         312          LA    R2,4(,R2)      MOVE DOWN                          MW1.08 MWC03120
+ 000368 4850 1000      00000         313          LH    R5,0(,R1)      GET LENGTH                         MW1.08 MWC03130
+ 00036C 47F0 A066      00374         314          B     SRAMOVE2       AND SKIP RECFM F CODE              MW1.08 MWC03140
+ 000370 5850 A2A6      005B4         315 SRAMOVE1 L     R5,RECLNGTH    GET THE RECORD LENGTH                     MWC03150
+ 000374 0650                         316 SRAMOVE2 BCTR  R5,0           DECREMENT FOR EXECUTE                     MWC03160
+ 000376 4450 A0EE      003FC         317          EX    R5,MOVECODE                                              MWC03170
+ 00037A 4A10 A2AA      005B8         318 OPINIT1  AH    R1,VARLNADJ    ADD EXTRA IF RECFM F               MW1.08 MWC03180
+ 00037E 982C D070      00070         319          LM    R2,R12,112(R13) LOAD REST OF COBOLS REGS                 MWC03190
+ 000382 05EF                         320          BALR  R14,R15        OFF TO COBOL OUTPUT ROUTINE               MWC03200
+                                     321          DROP  R10                                                      MWC03210
+                             00384   322          USING MORERECO,R14                                             MWC03220
+ 000384 47F0 E02A      003AE         323 MORERECO B     RETURNO        GO GET ANOTHER RECORD                     MWC03230
+                                     324 * LAST RECORD HAS BEEN RETURNED                                         MWC03240
+ 000388 90EC D060      00060         325 LASTRECO STM   R14,R12,96(R13)     SAVE COBOL'S REGS                    MWC03250
+ 00038C 41F0 0008      00008         326          LA    R15,8          SET DON'T RETURN CODE                     MWC03260
+ 000390 185D                         327 COMMRET  LR    R5,R13         SAVE POINTER                              MWC03270
+                                     328 *        L     R13,396(R13)   ADDR OKF INTERFACE SAVE AREA              MWC03280
+ 000392 D501 505E E360 0005E 006E4   329 COMMRET2 CLC   94(2,R5),=H'16'     TERMINATE SORT CODE                  MWC03290
+ 000398 4770 E01C      003A0         330          BNE   COMMRET1       NO                                        MWC03300
+ 00039C 41F0 0010      00010         331          LA    R15,16         SET THAT CODE                             MWC03310
+ 0003A0                              332 COMMRET1 DS    0H                                                       MWC03320
+ 0003A0 58D0 E06C      003F0         333          L     R13,E35R13     RESTORE R13                               MWC03330
+1         MWCSRTCB - COBOL V4 / SORTF INTERFACE   VER 2.1                                                       PAGE   10
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0                                    334 *        L     R13,8(R13)     ADR OF SORT'S SAVE AREA                   MWC03340
+ 0003A4 58ED 000C      0000C         335          L     R14,12(R13)    GET SORT RETURN ADDR                      MWC03350
+ 0003A8 980C D014      00014         336          LM    R0,R12,20(R13) SORT'S REGISTERS                          MWC03360
+ 0003AC 07FE                         337          BR    R14            BACK AGAIN                                MWC03370
+                                     338 * HERE TO GET A RECORD FROM SORT.  FIRST TIME THROUGH, WE DON'T         MWC03380
+                                     339 * GO TO SORT BECAUSE SORT HAS ALREADY PASSED A POINTER TO FIRST         MWC03390
+                                     340 * RECORD.                                                               MWC03400
+ 0003AE 90EC D060      00060         341 RETURNO  STM   R14,R12,96(R13)     SAVE COBOL'S REGISTERS               MWC03410
+ 0003B2 185D                         342          LR    R5,R13         SAVE POINTER                              MWC03420
+                                     343 *        L     R13,396(R13)   ADR OF SUBROUTINE SAVE AREA               MWC03430
+ 0003B4 5020 E224      005A8         344          ST    R2,ADOUTPUT    SAVE OUTPUT ROUTINE ADDR                  MWC03440
+                                     345 * REMEMBER BALR (R2,R14) ...                                            MWC03450
+ 0003B8 9180 E236      005BA         346          TM    OPTNSW,FIRSTIME     IS THIS THE FIRST TIME THROUGH?      MWC03460
+ 0003BC 4710 E044      003C8         347          BO    FRSTOTPT      YES                                        MWC03470
+ 0003C0 41F0 0004      00004         348          LA    R15,4          SET DELETE THIS RECORD CODE               MWC03480
+ 0003C4 47F0 E00E      00392         349          B     COMMRET2       AND GO RETURN                             MWC03490
+ 0003C8 947F E236      005BA         350 FRSTOTPT NI    OPTNSW,X'FF'-FIRSTIME TURN OFF FIRST TIME FLAG           MWC03500
+ 0003CC 5810 E22C      005B0         351          L     R1,ADLIST      GET PLIST ADDRESS                         MWC03510
+ 0003D0 58F0 E224      005A8         352          L     R15,ADOUTPUT   BRANCH ADDRESS                            MWC03520
+ 0003D4 58A0 E070      003F4         353          L     R10,AOUTPRC1   BASE REGISTER OR SOMETHING                MWC03530
+ 0003D8 58D0 E1A4      00528         354          L     R13,SRSAVE+4     POINT TO THE PROPER SAVE AREA           MWC03540
+ 0003DC 5BE0 E074      003F8         355          S     R14,ADDRDIFF    ADJUST BASE REGISTER                     MWC03550
+                                     356          DROP  R14                                                      MWC03560
+                             0030E   357          USING OUTPROC1,R10                                             MWC03570
+ 0003E0 D503 1000 A3CA 00000 006D8   358          CLC   0(4,R1),=F'0'  IS THE FILE EMPTY?                        MWC03580
+ 0003E6 4780 A032      00340         359          BE    OPINIT         YES - GO HERE                             MWC03590
+ 0003EA 47F0 A02E      0033C         360          B     COMMINIT       NO - GO THERE                             MWC03600
+                                     361          DROP  R10                                                      MWC03610
+ 0003EE 0000                                                                                                             
+ 0003F0 00000000                     362 E35R13   DC    F'0'           SAVE FOR E35 R13                          MWC03620
+ 0003F4 0000030E                     363 AOUTPRC1 DC    A(OUTPROC1)                                              MWC03630
+ 0003F8 00000048                     364 ADDRDIFF DC    A(MORERECO-COMMINIT)                                     MWC03640
+ 0003FC D200 3000 2000 00000 00000   365 MOVECODE MVC   0(*-*,R3),0(R2)     EXECUTED MOVE                        MWC03650
+ 000402 07FE                         366          BR    R14            BACK TO SORTF                             MWC03660
+ 000404 00000000                     367 E35ADR   DC    F'0'                                                     MWC03670
+ 000408 0000000000000000             368 E35SAV   DC    2F'0'                                                    MWC03680
+1         MWCSRTCB - COBOL V4 / SORTF INTERFACE   VER 2.1                                                       PAGE   11
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0000410                              370 BD2BN    DS    0H             HERE TO CONVERT NUMBERS TO BINARY         MWC03700
+                                     371 * R3 POINTS TO START OF NUMBER OR A PRECEDING BLANK. END IS MARKED      MWC03710
+                                     372 * BY A BLANK.                                                           MWC03720
+                             00000   373          USING MWCSRTCB,R12                                             MWC03730
+ 000410 5050 C478      00478         374          ST    R5,SAV5        SAVE IT                                   MWC03740
+ 000414 9540 3000      00000         375 BLKLP    CLI   0(R3),C' '     BLANK?                                    MWC03750
+ 000418 4770 C424      00424         376          BNE   NUMSCAN        GOOD - START THE CONVERSION               MWC03760
+ 00041C 4133 0001      00001         377          LA    R3,1(R3)       MAYBE NEXT CHAR IS START OF NUMBER?       MWC03770
+ 000420 47F0 C414      00414         378          B     BLKLP                                                    MWC03780
+ 000424                              379 NUMSCAN  DS    0H             NOW HAVE R3 ON REAL START OF NUMBER       MWC03790
+ 000424 D207 C488 C6C8 00488 006C8   380          MVC   DEC(8),=CL8'0' ZERO OUT RECEIVING FIELD                  MWC03800
+ 00042A 1823                         381          LR    R2,R3          SAVE START OF FIELD                       MWC03810
+ 00042C 4140 C490      00490         382          LA    R4,DEC+8       END OF REC FIELD+1                        MWC03820
+ 000430 5850 C6DC      006DC         383          L     R5,=F'-1'      INITIAL COUNT-1 FOR MVC                   MWC03830
+ 000434 95F0 3000      00000         384 VALNUM   CLI   0(R3),C'0'     VALID DIGIT                               MWC03840
+ 000438 4740 C228      00228         385          BL    ERR393E        NOGOOD                                    MWC03850
+ 00043C 95F9 3000      00000         386          CLI   0(R3),C'9'     HOWBOUT THIS ?                            MWC03860
+ 000440 4720 C228      00228         387          BH    ERR393E        ALSO NO GOOD                              MWC03870
+ 000444 4133 0001      00001         388          LA    R3,1(R3)       ADVANCE TO NEXT DIGIT                     MWC03880
+ 000448 0640                         389          BCTR  R4,0           BACK UP HERE, TO MAKE ROOM                MWC03890
+ 00044A 4155 0001      00001         390          LA    R5,1(R5)       COUNT                                     MWC03900
+ 00044E 9540 3000      00000         391          CLI   0(R3),C' '     BLANK?                                    MWC03910
+ 000452 4770 C434      00434         392          BNE   VALNUM         DO IT AGAIN IF NOT                        MWC03920
+                                     393 * START OF NUMERIC IS IN R2, END IN R3,TARGET FOR MVC IN R4, AND        MWC03930
+                                     394 * COUNT-1 IN R5 NOW.                                                    MWC03940
+ 000456 4450 C472      00472         395          EX    R5,MOVENUM     EXECUTED MVC                              MWC03950
+ 00045A F277 C480 C488 00480 00488   396          PACK  DECD(8),DEC(8) PACK IT                                   MWC03960
+ 000460 5830 C484      00484         397          L     R3,DECD+4      PICK UP PACKED NUMBER IN CASE...          MWC03970
+ 000464 8830 0004      00004         398          SRL   R3,4           SHIFT SIGN BITS OUT                       MWC03980
+ 000468 4F40 C480      00480         399          CVB   R4,DECD        CONVERSION TO BINARY                      MWC03990
+ 00046C 5850 C478      00478         400          L     R5,SAV5        RESTORE IT                                MWC04000
+ 000470 07FE                         401          BR    14                                                       MWC04010
+ 000472 D200 4000 2000 00000 00000   402 MOVENUM  MVC   0(*-*,R4),0(R2)     EXECUTED MOVE TO DEC                 MWC04020
+ 000478                              403 SAV5     DS    F                                                        MWC04030
+ 000480                              404 DECD     DS    D'0'                                                     MWC04040
+ 000488                              405 DEC      DS    D'0'                                                     MWC04050
+1         MWCSRTCB - COBOL V4 / SORTF INTERFACE   VER 2.1                                                       PAGE   12
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+-                                                                                                                        
+ 000490                              408 SAV34    DS    2F                                                       MWC04080
+ 000498                              409 ATNPLST  DS    0D             PLIST FOR ATTN TO STACK SORT FIELDS       MWC04090
+ 000498 C1E3E3D540404040             410          DC    CL8'ATTN'                                                MWC04100
+ 0004A0 D3C9C6D6                     411          DC    CL4'LIFO'                                                MWC04110
+ 0004A4 00000000                     412 ADDR     DC    F'0'           FIRST BYTE IS COUNT, REST IS ADDR         MWC04120
+ 0004A8 FFFFFFFFFFFFFFFF             413          DC    8X'FF'                                                   MWC04130
+                                                                                                                         
+ 0004B0                              415 STPLST   DS    0D  PLIST FOR THE SORT                                   MWC04150
+ 0004B0 E2D6D9E3C6404040             416          DC    CL8'SORTF'                                               MWC04160
+ 0004B8 6040404040404040             417          DC    CL8'-'         SHOWS NO INPUT FILE                       MWC04170
+ 0004C0 6040404040404040             418          DC    CL8'-'         LIKEWISE NO OUTPUT FILE                   MWC04180
+ 0004C8 4D40404040404040             419          DC    CL8'('           LEFT PAREN MARKS OPTIONS         MW1.10 MWC04190
+ 0004D0 C5F1F54040404040             420          DC    CL8'E15'       BUT THERE IS AN EXIT E15                  MWC04200
+ 0004D8 C5F3F54040404040             421          DC    CL8'E35'       LIKEWISE AN E35                           MWC04210
+ 0004E0 00000050                     422 SORTLREC DC    F'80'          LOGICAL RECORD LENGTH TO SORT             MWC04220
+ 0004E4 000003E8                     423 SORTRECS DC    F'1000'        NUMBER OF RECORDS LIKEWISE                MWC04230
+ 0004E8 00000000                     424 SORTCORE DC    F'0'           ZERO SORT-CORE-SIZE IF NOT SPEC.   MW1.03 MWC04240
+ 0004EC FFFFFFFFFFFFFFFF             425          DC    8X'FF'                                                   MWC04250
+                                                                                                                         
+0                                                                                                                        
+ 0004F4 00000000                     428 AMWCSRTC DC    AL4(MWCSRTCB)  FOR USE IN SETTING BASE REGS              MWC04280
+ 0004F8 00000000                     429 RETCODE  DC    F'0'           TEMP SAVE FOR RETURN CODE FOR MAIN PGM    MWC04290
+                                                                                                                         
+ 0004FC 000F423F                     431 PLUS9S   DC    XL4'000F423F'  +999999                            MW1.08 MWC04310
+ 000500 05F5E0FF                     432 ALL9S    DC    XL4'05F5E0FF'  ALL 9'S                            MW1.08 MWC04320
+1         MWCSRTCB - COBOL V4 / SORTF INTERFACE   VER 2.1                                                       PAGE   13
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0000508                              434 SORT     DS    0D             SORT WORK AREA                            MWC04340
+ 000508                              435 SORTWK   DS    0CL184                                                   MWC04350
+ 000508                              436 KCON     DS    C              SIZE CONS                                 MWC04360
+ 00050C                              437          DS    0F                                                       MWC04370
+ 00050C                              438 LNKPARAM DS    F              SAVE AREA                                 MWC04380
+ 000510 00000000                     439          DC    A(0)           ADDR AREA                                 MWC04390
+ 000514 E2D6D9E340404040             440 SORTNAME DC    CL8'SORT'      SORT NAME                                 MWC04400
+ 00051C                              441 COBRETRN DS    F              SAVE AREA FOR COBOL FINAL RETURN          MWC04410
+ 000520                              442 SAVER11  DS    F              SAVE AREA FOR R11                         MWC04420
+ 000524                              443 SRSAVE   DS    18F            SAVE AREA FOR SUBROUTINE'S REGS           MWC04430
+ 000570                              444 WORK     DS    D                                                        MWC04440
+ 000578                              445 LSTPNTR  DS    F              SET TO POINT TO LISTLENGTH+2              MWC04450
+ 00057C                              446 LSTLNGTH DS    F              LENGTH OF PARAMTER LIST                   MWC04460
+                             00580   447 PARAMS   EQU *                                                          MWC04470
+ 000580                              448 PARM1    DS    F              START OF SORT CARD                        MWC04480
+ 000584                              449 PARM2    DS    F              END OF SORT CARD                          MWC04490
+ 000588                              450 PARM3    DS    F              START OF RECORD CARD                      MWC04500
+ 00058C                              451 PARM4    DS    F              END OF RECORD CARD                        MWC04510
+ 000590                              452 PARM5    DS    F              INPUT PROCEDURE ADDRESS                   MWC04520
+ 000594                              453 PARM6    DS    F              OUTPUT PROCEDURE ADDRESS                  MWC04530
+                                     454 * THE FOLLOWING PARAMS ARE OPTIONAL, MOST ARE IGNORED BY SORTF          MWC04540
+ 000598                              455 PARM7    DS    F              CORE SIZE AVAILABLE TO SORT (IGNORED)     MWC04550
+ 00059C                              456 PARM8    DS    F              RESERVE THIS AMOUNT (IGNORED)             MWC04560
+ 0005A0                              457 PARM9    DS    F              ADDRESS OF SORT_MESSAGE SPEC REG. (IGNORE MWC04570
+ 0005A4                              458 ADINPUT  DS    F              ADDRESS OF INPUT PROCEDURE                MWC04580
+ 0005A8                              459 ADOUTPUT DS    F              ADDRESS OF OUTPUT PROCEDURE               MWC04590
+ 0005AC                              460 ADBUFFER DS    F              ADDRESS OF INPUT OR OUTPUT BUFFER         MWC04600
+ 0005B0                              461 ADLIST   DS    F              ADDRESS OF LIST RETURNED BY SORT AT E35   MWC04610
+ 0005B4                              462 RECLNGTH DS    F              ADDRESS OF INPUT PROC RECORD              MWC04620
+ 0005B8                              463 VARLNADJ DS    H              ADJUSTMENT FACTOR  (NOW USED BY SORMW1.08 MWC04630
+ 0005BA 00                           464 OPTNSW   DC    XL1'00'        OPTION AND STATUS INDICATOR               MWC04640
+ 0005C0                              465 ENDSORT  DS    0D                                                       MWC04650
+                                     466 * BITS DEFINED IN OPTNSW                                                MWC04660
+                             00080   467 FIRSTIME EQU   X'80'                                                    MWC04670
+                             00002   468 VARLEN   EQU   X'02'          THIS IS RECFM V FILE               MW1.08 MWC04680
+                             00001   469 SRA      EQU   X'01'                                                    MWC04690
+                                                                                                                         
+ 0005C0 4040404040404040             471 BUFFER   DC    CL255' '                                                 MWC04710
+1         MWCSRTCB - COBOL V4 / SORTF INTERFACE   VER 2.1                                                       PAGE   14
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0000000                              473 TGTMAP   DSECT                                                          MWC04730
+                                     474 * COMMENTS IN THIS DSECT TAKEN DIRECTLY FROM THE OS ILBOSRT0 EXCEPT     MWC04740
+                                     475 * THOSE MARKED * *.  % AT END OF COMMENTS MEANS FIELD NOT USED IN       MWC04750
+                                     476 * THIS INTERFACE ROUTINE                                                MWC04760
+ 000000                              477          DS    18F            UNUSED                                    MWC04770
+ 000048                              478 TGTSW    DS    CL1            SWITCH AREA %                             MWC04780
+ 000049                              479          DS    CL3            UNUSED %                                  MWC04790
+ 00004C                              480          DS    3F             UNUSED %                                  MWC04800
+ 000058                              481 TGTCORSZ DS    F              CORE SIZE - SPECIAL REGISTER %            MWC04810
+ 00005C                              482          DS    H              UNUSED %                                  MWC04820
+ 00005E                              483 TGTSRTCD DS    H              SORT RETURN CODE SAVE AREA                MWC04830
+                                     484 * * ACTUALLY, TGTSRTCD IS THE SORT-RETURN SPECIAL REGISTER              MWC04840
+ 000060                              485 TGTWRK   DS    0F             WORK CELLS - USED AS SAVE AREA            MWC04850
+ 000060                              486 TGTSAV14 DS    F              SAVE FOR REG 14                           MWC04860
+ 000064                              487 TGTSAV15 DS    F              SAVE FOR REG 15                           MWC04870
+ 000068                              488 TGTSAV0  DS    F              SAVE FOR REG 0                            MWC04880
+ 00006C                              489 TGTSAV1  DS    F              SAVE FOR REG 1                            MWC04890
+ 000070                              490 TGTSAV2  DS    F              SAVE FOR REG 2                            MWC04900
+ 000074                              491          DS    9F             SAVE FOR REGS 3 - 11                      MWC04910
+ 000098                              492 TGTSAV12 DS    F              SAVE FOR REG 12                           MWC04920
+ 00009C                              493          DS    61F            UNUSED %                                  MWC04930
+ 000190                              494 TGTFILSZ DS    F              FILE SIZE - SPECIAL REGISTER              MWC04940
+ 000194                              495 TGTMODSZ DS    F              MODE SIZE - SPECIAL REGISTER              MWC04950
+1         MWCSRTCB - COBOL V4 / SORTF INTERFACE   VER 2.1                                                       PAGE   15
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0                                    497          REGEQU                                                         MWC04970
+                                     498+         PUSH  PRINT                                                    00002200
+                                     499+*                                                                       00003000
+                                     500+***      SYMBOLIC REGISTER EQUATES                                      00004000
+                                     501+*                                                                       00005000
+0                                                                                                                        
+                                     503+* GENERAL PURPOSE REGISTERS                                             00007000
+                                                                                                                         
+                             00000   505+R0       EQU   0                                                        00009000
+                             00001   506+R1       EQU   1                                                        00010000
+                             00002   507+R2       EQU   2                                                        00011000
+                             00003   508+R3       EQU   3                                                        00012000
+                             00004   509+R4       EQU   4                                                        00013000
+                             00005   510+R5       EQU   5                                                        00014000
+                             00006   511+R6       EQU   6                                                        00015000
+                             00007   512+R7       EQU   7                                                        00016000
+                             00008   513+R8       EQU   8                                                        00017000
+                             00009   514+R9       EQU   9                                                        00018000
+                             0000A   515+R10      EQU   10                                                       00019000
+                             0000B   516+R11      EQU   11                                                       00020000
+                             0000C   517+R12      EQU   12                                                       00021000
+                             0000D   518+R13      EQU   13                                                       00022000
+                             0000E   519+R14      EQU   14                                                       00023000
+                             0000F   520+R15      EQU   15                                                       00024000
+                                                                                                                         
+                                     522+* FLOATING POINT REGISTERS                                              00026000
+                                                                                                                         
+                             00000   524+F0       EQU   0                                                        00028000
+                             00002   525+F2       EQU   2                                                        00029000
+                             00004   526+F4       EQU   4                                                        00030000
+                             00006   527+F6       EQU   6                                                        00031000
+                                                                                                                         
+                                     529+* EXTENDED CONTROL REGISTERS                                            00033000
+                                                                                                                         
+                             00000   531+C0       EQU   0                                                        00035000
+                             00001   532+C1       EQU   1                                                        00036000
+                             00002   533+C2       EQU   2                                                        00037000
+                             00003   534+C3       EQU   3                                                        00038000
+                             00004   535+C4       EQU   4                                                        00039000
+                             00005   536+C5       EQU   5                                                        00040000
+                             00006   537+C6       EQU   6                                                        00041000
+                             00007   538+C7       EQU   7                                                        00042000
+                             00008   539+C8       EQU   8                                                        00043000
+                             00009   540+C9       EQU   9                                                        00044000
+                             0000A   541+C10      EQU   10                                                       00045000
+                             0000B   542+C11      EQU   11                                                       00046000
+                             0000C   543+C12      EQU   12                                                       00047000
+                             0000D   544+C13      EQU   13                                                       00048000
+                             0000E   545+C14      EQU   14                                                       00049000
+                             0000F   546+C15      EQU   15                                                       00050000
+1         MWCSRTCB - COBOL V4 / SORTF INTERFACE   VER 2.1                                                       PAGE   16
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0                                    548+         POP   PRINT                                                    00051100
+                                     549          END                                                            MWC04980
+ 0006C0 D3C5D5C7E3C87E4D             550                =CL8'LENGTH=('                                                   
+ 0006C8 F040404040404040             551                =CL8'0'                                                          
+ 0006D0 00000004                     552                =F'4'                                                            
+ 0006D4 00000000                     553                =V(MWCSRT)                                                       
+ 0006D8 00000000                     554                =F'0'                                                            
+ 0006DC FFFFFFFF                     555                =F'-1'                                                           
+ 0006E0 0004                         556                =H'4'                                                            
+ 0006E2 4040                         557                =C'  '                                                           
+ 0006E4 0010                         558                =H'16'                                                           
+1                                                  RELOCATION DICTIONARY                                        PAGE   17
+-POS.ID   REL.ID   FLAGS   ADDRESS                                                                ASM 0201 14.02 08/29/02
+0 0001     0001      0C     0003F4                                                                                       
+  0001     0001      0C     0004F4                                                                                       
+  0001     0002      1C     0006D4                                                                                       
+                                                                                                                         
+1                                                  CROSS-REFERENCE                                              PAGE   18
+-SYMBOL    LEN   VALUE   DEFN    REFERENCES                                                       ASM 0201 14.02 08/29/02
+0ADBUFFER 00004 000005AC 00460  00154 00158 00234 00265 00309                                                            
+ ADDR     00004 000004A4 00412  00083 00084                                                                              
+ ADDRDIFF 00004 000003F8 00364  00355                                                                                    
+ ADINPUT  00004 000005A4 00458  00143 00236 00271                                                                        
+ ADLIST   00004 000005B0 00461  00289 00351                                                                              
+ ADOUTPUT 00004 000005A8 00459  00146 00290 00344 00352                                                                  
+ ALL9S    00004 00000500 00432  00050                                                                                    
+ AOUTPRC1 00004 000003F4 00363  00353                                                                                    
+ ATNPLST  00008 00000498 00409  00169                                                                                    
+ BD2BN    00002 00000410 00370  00139                                                                                    
+ BLKLP    00004 00000414 00375  00378                                                                                    
+ BUFFER   00255 000005C0 00471  00153                                                                                    
+ CLEARIT  00002 00000050 00052  00049                                                                                    
+ COBRETRN 00004 0000051C 00441  00034 00183                                                                              
+ CODEOK   00004 000001CC 00183  00181                                                                                    
+ COMMINIT 00004 0000033C 00295  00360 00364                                                                              
+ COMMRET1 00002 000003A0 00332  00330                                                                                    
+ COMMRET2 00006 00000392 00329  00349                                                                                    
+ CTLP     00004 000000B4 00094  00090 00092                                                                              
+ DEC      00008 00000488 00405  00380 00382 00396                                                                        
+ DECD     00008 00000480 00404  00396 00397 00399                                                                        
+ DMSA0002 00002 00000216 00198  00192                                                                                    
+ DMSA0034 00002 0000025C 00215  00209                                                                                    
+ DMSC0002 00001 000000C2 00199  00194                                                                                    
+ DMSC0034 00001 000000C2 00216  00211                                                                                    
+ DMSL0002 00001 00000030 00197  00195                                                                                    
+ DMSL0034 00001 0000002B 00214  00212                                                                                    
+ DMST0002 00001 000001E5 00195  00197                                                                                    
+ DMST0034 00001 0000022F 00212  00214                                                                                    
+ EQUFND   00004 000000E6 00117  00114                                                                                    
+ EQULP    00004 000000D2 00112  00115                                                                                    
+ ERR393E  00002 00000228 00208  00385 00387                                                                              
+ ERR5E    00004 000001DA 00190  00081 00116 00121                                                                        
+ E15      00002 00000270 00225  00144 00226 00228                                                                        
+ E15R13   00004 00000304 00277  00232 00248 00262                                                                        
+ E35      00002 00000308 00279  00148 00280                                                                              
+ E35ADR   00004 00000404 00367  00147                                                                                    
+ E35R13   00004 000003F0 00362  00286 00333                                                                              
+ FIRSTIME 00001 00000080 00467  00038 00291 00346 00350                                                                  
+ FIXLP    00004 00000094 00086  00094                                                                                    
+ FRSTOTPT 00004 000003C8 00350  00347                                                                                    
+ ILBOSRT0 00002 00000000 00011  00024                                                                                    
+ INPUT1   00004 0000017A 00156  00152                                                                                    
+ INPUT2   00002 00000188 00160  00155                                                                                    
+ LFTPNFD  00004 00000088 00082  00079                                                                                    
+ LFTPNLP  00004 00000074 00077  00080                                                                                    
+ LGTHFND  00004 00000114 00129  00126                                                                                    
+ LGTHLP   00004 000000FE 00124  00119 00127                                                                              
+ MOREBLKS 00004 000000BC 00098  00100                                                                                    
+ MORERECI 00004 0000029A 00242  00241                                                                                    
+ MORERECO 00004 00000384 00323  00322 00364                                                                              
+ MOVECODE 00006 000003FC 00365  00317                                                                                    
+ MOVENUM  00006 00000472 00402  00395                                                                                    
+ MWCSRTCB 00001 00000000 00009  00029 00373 00428                                                                        
+ NOFLSZ   00002 0000006A 00064  00062                                                                                    
+1                                                  CROSS-REFERENCE                                              PAGE   19
+-SYMBOL    LEN   VALUE   DEFN    REFERENCES                                                       ASM 0201 14.02 08/29/02
+0NOMRBLKS 00002 000000C8 00101  00095                                                                                    
+ NOREC    00002 00000144 00141  00128                                                                                    
+ NUMSCAN  00002 00000424 00379  00376                                                                                    
+ OPINIT   00004 00000340 00297  00292 00294 00359                                                                        
+ OPINIT1  00004 0000037A 00318  00300 00302                                                                              
+ OPTNSW   00001 000005BA 00464  00038 00041 00122 00151 00161 00267 00291 00301 00310 00346 00350                        
+ OUTPROC1 00004 0000030E 00284  00283 00357 00363                                                                        
+ PARAMS   00001 00000580 00447  00037                                                                                    
+ PARM1    00004 00000580 00448  00071 00156                                                                              
+ PARM2    00004 00000584 00449  00043 00072                                                                              
+ PARM3    00004 00000588 00450  00108                                                                                    
+ PARM4    00004 0000058C 00451  00109                                                                                    
+ PARM5    00004 00000590 00452  00143 00145                                                                              
+ PARM6    00004 00000594 00453  00146 00147 00149                                                                        
+ PLUS9S   00004 000004FC 00431  00048                                                                                    
+ RECLNGTH 00004 000005B4 00462  00315                                                                                    
+ RELEASE  00004 000002C2 00257  00242                                                                                    
+ RELEASE1 00004 000002B4 00248  00246                                                                                    
+ RELEASE2 00004 000002D8 00262  00260                                                                                    
+ RETCODE  00004 000004F8 00429  00176 00179 00204 00221                                                                  
+ RETURN   00004 000001BA 00178  00205 00222                                                                              
+ RETURNO  00004 000003AE 00341  00323                                                                                    
+ RTPNFD3  00004 00000134 00137  00133 00135                                                                              
+ RTPNLP3  00004 0000011C 00131  00136                                                                                    
+ R0       00001 00000000 00505  00037 00184 00237 00252 00273 00297 00336                                                
+ R1       00001 00000001 00506  00039 00039 00042 00042 00043 00156 00157 00158 00164 00169 00171 00234 00235 00265 00270
+                                00289 00293 00298 00298 00299 00299 00308 00313 00318 00351 00358                        
+ R10      00001 0000000A 00515  00030 00032 00282 00283 00321 00353 00357 00361                                          
+ R11      00001 0000000B 00516  00036                                                                                    
+ R12      00001 0000000C 00517  00027 00028 00029 00184 00227 00229 00238 00243 00252 00257 00274 00281 00287 00319 00325
+                                00336 00341 00373                                                                        
+ R13      00001 0000000D 00518  00025 00030 00035 00060 00167 00168 00177 00178 00178 00186 00229 00230 00231 00232 00233
+                                00237 00238 00243 00245 00248 00251 00252 00257 00259 00262 00272 00273 00274 00281 00284
+                                00285 00286 00288 00297 00319 00325 00327 00333 00335 00336 00341 00342 00354            
+ R14      00001 0000000E 00519  00027 00034 00139 00173 00183 00187 00229 00239 00241 00243 00251 00253 00257 00272 00275
+                                00276 00281 00320 00322 00325 00335 00337 00341 00355 00356 00366                        
+ R15      00001 0000000F 00520  00028 00172 00173 00176 00179 00180 00180 00182 00185 00203 00204 00220 00221 00228 00236
+                                00239 00240 00244 00247 00258 00261 00290 00295 00295 00320 00326 00331 00348 00352      
+ R2       00001 00000002 00507  00190 00190 00200 00238 00271 00274 00308 00312 00312 00319 00344 00365 00381 00402      
+ R3       00001 00000003 00508  00071 00073 00077 00077 00078 00082 00083 00086 00086 00087 00089 00091 00098 00099 00099
+                                00108 00110 00112 00112 00113 00117 00117 00118 00120 00124 00124 00125 00129 00129 00130
+                                00131 00131 00132 00134 00137 00138 00217 00269 00269 00270 00309 00365 00375 00377 00377
+                                00381 00384 00386 00388 00388 00391 00397 00398                                          
+ R4       00001 00000004 00509  00072 00073 00080 00084 00094 00100 00109 00110 00115 00127 00130 00136 00140 00382 00389
+                                00399 00402                                                                              
+ R5       00001 00000005 00510  00037 00059 00061 00061 00063 00144 00145 00148 00149 00153 00154 00166 00167 00168 00230
+                                00231 00284 00285 00287 00313 00315 00316 00317 00327 00329 00342 00374 00383 00390 00390
+                                00395 00400                                                                              
+ R6       00001 00000006 00511  00047 00048 00050 00052 00052 00053 00053 00055                                          
+ R9       00001 00000009 00514  00031 00032                                                                              
+ SAVER11  00004 00000520 00442  00036                                                                                    
+ SAVINRET 00004 000002F0 00271  00268                                                                                    
+ SAV34    00004 00000490 00408  00130 00138                                                                              
+ SAV5     00004 00000478 00403  00374 00400                                                                              
+ SCANDONE 00002 000000BC 00096  00093                                                                                    
+1                                                  CROSS-REFERENCE                                              PAGE   20
+-SYMBOL    LEN   VALUE   DEFN    REFERENCES                                                       ASM 0201 14.02 08/29/02
+0SORT     00008 00000508 00434  00031                                                                                    
+ SORTCORE 00004 000004E8 00424  00055                                                                                    
+ SORTLREC 00004 000004E0 00422  00140                                                                                    
+ SORTRECS 00004 000004E4 00423  00063                                                                                    
+ SORTWK   00184 00000508 00435  00033 00033                                                                              
+ SRA      00001 00000001 00469  00041 00151 00301                                                                        
+ SRAMOVE1 00004 00000370 00315  00311                                                                                    
+ SRAMOVE2 00002 00000374 00316  00314                                                                                    
+ SRSAVE   00004 00000524 00443  00035 00166 00233 00288 00354                                                            
+ STACK    00004 0000019C 00166  00162                                                                                    
+ STPLST   00008 000004B0 00415  00171                                                                                    
+ TESTIT   00002 00000052 00053  00051                                                                                    
+ TGTCORSZ 00004 00000058 00481  00047                                                                                    
+ TGTFILSZ 00004 00000190 00494  00059                                                                                    
+ TGTMAP   00001 00000000 00473  00025 00177                                                                              
+ TGTSAV0  00004 00000068 00488  00184                                                                                    
+ TGTSRTCD 00002 0000005E 00483  00185                                                                                    
+ TGTWRK   00004 00000060 00485  00027                                                                                    
+ TSTCORSZ 00001 0000003C 00046  00040                                                                                    
+ TSTFILSZ 00004 0000005C 00059  00054                                                                                    
+ TST2     00004 000000A8 00091  00088                                                                                    
+ VALNUM   00004 00000434 00384  00392                                                                                    
+ VARLEN   00001 00000002 00468  00122 00161 00267 00310                                                                  
+ VARLNADJ 00002 000005B8 00463  00163 00235 00318                                                                        
+1                                                  LITERAL CROSS-REFERENCE                                      PAGE   21
+-SYMBOL    LEN   VALUE   DEFN    REFERENCES                                                       ASM 0201 14.02 08/29/02
+0=CL8'LENGTH=('                                                                                                          
+          00008 000006C0 00550  00125                                                                                    
+ =CL8'0'  00008 000006C8 00551  00380                                                                                    
+ =F'4'    00004 000006D0 00552  00157                                                                                    
+ =V(MWCSRT)                                                                                                              
+          00004 000006D4 00553  00172                                                                                    
+ =F'0'    00004 000006D8 00554  00293 00358                                                                              
+ =F'-1'   00004 000006DC 00555  00383                                                                                    
+ =H'4'    00002 000006E0 00556  00163                                                                                    
+ =C'  '   00002 000006E2 00557  00164                                                                                    
+ =H'16'   00002 000006E4 00558  00245 00259 00329                                                                        
+1                                                  ASSEMBLER DIAGNOSTICS AND STATISTICS                         PAGE   22
+-                                                                                                 ASM 0201 14.02 08/29/02
+0NO STATEMENTS FLAGGED IN THIS ASSEMBLY                                                                                  
+ HIGHEST SEVERITY WAS    0                                                                                               
+ OPTIONS FOR THIS ASSEMBLY                                                                                               
+   ALIGN, ALOGIC, BUFSIZE(STD), NODECK, ESD, FLAG(0), LINECOUNT(55), LIST, NOMCALL, YFLAG, WORKSIZE(2097152)             
+   NOMLOGIC, NUMBER, OBJECT, NORENT, RLD, STMT, NOLIBMAC, TERMINAL, NOTEST, XREF(SHORT)                                  
+   SYSPARM()                                                                                                             
+ WORK FILE BUFFER SIZE/NUMBER = 7294/ 1                                                                                  
+ TOTAL RECORDS READ FROM SYSTEM INPUT        498                                                                         
+ TOTAL RECORDS READ FROM SYSTEM LIBRARY      538                                                                         
+ TOTAL RECORDS PUNCHED                        35                                                                         
+ TOTAL RECORDS PRINTED                       780                                                                         

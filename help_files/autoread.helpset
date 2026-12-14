@@ -1,0 +1,12 @@
+SET                                                       CMS Transient command 
+                                                                                
++----------+------------------------------------------------------------------+ 
+|          |                                                                  | 
+| SET      | AUTOREAD ON|OFF                                                  | 
+|          |                                                                  | 
++----------+------------------------------------------------------------------+ 
+                                                                                
+AUTOREAD ON | OFF                                                               
+         specifies whether or not a console read to be issued immedately after  
+         command execution.  ON is the default for non-display terminals; OFF   
+         is the default for display terminals.                                  

@@ -1,0 +1,35 @@
+READCARD                                          REXX Function Package Routine
+ 
+Use the READCARD external  function of REXX to retrieve one  line from the file
+on your virtual reader.
+ 
+READCARD  can be  called  as  either an  external  subroutine  (using the  CALL
+instruction)  or as  an external  function  (using it  to  set the  value of  a
+variable):
+ 
++-----------------------------------------------------------------------------+
+| CALL READCARD                                                               |
+|       or                                                                    |
+| var=readcard()                                                              |
++-----------------------------------------------------------------------------+
+ 
+READCARD picks the next  available reader file. If no reader  file has yet been
+opened, then the  file chosen will be the  one that shows up first  in the list
+when you enter---> Q R ALL *
+ 
+Please note  that this function  does NOT close  your virtual reader:  once you
+finish reading  records, CP CLOSE  00C should be  issued to release  the reader
+file. (It will go away unless you've previously issued a SPOOL RDR HOLD.)
+ 
+For those  of you familiar  with the "card" concept  of reader files,  the name
+READCARD may  be misleading:  READCARD may be  used to read  a record  from any
+reader file,  including print files, whose  record length is greater  than that
+of a card (80 bytes).
+ 
+The DIAG or DIAGRC  built-in functions of REXX may also  be used for retrieving
+records from reader files: for  further information, enter---> HELP REXX DIAGRC
+and look at the information given for diagnose subcode 14.
+ 
+If READCARD  is called as  an external subroutine  (using CALL), on  return, RC
+will  contain the  return  code from  the read  operation  (usually 0,  meaning
+normal completion) and RESULT will contain the fetched reader file record.

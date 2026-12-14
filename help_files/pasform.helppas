@@ -1,0 +1,32 @@
+PASFORM                                                   Stanford Pascal EXEC
+ 
+Run the source code formatter, or pretty printer.
++----------+------------------------------------------------------------------+
+| PASFORM  | filename                                                         |
++----------+------------------------------------------------------------------+
+ 
+where:
+ 
+filename    is the name of the Pascal source program to be formatted.  The file
+            must have filetype PASCAL and must have a RECFM F, fixed record
+            format and LRECL 80, logical record length of 80.
+ 
+Usage:
+ 
+PASFORM creates a new variant of the Pascal source program with proper
+indentation and a better source code layout. It is useful when the source code
+layout is bad due to program maintenance which had been performed without
+regard towards the beauty of the source code.
+ 
+It will run successfully, only if the Pascal source code is free of syntax
+errors. So it is good practice to run the compiler first on source code you
+want to modify using PASFORM.
+ 
+PASFORM first copies the source code to a file with a filetype BACKUP.
+ 
+Then it works on the original file and creates a beautified copy of the source
+code. If it terminates without errors, it deletes the original file, keeping
+the BACKUP file, and renaming the new file to the original name, with filetype
+PASCAL.
+ 
+For help on any PASCAL topic, enter HELP PASCAL topic.

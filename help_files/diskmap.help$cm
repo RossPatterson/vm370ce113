@@ -1,0 +1,28 @@
+DISKMAP                                                        CMS EXEC command
+ 
+Use the DISKMAP command to produce a mapping diagram showing the allocation
+of minidisks on the system.
++----------+------------------------------------------------------------------+
+| DISKMAP  | filename  [( DISK [)]]                                           |
++----------+------------------------------------------------------------------+
+Where:
+ 
+filename is the CMS file name for a file with file type 'DIRECT' which contains
+         the definitions for user IDs on the system.
+ 
+Options:
+ 
+DISK     specifies that the minidisk report will be written to the file
+         'filename DISKMAP A' rather than being diplayed on the console.
+ 
+Usage notes:
+ 
+1.  Since some disk types come in various sizes, DISKMAP will not show any
+    gaps after the last minidisk on a volume. You need to know the disk size
+    in order to succesfully add minidisks after the last one.
+ 
+2.  If the DISK option is specified, DISKMAP creates the map file on the A-disk.
+ 
+3.  Some of the minidisk overlaps might be intentional. DISKMAP will display
+    them, so you must determine from your knowledge of the system whether or not
+    a specific overlap is a problem.

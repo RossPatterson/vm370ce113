@@ -1,0 +1,12 @@
++----------+------------------------------------------------------------------+ 
+| SET      | TIMER     ON|OFF|REAL                                            | 
++----------+------------------------------------------------------------------+ 
+                                                                                
+TIMER ON | OFF | REAL                                                           
+         controls the virtual timer.  ON specifies that the virtual timer is to 
+         be updated only when the virtual processor is running.  OFF specifies  
+         that the virtual timer is not to be updated.  REAL specifies that the  
+         virtual timer is to be updated during virtual CPU run time and also    
+         during virtual wait time.  If the REALTIMER option is specified in     
+         your VM/370 directory entry, TIMER is set to REAL when you log on;     
+         otherwise it is set to ON when you log on.                             

@@ -1,0 +1,22 @@
+FSRESET                                           REXX Function Package Routine
+ 
+Use the FSRESET external subroutine to  delete the current list of data fields.
+(Nothing is done to the screen.)
+ 
+The FSRESET external  subroutine  does not  return  data to  the  caller as  an
+external function would do, so the CALL instruction of REXX must be used:
+ 
++-----------------------------------------------------------------------------+
+| CALL FSRESET                                                                |
++-----------------------------------------------------------------------------+
+ 
+(FSRESET takes no arguments.)
+ 
+Nothing is  done to the  screen, although the  next write operation  will cause
+the screen to be erased prior to sending new data.
+ 
+For  information  on  initializing  the  REXX  full-screen  interface  function
+package, enter---> HELP REXXEXT FSVARS
+ 
+For general  information on  the REXX  full-screen interface  function package,
+enter---> HELP REXXEXT FULLSCRE

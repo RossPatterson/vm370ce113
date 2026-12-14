@@ -1,0 +1,23 @@
+PRB                                                              IPCS COMMAND
+ 
+The formai is:-
+ 
+    PRB NNNNN|HELP OPERAND (DATA)
+ 
+          Operand may be: IBM    APAR   PTFIS  PTFON  DUPOF
+                          USER   CLOSE  DSPLY  SEV    NEEDINFO
+ 
+          Data may be:
+                          A. If operand is APAR the APAR number
+                             E.G. PRB 1 APAR A000123
+ 
+                          B. If operand is PTFIS (FILENAME) filetype of PTF
+                             filename defaults to PRBnnnnn if not specified
+                             E.G. PRB 1 PTFIS PRB00001 PTF0001
+ 
+                          C. If operand is duplicate of the problem of which this
+                             this problem is a duplicate.
+                             E.G. PRB 2 DUPOF 1
+ 
+                          D. If operand is SEV the new severity
+                             E.G. PRB 1 SEV 3

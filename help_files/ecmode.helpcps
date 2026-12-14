@@ -1,0 +1,14 @@
++----------+------------------------------------------------------------------+ 
+| SET      | ECmode    ON|OFF                                                 | 
++----------+------------------------------------------------------------------+ 
+                                                                                
+ECmode ON | OFF                                                                 
+         controls whether the virtual machine operating system may use          
+         System/370 extended control mode and control registers 1 through 15.   
+         Control register 0 may be used with ECMODE either ON or OFF.  When you 
+         log on VM/370, ECMODE is set according to the user's directory option; 
+         ON if ECMODE was specified and OFF if not.                             
+                                                                                
+         Note:  Execution of the SET ECMODE <ON OFF> command always causes a    
+         virtual system reset.  Setting ECMODE does not change the PSW EC mode  
+         bit.                                                                   

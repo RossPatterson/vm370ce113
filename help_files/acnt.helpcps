@@ -1,0 +1,8 @@
++----------+------------------------------------------------------------------+ 
+| SET      | ACNT      ON|OFF                                                 | 
++----------+------------------------------------------------------------------+ 
+                                                                                
+ACNT ON | OFF                                                                   
+         controls whether accounting information is displayed at the terminal   
+         or not (ON and OFF, respectively) when the operator issues the CP ACNT 
+         command.  When you log on VM/370, ACNT is set on.                      

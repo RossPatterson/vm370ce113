@@ -1,0 +1,35 @@
+CLOSE                                             REXX Function Package Routine
+ 
+Use  the CLOSE  external subroutine  of REXX  to close  a disk  file previously
+OPENed for input or output.
+ 
+The  CLOSE  external subroutine  does  not  return data  to  the  caller as  an
+external function would do, so the CALL instruction of REXX must be used:
+ 
++-----------------------------------------------------------------------------+
+| CALL CLOSE fileid                                                           |
++-----------------------------------------------------------------------------+
+ 
+where:
+ 
+fileid is  the filename, filetype,  and filemode  of the target  file; asterisk
+may be specified  for any fileid element  to CLOSE all OPENed  files that match
+the other fileid  elements: e.g., specify '*  * *' to close ALL  open files, or
+'* FILE A' to  close all OPENed files having a filetype of  FILE and a filemode
+of A.
+ 
+If you're  using the  REXX external  subroutines READ  and WRITE  to manipulate
+files,  the  files will  be  automatically  closed  when the  REXX  environment
+returns control to CMS.
+ 
+On return from the CLOSE external subroutine, the variable RC will contain:
+ 
+ReturnCode  Meaning
+     0      normal completion
+    20      fileid contains an unacceptable character
+   100      no fileid specified
+   101      unacceptable fileid specified
+   104      file was not OPEN and so cannot be CLOSEd
+ 
+Any other return code is usually accompanied  by an error message issued by CMS
+to explain the problem.

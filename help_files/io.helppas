@@ -1,0 +1,28 @@
+Reading and Writing Files                                  Stanford Pascal I/O
+ 
+Files are accessed in general by specifying them in the Pascal program
+statement. In the case of VM/CMS, the names are DD names.
+ 
+Most of these files need to be defined inside the program, as of type TEXT,
+which is PACKED FILE OF CHAR, a normal textfile, or as FILE OF a RECORD
+structure. In this case we have a binary file.
+ 
+The Pascal standard files, INPUT and OUTPUT, are known without definitions,
+as TEXT files.
+ 
+All files can be connected to CMS files using the FILEDEF command. Both fixed
+and variable record formats are supported. See HELP FILEDEF for more details.
+ 
+If there is no FILEDEF for a certain Pascal file, a file named FILE pascalname
+will be searched or written. Where pascalname is the 8 byte name of the Pascal
+file.
+ 
+To use INPUT and OUTPUT for terminal I/O, use the library functions TERMIN and
+TERMOUT to open the files INPUT and OUTPUT, instead of RESET and REWRITE.
+ 
+For more information please refer to the documentation sites:
+ 
+- http://bernd-oppolzer.de/job9.htm
+- https://github.com/StanfordPascal/Pascal
+ 
+For help on any PASCAL topic, enter HELP PASCAL topic.

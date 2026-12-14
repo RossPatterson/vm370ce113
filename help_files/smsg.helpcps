@@ -1,0 +1,9 @@
++----------+------------------------------------------------------------------+ 
+| SET      | SMsg      ON|OFF                                                 | 
++----------+------------------------------------------------------------------+ 
+SMsg ON | OFF                                                                   
+         controls whether special messages are accepted for retrieval via VMCF  
+         or not.  If ON is specified, and a VMCF authorise function has been    
+         executed, special messages are accepted.  If OFF is specified, special 
+         messages are not accepted.                                             
+                                                                                

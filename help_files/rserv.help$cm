@@ -1,0 +1,52 @@
+RSERV                                                     CMS User Area command
+                                                                               
+   Use the  RSERV command in  CMS/DOS to copy,  display, print, or  punch a    
+   DOS/VS relocatable module from a private  or system library.                
+                                                                               
+   The format of the RSERV command is:                                         
++----------+------------------------------------------------------------------+
+| RSERV    | modname [ft|TEXT] [(options...[)]]                               |
+|          |                                                                  |
+|          | options:                                                         |
+|          | DISK     PRINT     PUNCH     TERM                                |
++----------+------------------------------------------------------------------+
+   where:                                                                      
+                                                                               
+   modname   specifies the  name of  the module  on the  DOS/VS private  or    
+             system relocatble library.                                        
+                                                                               
+   ft        specifies  the filetype  of the  file  to be  created on  your    
+             A-disk.  ft defaults  to TEXT if a filetype  is net specified.    
+             The filename is always the same as the module name.               
+                                                                               
+   Options:    You  may specify as  many options as  you wish on  the RSERV    
+   command, depending on which functions you want to perform.                  
+                                                                               
+     DISK     copies the relocatable  module onto your A-disk.  If no other    
+              options are specified, DISK is the default.                      
+                                                                               
+     PUNCH    punches the relocatable module on the virtual punch.             
+                                                                               
+     PRINT    prints the relocatable module on the virtual printer.            
+                                                                               
+     TERM     displays the relocatable module at your terminal.                
+ 
+Usage Notes:                                                                   
+                                                                               
+   1.  If you want to copy modules from a private relocatable library, you     
+       must  issue  an ASSGN  command  for  the  logical unit  SYSRLB  and     
+       identify  the library  on  a DLBL  command  line  using the  ddname     
+       IJSYSRL.                                                                
+                                                                               
+       To copy modules from the system  relocatable library, you must have     
+       entered the CMS/DOS environment specifying a mode letter on the SET     
+       DOS ON command line.                                                    
+                                                                               
+   2.  The RSERV command ignores current assignments of logical units, and     
+       directs output according to the option list.                            
+                                                                               
+                                                                               
+Responses:                                                                     
+                                                                               
+   If you use the TERM option,  the relocatable module is displayed at the     
+   terminal.                                                                   

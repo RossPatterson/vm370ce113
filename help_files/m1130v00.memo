@@ -1,0 +1,7 @@
+M1130V00OSSORT FOR CMS-- This modified OS/360 SORT is callable from Assembler,  
+from  COBOL or PL/I by the standard SORT verbs or as a standalone program.  It  
+provides all the types of field except binary.  Also included is a description  
+of how to modify PL/I OPTIMISER TXTLIB to allow it to use SORT  verb under CMS. 
+Release SP.  Formerly M0030V00 on Release 5 by Roger Evans of United Biscuits   
+Limited.--Mike Ruwald, University of Waterloo, Waterloo,Ontario, October 2,     
+1981.                                                                           

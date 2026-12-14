@@ -1,0 +1,145 @@
+The base operating system is IBM's VM/370 Release 6 operating system, the last
+unlicensed version of VM/370.  It is designed to run on the Hercules Emulator.
+ 
+We recommend you login as CMSUSER (password of CMSUSER) for most general work.
+This user's minidisks reside on their own volume (the 6th pack), making backup
+of your own work much easier.
+ 
+Features of the VM Community Edition include:
+   o   Support for the S/380 architecture, which allows you to run programs
+       that access memory greater than 16 megabytes.  For example, to compile
+       the GNU C compiler, you need more than 16 megabytes of memory for the
+       compiler.  S/380 allows you to compile it on CMS.  Speaking of which...
+   o   The GNU C Compiler, with both a "traditional" runtime library (PDPCLIB)
+       and a "native CMS" runtime library (GCCLIB).  GCC specifically supports
+       access to memory above 16MB.  The source code for the GCC compiler and
+       both runtimes is on the GCCCMS userid's disks.  Type HELP GCC for more
+       information.
+   o   An up-to-date, accurate, and fairly complete help system.
+   o   Extended parameter list support, meaning it is possible to pass mixed-
+       case parameters to EXECs and C programs.
+   o   Current line highlighting and multifile editing in EDIT.
+   o   Other programs such as COMPARE, DIFF, FLIST, RESLIB, SCAN, VMARC are all
+       available on the CMS Y disk.  Type HELP CMSCMDS to list all available
+       CMS commands.
+ 
+Version 1.2 of the "SixPack" included:
+   o   The BREXX interpreter is integrated into CMS and runs from resident
+       memory.  This means you can now write EXECs in the REXX language, and
+       they will automatically be executed by the resident REXX interpreter.
+       Also, these EXECs can invoke any CMS program, including the language
+       processors such as ASSEMBLE, FORTRAN, PLI, etc.  The source code for
+       BREXX is on the BREXX 191 disk.  Type HELP REXX for more information.
+   o   The native CMS version of the GCC runtime library is now resident in
+       memory.  Thus it is possible to write very small programs in C.  Type
+       HELP GCCLIB for more information.
+   o   The CP command now allows you to stack or discard the messages it would
+       otherwise display at the terminal.  Very useful when writing EXECs.
+   o   During initialization, CMS executes "SYSPROF EXEC" before executing
+       "PROFILE EXEC".  This allows you to ensure certain commands are always
+       executed for users.
+   o   If the virtual machine size is 4MB or larger, LDRTBLS are set to 64
+       pages instead of 3 pages.
+   o   The fix to the CP TRANSFER command developed by Martin Taylor has been
+       installed.  You can now transfer spool files to other users.  The bug in
+       CP Q DASD has been fixed, thanks to Mike Stramba.
+   o   The PL/360 language is now correctly installed on the 19E disk.
+   o   I have cleaned up the 19E (Y) disk.  Source code for the various
+       programs that were there has been removed and put on MAINT's 093 disk.
+       Documentation for those programs has been moved to MAINT 19D.
+ 
+Version 1.3 of the "SixPack" includes:
+   o   New GCC, WATFIV and FORTRAN H compilers and XCOMPARE utility installed.
+   o   DIAG58 support allowing true fullscreen applications for the first time
+       such as the MECAFF package of full screen applications, FSHELP, FSLIST
+       and the EE editor in the style of XEDIT.
+   o   Full support for 3278 model 5 132 x 27 terminals in addition to the
+       existing support for models 2, 3 and 4 80 column terminals.  Automatic
+       detection of terminal screen size.
+   o   CP DIAG 7C (Logical device support) and DIAG 8C (return 3270 device
+       characteristics) are implemented for the first time.
+   o   GCCLIB updated to considerably improve stability of the C runtime
+       environment and no longer abuses the DOSTRANS field in NUCON.  GCCLIB
+       is now available in shared segments, saving approximately 116K in
+       virtual storage over using RESLIB.
+   o   Some small bugs are fixed in bREXX, however, it's stability is greatly
+       enhanced by the improved GCCLIB.
+   o   Shadow page table bypass support performance enhancement for MVS 3.8
+       or VM/370 V=R guest virtual machines.
+   o   Alternate CP nucleus support.
+   o   New CP QUERY USERID and CP SHUTDOWN REIPL commands.
+   o   SYSID (customisable system identification on terminals and printouts).
+   o   CP support for 3380 DASD completed allowing use as an ipl volume etc.
+   o   Numerous bugfixes for CP, CMS and the COBOL compiler.
+   o   RSCS disks now owned by MAINT as in VM/SP.  See RSCS MEMO on MAINT 5E5
+       disk for details on how to build the RSCS nucleus using this arrangement.
+ 
+Version 1 Release 1.0 of the VM/370 Community Edition includes:
+   o   New MAINT ID organization.
+       1. A 191 work disk which is mostly empty.
+       2. A 5E5 tools disk for commands to manage system fixes and modifications.
+       3. New MAINT service disk search order setup for CP, CMS, and RSCS.
+          Local modifications are separated from IBM fixes and system modification
+          provided in the distribution.
+ 
+   O   A CMSTEST system on a new MAINT 290 disk for testing CMS modifications.
+ 
+   o   Dummy USER DIRECT entries to define disk areas used for the CP Nucleus,
+       spool space, temporary disk space, saved segment space, warm start data,
+       and checkpoint start data.
+ 
+   o   A DISKMAP EXEC to display all disk space in use and the free areas available
+       for allocation. Allocating disk space for additional minidisks should be
+       a process of:
+       1. Adding MDISK statements to the USER DIRECT file.
+       2. Running DISKMAP to verify that there is no unintentional minidisk
+          overlap.
+       3. Issuing the DIRECT USER command to bring the new minidisks online.
+ 
+   o   New commands and macros for REXX interfaces with the CMS system facilities.
+       These are new implmentations with the same syntax an operands
+       found in later VM releases.
+ 
+       NUCEXT and SUBCOM macros
+       NUCXMAP command
+       NUCXDROP command
+       MAKEBUF, SENTRIES, and DROPBUF commands
+       SET EXECTRAC ON/OFF command for REXX tracing
+       EXECIO utility program
+       IDENTIFY command
+       EXECCOMM function for manipulating REXX variables from
+           external programs
+       TS, TE, and HI CMS immediate commands
+ 
+   o   A new WAKEUP server for executing commands based on a schedule.
+ 
+Version 1 Release 1.1 of the VM/370 Community Edition includes:
+   o   Miscellaneous help file corrections and updates.
+ 
+   o   The capability to load the reentrant GCC CMS runtime library
+       into a saved segment.
+ 
+   o   A new NUCXTEXT command to load a TEXT file as a Nucleus Extension.
+ 
+   o   A new SEGMENT  command to load a VM saved segment as a Nucleus
+       Extension.
+ 
+   O   Various fixes documented in the Hercules directory readme files.
+ 
+Note that loading bREXX into memory consumes 296K of virtual storage.  If
+GCCLIB is not available in shared segments or cannot be loaded from shared
+segments due to overlap with virtual machine storage, it will also be necessary
+to load GCCLIB into non-shared memory with which consumes a further 244K.
+Thus you may want to run in a larger virtual machine than you previously used.
+You can remove these programs from memory by creating this EXEC on your A-disk:
+   SYSPROFB EXEC
+       &CONTROL OFF
+       &EXIT 0
+Doing this of course means that you cannot run REXX EXECs and an error message
+to this effect will be issued if this is attempted.
+ 
+The VM/370 Community Edition is based on the earlier VM Sixpack versions.
+Those versions were produced by Robert O'Hara, Paul Edwards and Dave
+Wade, based on earlier still versions of VM/370 for Hercules developed by Paul
+Gorlinsky and Andy Norrie.  The first widely distributed VM/370 system for use
+with Hercules was by Bob Abeles.

@@ -1,0 +1,8 @@
+CLS                                                       CMS Transient command
+ 
+Use the CLS command to clear the screen on a 3270 display terminal.  The CLS
+command has no effect on a linemode terminal.  The format of the CLS command
+is:
++----------+------------------------------------------------------------------+
+| CLS      |                                                                  |
++----------+------------------------------------------------------------------+

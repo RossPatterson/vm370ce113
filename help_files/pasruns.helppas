@@ -1,0 +1,43 @@
+ PASRUNS command:                                         Stanford Pascal EXEC
+ 
++----------+------------------------------------------------------------------+
+| PASRUNS  | Mainprogram [ Subprogram1 ... Subprogram4] [ ( Options [)]]      |
++----------+------------------------------------------------------------------+
+ 
+where:
+ 
+Mainprogram
+          is the name of the Pascal main program to be executed the main
+          program must have been compiled by the Pascal compiler and must have
+          the filetype TEXT.
+ 
+Subpprogram1 ... Subprogram4
+          up to 4 Pascal subprograms (modules) compiled by the Pascal compiler
+          with a filetype of TEXT.
+ 
+Options:
+ 
+Runparms  up to 10 runtime parameters, each an 8 byte string due to CMS
+limitations.
+ 
+Usage:
+ 
+PASRUNS works much the same way as PASRUN. See HELP PASCAL PASRUN
+ 
+However, PASRUNS provides several standard FILEDEFs for predefined Pascal
+files:
+ 
+          FILEDEF INPUT TERM (RECFM V LRECL 255
+          FILEDEF OUTPUT TERM (RECFM V
+          FILEDEF PASTRACE TERM (RECFM F
+ 
+If terminal I/O is desired, then use PASRUNS instead of PASRUN.
+ 
+An alternative would be coding:
+ 
+TERMIN (INPUT);
+TERMOUT (OUTPUT);
+ 
+at the beginning of the Pascal main program, which has much the same effect.
+ 
+For help on any PASCAL topic, enter HELP PASCAL topic.

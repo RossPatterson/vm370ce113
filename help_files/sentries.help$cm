@@ -1,0 +1,11 @@
+SENTRIES                                                  CMS Transient command 
+                                                                                
+Use the SENTRIES command to get a count of the number of lines currently        
+stacked in all program stack buffers.                                           
+                                                                                
++----------+------------------------------------------------------------------+ 
+| SENTRIES |                                                                  | 
++----------+------------------------------------------------------------------+ 
+                                                                                
+The number of lines stacked is passed back in the form of a return code in R15. 
+This can be accessed in REXX programs by reading the special variable RC.       

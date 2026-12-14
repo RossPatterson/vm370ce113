@@ -1,0 +1,6 @@
++----------+------------------------------------------------------------------+ 
+| SET      | CPUID bbbbbb                                                     | 
++----------+------------------------------------------------------------------+ 
+                                                                                
+CPUID bbbbbb                                                                    
+         set the virtual machine CPU serial identification number to bbbbbb.    

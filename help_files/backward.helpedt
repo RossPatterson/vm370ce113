@@ -1,0 +1,26 @@
+BACKWARD (primarily 3270)                                   CMS EDIT subcommand
+ 
+Use the BACKWARD subcommand to move the current line pointer towards the
+beginning of the file you are editing.  The format of the BACKWARD subcommand
+is:
++----------+------------------------------------------------------------------+
+| BAckward | [1|n]                                                            |
++----------+------------------------------------------------------------------+
+where:
+ 
+n        is the number of records backward you wish to move the current line
+         pointer.  If n is not specified, the current line pointer is moved
+         backward one line, toward the top of the file.
+ 
+Usage Note:                                                                     
+                                                                                
+The BACKWARD subcommand is equivalent to the UP subcommand; it is provided for  
+the convenience of 3270 users.                                                  
+                                                                                
+Responses:                                                                      
+                                                                                
+When verification is on, the current line on the screen contains the record     
+located by the BACKWARD n value.  If n exceeds the number of records above the  
+current line, TOF is displayed on the current line.                             
+                                                                                
+On a typewriter terminal the new current line is typed if verification is on.   

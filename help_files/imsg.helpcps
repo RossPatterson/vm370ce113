@@ -1,0 +1,13 @@
++----------+------------------------------------------------------------------+ 
+| SET      | IMSG      ON|OFF                                                 | 
++----------+------------------------------------------------------------------+ 
+                                                                                
+IMSG ON | OFF                                                                   
+         controls whether certain informational responses issued by the CP      
+         CHANGE, DEFINE, DETACH, ORDER, PURGE, and TRANSFER commands are        
+         displayed at the terminal or not.  The descriptions of these CP        
+         commands tell which responses are affected.  If ON is specified the    
+         informational responses are displayed.  If OFF is specified, they are  
+         not.  The SET IMSG ON or OFF command line has no effect on the         
+         handling of error messages set by the SET EMSG command.  When you log  
+         on to VM/370, IMSG is set ON.                                          

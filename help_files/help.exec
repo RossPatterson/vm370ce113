@@ -1,0 +1,198 @@
+&CONTROL OFF NOMSG
+* A simple help facility for VM/370.
+*
+* +-------+--------------------------------------------------+
+* |       |                                                  |
+* |       | +-                              -+               |
+* | HELP  | | [component-name] command-name  |               |
+* |       | | component-name   MENU          |               |
+* |       | +-                              -+               |
+* |       |                                                  |
+* +-------+--------------------------------------------------+
+* The help files are simply text (character) files, formatted
+* to a column width of 79 (to ensure proper display on a
+* 3270). The filename is that of the command name. The
+* component name list is defined in an external HELP HELPTASK
+* file. These are example HELP task names:
+*     HELPCMS   CMS  command
+*     HELPCP    CP  command
+*     HELPDBG   DEBUG subcommand
+*     HELPEDT   EDIT subcommand
+*     HELPEXC   EXEC instruction or topic
+*     HELPREX   REXX instruction or topic
+*
+* The help file contains a description of the command and
+* its syntax.
+* Note: The options BRIEF, ALL, and MORE are accepted and
+* ignored.
+ 
+************************************************************
+* Check for full screen terminal in use. Assume it won't be.
+************************************************************
+&FULLSCR = NO
+* Save stack status so we can leave it unchanged.
+MAKEBUF
+&BNO = &RETCODE
+* Issue a Query Console command and capture the results.
+EXECIO * CP ( FIFO STRING QUERY CONSOLE
+* The stacked contents look like this:
+* CONS 009 ON GRAF 0C0    TERM STOP
+*      009 CL T  NOCONT NOHOLD COPY 01    READY
+*      009 FOR MAINT    DIST MAINT
+&READ VARS &T1 &T2 &T3 &T4 &T5
+DROPBUF &BNO
+* For full screen terminal, call HELPFS EXEC.
+&IF .&T4 NE .GRAF &GOTO -NOTGRAF
+* ... but first check whether REXX is running
+DMSREX
+&IF &RETCODE NE 0 &GOTO -NOTGRAF
+ 
+* Call full screen version of help
+EXEC HELPFS &1 &2 &3 &4 &5 &6 &7 &8 &9 &10 &11 &12 &13
+&EXIT &RETCODE
+-NOTGRAF
+ 
+************************************************************
+* Display the results in line mode                         *
+************************************************************
+* Read the HELP HELPTASK file to setup a list of the
+* component names and their associated CMS HELP filetypes.
+MAKEBUF
+&BNO = &RETCODE
+SENTRIES
+&INSTACK = &RETCODE
+EXECIO * DISKR HELP HELPTASK * ( FINIS FIFO
+SENTRIES
+&TASKS = &RETCODE - &INSTACK
+&I = 0
+&LOOP -RDTASKS &TASKS
+   &I = &I + 1
+   &READ VARS &HNAME&I &HTYPE&I
+ 
+*  Remember any filetype with a trailing asterisk
+*  for use in a wildcard search
+   &WILD&I = NO
+   &J = &LENGTH &HTYPE&I
+   &J = &SUBSTR &HTYPE&I &J 1
+   &IF &J = * &WILD&I = YES
+ 
+-RDTASKS
+DROPBUF &BNO
+ 
+************************************************************
+* Loop through the command line arguments                  *
+************************************************************
+&HOW = BRIEF
+&DONE = NO
+&OPTS = NO
+&I = 0
+&LOOP -END &INDEX
+   &I = &I + 1
+   &IF &DONE = YES &GOTO -END
+   &IF &OPTS = YES &GOTO -Options
+   &IF &&I = ( &OPTS = YES
+   &IF &&I = ( &GOTO -END
+   &IF &I = 1 &TOPIC = &1
+   &IF &I = 2 &SUBTOP = &2
+   &IF &I = 3 &TYPE &3 is an invalid operand.
+   &IF &I = 3 &EXIT 24
+   &GOTO -END
+-Options
+   &IF &&I = ( &TYPE Extra '(' is invalid.
+   &IF &&I = ( &EXIT 24.
+   &IF &&I = ) &DONE = YES
+   &IF &&I = ) &GOTO -END
+   &IF &&I = BRIEF &GOTO -GOODOPT
+   &IF &&I = ALL   &GOTO -GOODOPT
+   &IF &&I = MOORE &GOTO -GOODOPT
+   &TYPE &&I is an invalid option.
+   &EXIT 24
+-GOODOPT
+   &HOW = &&I
+-END
+ 
+************************************************************
+* Determine the filetype of the file to display, then      *
+* branch to display it. First, explain that MENUs are      *
+* only available in fullscreen mode.                       *
+************************************************************
+&IF .&TOPIC = . &GOTO -NOMENU
+&IF .&SUBTOP = .MENU &GOTO -NOMENU
+ 
+* Handle the case of 'HELP *'
+&IF &TOPIC = * &TOPIC = ASTERISK
+ 
+************************************************************
+* If two arguments are present, &TOPIC is used to find the *
+* filetype of the HELP file and &SUBTOP is the filename.   *
+* Remember if the filetype has a wildcard character, which *
+* imdicates that more than one filetype is a possible      *
+* match. (Example: COMMAND could be either a CP or a CMS   *
+* commans.)                                                *
+************************************************************
+&IF .&SUBTOP = . &GOTO -ONEARG
+* Search through topics in order for a matching help file
+   &I = 0
+   &LOOP -END2 &TASKS
+      &I = &I + 1
+      &IF &TOPIC = &HNAME&I &GOTO -SETFNFT2
+    -END2
+    &TYPE No help file found.
+    &EXIT 16
+-SETFNFT2
+   &FN = &SUBTOP
+   &FT = &HTYPE&I
+*  Remember if HELP filetype has a wildcard character
+   &IF &WILD&I = YES &GOTO -SEARCH1
+   STATE &FN &FT *
+   SRCHRET = &RETCODE
+   &GOTO -FOUNDIT
+************************************************************
+-SEARCH1
+   MAKEBUF
+   &BNO = &RETCODE
+   SENTRIES
+   &INSTACK = &RETCODE
+   LISTFILE &FN &FT * ( STACK
+   &SRCHRET = &RETCODE
+   &IF &SRCHRET NE 0 &GOTO -NOREAD1
+   &READ VARS &FN &FT
+   DROPBUF &BNO
+   &GOTO -FOUNDIT
+-NOREAD1
+   DROPBUF &BNO
+   &GOTO -NOHELP
+ 
+************************************************************
+* If only one argument is the present, it is used as the   *
+* the filename of the HELP files and the filetypes in the  *
+* HELP HELPTASK file are searched for the first occurance  *
+************************************************************
+-ONEARG
+   &FN = &TOPIC
+* Search through topics in order for a matching help file
+   &I = 0
+   &LOOP -END3 &TASKS
+      &I = &I + 1
+*     No need to search wildcard filetypes. We already
+*     looked at the filestypes which matched the wildcards.
+      &IF &WILD&I = YES &GOTO -SKIP3
+         &FT = &HTYPE&I
+* Does requested file exist?
+         STATE &FN &FT
+         &IF &RETCODE = 0 &GOTO -FOUNDIT
+      -SKIP3
+    -END3
+* Here when no match found
+    &GOTO -NOHELP
+ 
+************************************************************
+* Here when &FT &FT have the exact file to display         *
+************************************************************
+-FOUNDIT
+TYPE &FN &FT *
+&EXIT 0
+ 
+-NOHELP
+&TYPE No help found.
+&EXIT 28

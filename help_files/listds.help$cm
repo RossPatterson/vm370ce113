@@ -1,0 +1,216 @@
+LISTDS                                                    CMS User Area command
+                                                                               
+   Use the LISTDS command to list,  at your terminal, information about the    
+   data sets or files  residing on accessed as or DOS  disks, or to display    
+   extent or  free space information  when you  want to allocate  space for    
+   VSAM files.                                                                 
+                                                                               
+   The format of the LISTDS command is:                                        
++----------+------------------------------------------------------------------+
+| LISTDS   | [dsname|?]  fm|* [(options..[)]]                                 |
+|          | fm|* (FREE)                                                      |
+|          |                                                                  |
+|          | options:                                                         |
+|          | FORMAT     PDS     EXTENT                                        |
++----------+------------------------------------------------------------------+
+   where:                                                                      
+                                                                               
+   ?          indicates that  you want to enter  the OS data set  name, DOS    
+              file-id,  or VSAM  data space  name  interactively. When  you    
+              enter a  question mark (?), CMS  prompts you to enter  the OS    
+              data set name,  DOS file-id, or VSAM data  space name exactly    
+              as it  appears on the  disk.  This  form allows you  to enter    
+              names that contain embedded blanks or hyphens.                   
+                                                                               
+   dsname     is the  OS data set  name or DOS  file-id or VSAM  data space    
+              name and takes the form:                                         
+                                                                               
+                 qua11 [qua12 qualn]                                           
+                                                                               
+              where  qua11,  qua12  through qualn  are  1-  to  8-character    
+              qualifiers  normally separated  by  periods.  Each  qualifier    
+              must be  separated from other  qualifiers by blanks  when you    
+              enter them this way. (See Usage Note 1.)                         
+                                                                               
+   fn         is the filemode of the disk  to be searched for the specified    
+              file. If a dsname  is not specified, a list of  all the files    
+              or data sets on the specified disk is displayed.                 
+                                                                               
+   *          indicates that you want all of  your accessed DOS or as disks    
+              searched for the  specified data set or file. If  a dsname is    
+              not specified, a list of all files on all accessed as and DOS    
+              disks is displayed.                                              
+                                                                               
+   Options:   The FREE  and EXTENT  options  are  mutually exclusive;  the     
+     FORMAT and PDS options cannot be specified with either FREE or EXTENT.    
+                                                                               
+     FREE    requests a  display of all free  space extents on  a specific     
+             minidisk or  on all accessed DOS  and as disks. If  you enter     
+             the FREE option, you cannot specify a dsname.                     
+                                                                               
+     EXTENT  requests a display  of allocated extents  for a  single file,     
+     EX      or for an entire disk or minidisk.  If a dsname is specified,     
+             only the  extents for  that particular file  or data  set are     
+             listed; if fm  is specified as *, all disks  are searched for     
+             extents occupied by that file.                                    
+                                                                               
+             If a  dsname is not specified,  then a list of  all currently     
+             allocated extents on the specified disk,  or on all disks, is     
+             displayed.                                                        
+                                                                               
+     FORMAT  requests a display  of the  date, disk  label, filemode,  and     
+     FO      data set  name for an  OS data set  as well as  RECFM, LRECL,     
+             BLKSIZE,  and  DSORG  information. For  a  DOS  file,  LISTDS     
+             displays the  date, disk  label, filemode,  and file-id,  but     
+             gives no information about the RECFM, LRECL, and BLKSIZE (two     
+             blanks appear for each); DSORG is always PS.                      
+                                                                               
+     PDS     displays the member  names of referenced OS  partitioned data     
+             sets.                                                             
+                                                                               
+     For examples of  the displays produced as  a result of each  of these     
+     options, see the "Responses" section, below.                              
+ 
+Usage Notes:                                                                   
+                                                                               
+   1.  If you want to enter an OS or DOS file identification on the LISTDS     
+       command  line, it  must  consist of  1-  to 8-character  qualifiers     
+       separated by  periods.  For  example, the  file TEST.INPUT.SOURCE.D     
+       could be listed as follows:                                             
+                                                                               
+            listds test input source d *                                       
+                                                                               
+       Or, you can enter the name interactively, as follows:                   
+                                                                               
+            listds ? *                                                         
+            DMSLDS220R ENTER DATA SET NAME:                                    
+            test.input.source.d                                                
+                                                                               
+       Note that when the data set  name is entered interactively, it must     
+       be entered  in its exact form;  when entered on the  LISTDS command     
+       line, the periods must be omitted.                                      
+                                                                               
+       You  must use  the interactive  form to  enter a  DOS file-id  that     
+       contains embedded blanks or hyphens.                                    
+                                                                               
+   2.  You should  use the  FREE option  to determine  what free  space is     
+       available for allocation  by VSAM when you are  using Access Method     
+       Services. For example,                                                  
+                                                                               
+            listds * (free                                                     
+                                                                               
+       requests a display of unallocated extents on all accessed OS or DOS     
+       disks.  You can then use the EXTENT option on the DLBL command when     
+       you define the file for AMSERV.                                         
+                                                                               
+                                                                               
+Responses:                                                                     
+                                                                               
+   DMSLDS220R ENTER DATA SET NAME:                                             
+                                                                               
+       This message prompts  you to enter the  data set name when  you use     
+       the ? operand  on the LISTDS command. Enter  the file identfication     
+       in its exact form. A sample sequence might be:                          
+                                                                               
+            listds ? c                                                         
+            DMSLDS220R ENTER DATA SET NAME:                                    
+            my.file.test                                                       
+            FM DATA SET NAME                                                   
+            C MY.FILE.TEST                                                     
+            R;                                                                 
+                                                                               
+       The response shown  above following the entry of the  data set name     
+       is the same as the response given when you enter a data set name on     
+       the LISTDS command line.                                                
+                                                                               
+   DMSLDS2291 NO MEMBERS FOUND                                                 
+                                                                               
+       This message is displayed when you use  the PDS option and the data     
+       set has no members.                                                     
+                                                                               
+   DMSLDS2331 NO FREE SPACE AVAILABLE ON 'fm' DISK                             
+                                                                               
+       This message is displayed when you use the FREE option and there is     
+       no free space available on the specified disk.                          
+                                                                               
+   Responses to the  EXTENT Option: A sample response to  the EXTENT option    
+   is shown below. The headers and the type of information supplied are the    
+   same when you request  information for a specific file only,  or for all    
+   disks.                                                                      
+                                                                               
+       listds g (extent                                                        
+                                                                               
+       EXTENT INFORMATION FOR 'VTOC' ON 'G' DISK:                              
+       SEQ TYPE  CYL-HD(RELTRK) TO CYL-HD(RELTRK)   TRACKS                     
+       000 VTOC  099 00   1881     099 18  1899         19                     
+                                                                               
+       EXTENT INFORMATION FOR 'PRIVAT.CORE.IMAGE.LIB' ON 'G' DISK:             
+       SEQ TYPE  CYL-HD(RELTRK) TO CYL-HD(RELTRK)   TRACKS                     
+       000 DATA  000 01      1     049 18    949       949                     
+                                                                               
+       EXTENT INFORMATION FOR 'SYSTEM.WORK.FILE.NO.6' ON 'G' DISK:             
+       SEQ TYPE  CYL-HD(RELTRK) TO CYL-HD(RELTRK)   TRACKS                     
+       000 DATA  050 00    950     051 18    987        38                     
+                                                                               
+       EXTENT INFORMATION FOR 'COBOL TEST PROGRAM' ON 'G' DISK:                
+       SEQ TYPE  CYL-HD(RELTRK) TO CYL-HD(RELTRK)   TRACKS                     
+       000 DATA  052 02    990     054 01   1027        38                     
+                                                                               
+       EXTENT INFORMATION FOR 'DKSQ01A' ON 'G' DISK:                           
+       SEQ TYPE  CYL-HD(RELTRK) TO CYL-HD(RELTRK)   TRACKS                     
+       000 DATA  080 01   1521     081 00   1539        19                     
+                                                                               
+   where:                                                                      
+                                                                               
+   SEQ    indicates  the sequence  number  assigned  this extent  when  the    
+          extents  were defined  via  the DLBL  command.   CMS assigns  the    
+          sequence numbers for  VSAM data sets; the first extent  set has a    
+          sequence of OOO, the second extent has  a sequence of 001, and so    
+          on.                                                                  
+                                                                               
+   TYPE   can be DATA r VTOC r SPLIT r LABEL r INDEX or OVFLO.                 
+                                                                               
+          DATA refers to a data area extent.                                   
+          VTOC refers to the VTOC extent of the disk.                          
+          SPLIT refers to a split cylinder extent.                             
+          LABEL refers to a user label extent.                                 
+          INDEX refers to an ISAM index area extent.                           
+          OVFLO refers to an ISAM independent overflow area extent.            
+                                                                               
+   CYL-HD(RELTRK) TO CYL-HD(RELTRK)                                            
+          indicates the cylinder,  head, and relative track  numbers of the    
+          start and end tracks of this extent.                                 
+                                                                               
+   TRACKS indicates the number of tracks in the extent.                        
+                                                                               
+   Response to  the FREE Option:  A sample response  to the FREE  option is    
+   shown below.  The same headers and type of information is shown when you    
+   request free information for all accessed disks.                            
+                                                                               
+       listds g (free                                                          
+       FREESPACE EXTENTS FOR 'G ' DISK:                                        
+       CYL-HD(RELTRK) TO CYL-HD (RELTRK)   TRACKS                              
+       052 00    988     052 01     989         2                              
+       054 02   1028     080 00    1520       493                              
+       081 01   1540     098 18    1880       341                              
+                                                                               
+   where:                                                                      
+                                                                               
+   CYL-HD(RELTRK) TO CYL-HD(RELTRK)                                            
+          indicates the  cylinder, head, and  relative track numbers of the    
+          starting and ending tracks in the free extent.                       
+                                                                               
+   TRACKS indicates the total number of free tracks in the extent.             
+                                                                               
+   Response to the FORMAT and PDS Options:  If you enter the FORMAT and PDS    
+   options, you receive information similar to the following:                  
+                                                                               
+        listds d (fo pds)                                                      
+                                                                               
+   RECFM LRECL BLKSI DSORG   DATE    LABEL  FM   DATA SET NAME                 
+     FB    80   800    PO  01/31/75  OSSYS1  D   SYS1.MACLIB                   
+   MEMBER NAMES:                                                               
+   ABEND    ATTACH   BLDL     BSP      CLOSE    DCB      DETACH   DEVTYPE      
+   FIND     PUT      READ     WRITE    XDAP                                    
+   RECFM LRECL BLKSI DSORG   DATE    LABEL  FM   DATA SET NAME                 
+     F     80   80     PS  01/10/75  OSSYS1  D   SAMPLE                        

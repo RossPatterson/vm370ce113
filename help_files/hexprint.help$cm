@@ -1,0 +1,23 @@
+HEXPRINT                                                  CMS EXEC command
+ 
+Use the HEXPRINT command to produce an output file that contains the EBCDIC
+character and hexadecimal representation of the selected CMS filee.  The
+resulting HEXPRINT file will be saved on the 'A' minidisk.
+ 
+The list format is similar to of DITTO and FileAid.
+ 
+The format of the HEXPRINT command is:
++----------+------------------------------------------------------------------+
+| HEXPRINT | fn ft [fm]                                                       |
+|          |                                                                  |
++----------+------------------------------------------------------------------+
+where:
+ 
+fn       is the filename of the file to be processed.
+ 
+ft       is the filetype of the file to be processed.
+ 
+fm       is the filemode of the file to be displayed.  If this field is
+         omitted, the A-disk becomes the default.
+ 
+ 

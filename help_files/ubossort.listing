@@ -1,0 +1,177 @@
+1 
+- 
+- 
+- 
+-                                  OSSORT
++                                  ______
+- 
+-    Disclaimer
++    __________
+0       This write-up has  been translated from the  original French by
+     Dave Heap  and amended  by Roger  Evans and  Michael Ruwald.    It
+     refers to  the IBM  OS/360 Sort/Merge program  as modified  by the
+     University of Grenoble, University of Cork,  United Biscuits,  and
+     the University  of Waterloo  to work  under the  CMS component  of
+     VM/370 (at release SP, level 101, 6/6/81).
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+     OSSORT Listing                                              Page 1
+1 
+- 
+     Sorting Files Under CMS
++    _______ _____ _____ ___
+0    There is now a new utility for  sorting files under CMS.  This new
+     utility has numerous advantages over its predecessor :-
+        sorting fixed or variable length records
+        sorts in ascending or descending sequence
+        sort fields in any of the following formats :-
+              character
+              zoned decimal
+              packed decimal
+              fixed point binary
+              floating point binary
+        it can be called in using :-
+              the sort program
+              the sort instruction
+-    Sort Program
++    ____ _______
+0    This is fully compatible with  OS/360 Sort/Merge.   In particular,
+     it  can be  called  in by  programs written  in  Cobol,  PLI,   or
+     Assembler (SORTLIB must be specified in a 'GLOBAL TXTLIB' ).
+0    Calling conventions vary according to the language used.  The user
+     is asked to check on these in the following manuals :-
+0     Cobol - OS Full ANS Cobol Programmer's Guide - GC28-6399 pp 241-247
+      PL/I - PL/I(F) Programmer's Guide - GC28-6594 pp 184-205
+      Assembler - OS Sort/Merge Program - GC28-6543
+0    Note -  the SIZE (or FILSZ)   and CKPT (or CHKPT)   parameters are
+     accepted but  cannot be used under  CMS.   Sorting data  in binary
+     format (BI) is not yet possible.
+-    Sort Instruction
++    ____ ___________
+0    As with any CMS utility the program  can also be called in via the
+     console, using the OSSORT command.
+0    The format of this command is :-
+0              +-         +-         -+ -+
+        OSSORT |  fn1 ft1 |  fn2 ft2  |  |
+               +-         +-         -+ -+
+0     fn1 + ft1 = filename and filetype of the file to be sorted.
+      fn2 + ft2 = filename and filetype of the sorted output file.
+0    N.B. filemode is not used  - the output file is created  on the A-
+     disk,  the input file  will be the first file found  in the search
+     order.
+0    Default values :-
+0    OSSORT Listing                                              Page 2
+1 
+- 
+      fn1 ft1 = FILE SORTIN  *
+      fn2 ft2 = FILE SORTOUT A
+0    The program asks for sort fields by issuing :-
+0       * ENTER SORT FIELDS DEFINITION
+0    The user must then reply :-
+0            **                                  **
+             *  (p1,m1,f1,s1,...pn,mn,fn,sn)      * +-            -+
+      FIELDS=*                                    * |  ,SKIPREC=z  |
+             *  (p1,m1,s1,...pn,mn,sn),FORMAT=xx  * +-            -+
+             **                                  **
+0    Note -  no imbedded blanks are  allowed,  the *'s  represent curly
+     brackets in conventional IBM notation.
+-    Key
++    ___
+0    p - The start of a sort field relative to the start of the record.
+         Note that for variable length records,   4 bytes must be added
+         to cater for the record length at the start of the record.
+     m - Length of sort field in bytes.
+     f - Format of the sort field.  Only the following may be used :-
+                    CH - character
+                    ZD - zoned decimal
+                    PD - packed decimal
+                    FI - fixed point binary
+                    FL - floating point binary
+            Note that  if all data fields  are of the same  format then
+         the f  parameter may  be omitted and  the format  operand used
+         where xx is one of the above options.
+     s - Sort sequence.  This must be one of the following :-
+                    A - ascending
+                    D - descending
+0    The optional SKIPREC control word allows  you to skip a number (z)
+     of records on  the input file before sorting  begins.   Only those
+     records which have been sorted will appear on the ouput file.
+0    N.B. p,m,z must all be whole numbers.
+-    Notes on Usage
++    _____ __ _____
+0    When analysing the instruction the OSSORT program finds out if the
+     output file already exists.   If it does, the following message is
+     issued :-
+0     * fn2 ft2 ALREADY EXISTS REPLY OLD/NEW/RC
+0    If the reply is 'OLD' then the  file is overwritten,  if the reply
+0    OSSORT Listing                                              Page 3
+1 
+- 
+     is 'RC'  (i.e.  carriage  return)  then execution  of the  sort is
+     halted, if the reply is 'NEW' then the following message is issued
+     :-
+0     * GIVE A NEW FILETYPE
+0    The reply will  become the filetype of the new  output file.   The
+     file fn2 ft2 is  not overwritten and a new file  is created with a
+     filename of fn2 but a filetype as specified from the console.
+0    The  program may  erase and  then use  the following  intermediate
+     workfiles :-
+         FILE SYSUT1 *
+         FILE SYSUT2 *
+0    All  messages  issued by  the  program  conform to  the  following
+     standard format :-
+         If the message begins with an *  then a reply is expected from
+         the user.
+0        There are two other types of messages :-
+               warning messages - inform user of the sort's progress.
+               error messages - halt execution (return code of 16)
+0        The messages are sufficiently  informative to allow correction
+         without too much hesitation.
+0        The program is reusable.
+-    Example
++    _______
+0       ossort list data
+0    The user wishes to sort the fixed  length file file 'LIST DATA *'.
+     The records  will be sorted  into the  file 'FILE SORTOUT  A' (the
+     default value).
+0       * ENTER SORT FIELDS DEFINITION
+0    The program is asking for sort parameters.
+0       fields=(1,10,ch,d)
+0    The user wishes to sort the first 10 bytes in descending sequence.
+0       SKIP MERGE PHASE
+0    The program  indicates that the merge  phase has not  been called.
+     Hence the intermediate file 'FILE SYSUT1 A' has not been used.
+0       RCD IN = 000099, OUT = 000099
+0    The input  file 'LIST  DATA' contained 99  records which  have all
+0    OSSORT Listing                                              Page 4
+1 
+- 
+     been sorted into the output file 'FILE SORTOUT A'.
+0       EOJ
+0    Indicates end of job.
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+-    OSSORT Listing                                              Page 5

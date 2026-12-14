@@ -1,0 +1,23 @@
+FSCLEAR                                           REXX Function Package Routine
+ 
+Use the FSCLEAR external subroutine to clear the screen.
+ 
+The FSCLEAR external  subroutine  does not  return  data to  the  caller as  an
+external function would do, so the CALL instruction of REXX must be used:
+ 
++-----------------------------------------------------------------------------+
+| CALL FSCLEAR                                                                |
++-----------------------------------------------------------------------------+
+ 
+(FSCLEAR takes no arguments.)
+ 
+The screen is erased immediately.
+ 
+The FSCLEAR external subroutine may be called without initializing the rest of
+the REXX  full-screen interface  function package.  However, for normal screen
+clearing from within an EXEC (when  the REXX full-screen interface package is
+not being used), by far the fastest method is the VMFCLEAR command. For
+information on initializing this package, enter---> HELP REXXEXT FSVARS
+ 
+For general  information on  the REXX  full-screen interface  function package,
+enter---> HELP REXXEXT FULLSCRE

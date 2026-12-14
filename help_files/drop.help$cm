@@ -1,0 +1,10 @@
+DROP                                                                  CMS EXEC  
+                                                                                
+Release and detach a CMS minidisk, based on its filemode.                       
++----------+-----------------------------------------------------------------+  
+| DROP     | filemode                                                        |  
++----------+-----------------------------------------------------------------+  
+where:                                                                          
+                                                                                
+filemode                                                                        
+        the filemode of a linked and accessed minidisk.                         

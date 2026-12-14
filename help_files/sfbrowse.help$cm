@@ -1,0 +1,57 @@
+SFBROWSE                                                  CMS User Area command
+ 
+Use the SFBROWSE command to browse the content of the files in your virtual
+reader. The command can only handle one spool file at the time but provides
+many subcommands.
+ 
+The format of the SFBROWSE command is:
++----------+------------------------------------------------------------------+
+| SFbrowse | [spoolid]                                                        |
++----------+------------------------------------------------------------------+
+where:
+ 
+spoolid  indicates SFBROWSE to browse the file with the specified spoolid.
+         If no spoolid is given, the latest spooled file is browsed.
+ 
+SFBROWSE subcommands:
+ 
+The following subcommands are available:
+ 
+Again          Causes the last command to be re-executed.
+Backward  n    Move the current line towards the beginning
+               of the file by one or (n) display pages.
+BOttom         Move the current line to the last record in the file.
+Case    m|u    Mixed or Upper case input is allowed.
+Down      n    Move current line down one or (n) lines.
+FInd   string  To search for the string starting at current view
+               (useful for searching for fixed position data strings).
+Hold           Same as quit & will chg current rdr file to usr status
+Forward   n    Move the current line towards the end of the file
+               by one or (n) display pages.
+LEft    0|n    Move screen left 0 (position 1) or (n th) position.
+Locate string  To locate the line containing the defined string.
+Next      n    Causes the file to appear to move up 1 or n lines.
+NUmber on|off  Displays line numbers on the screen.
+Point  .aaaa   Name the line current line alpha-numeric < 7 postions.
+PRint          Places a copy of the file on the print queue.
+PUrge          Purges the file being displayed and exits.
+Quit           Returns file being displayed to rdr queue and exits.
+Right   1|n    Same as left except postions are relative not exact.
+Scroll         Same as forward.
+SEarch         Same as locate except will wrap to beginning of file.
+SET   on|off   Same as number.
+Top            Position the current line to the first in the file.
+UFind  string  Same as find except that the file scan is upwards.
+ULocate  "     Same as locate except that the file scan is upwards.
+Up       n     Causes the file to appear to move up n lines.
+UScroll        Same as backward.
+USEarch        Same as search except that the file scan is upwards.
+View           Display the fields being displayed or change them.
+=              Same as again command.
+/    string    A shortened form of the search command.
+?              Display the last command entered unless "=" or "?".
+.      aaaa    Make the line named .aaaa the current line.
+NNNN           Make the nnnn'th line the current line.
+" "            (blank line) Same as again.
+ 
+SFBROWSE was downdated from VM/SP by Tom Kern.

@@ -1,0 +1,21 @@
+SET                                                       CMS Transient command 
+                                                                                
++----------+------------------------------------------------------------------+ 
+|          |                                                                  | 
+| SET      | INPUT [a xx|xx yy]                                               | 
+|          |                                                                  | 
++----------+------------------------------------------------------------------+ 
+                                                                                
+INPUT [a xx | xx yy]                                                            
+         translates characters entered from your terminal to hexadecimal code.  
+                                                                                
+         INPUT a xx translates the specified character 'a' to the specified     
+         hexadecimal code xx for characters entered from the terminal.          
+                                                                                
+         INPUT xx yy allows you to reset the hexadecimal code xx to the         
+         specified hexadecimal code yy in your translate table.                 
+                                                                                
+         Note:  If you issue SET INPUT and SET OUTPUT commands for the same     
+         characters, issue the SET OUTPUT command first.                        
+                                                                                
+         INPUT returns all characters to their default translation.             

@@ -1,0 +1,137 @@
+FULLSCREEN                                        REXX Function Package Routine
+ 
+This HELP file provides general information on the REXX full-screen I/O
+functions. They are part of a public-domain REXX external function package
+written in 1987-1989 by Tom Wilson, Tim Hunter, and Jim Weathers of the SAS
+Institute Inc., and Alex Brodsky of Rohm & Haas.
+ 
+In addition to this general information, you can get specific information on
+any of the REXX full-screen functions by name. For example, to get information
+on the FSVARS subroutine, enter---> HELP REXXEXT FSVARS
+ 
+The  objective  of the  REXX  full-screen  function  package  is to  provide  a
+full-screen interface usable  by REXX programs without depending  on a separate
+product to  perform I/O operations.  By establishing an  easy-to-use interface,
+REXX programs can perform their own dialog management.
+ 
+These external  subroutines are part of  the package (and as  noted above, each
+has its own HELP file):
+ 
++----------+------------------------------------------------------------------+
+| function | description                                                      |
++----------+------------------------------------------------------------------+
+| FSCLEAR  | clear the screen                                                 |
++----------+------------------------------------------------------------------+
+| FSVARS   | set  up and  open  the screen  for  full-screen operations,  and |
+|          | create a  series of REXX  variables to be used  in communicating |
+|          | with the full-screen function package                            |
++----------+------------------------------------------------------------------+
+| FSRESET  | indicate that  no current screen  information is to  be retained |
+|          | for the next screen write                                        |
++----------+------------------------------------------------------------------+
+| FSDATA   | create  a  data  field  in the  screen  buffer,  and  optionally |
+|          | provide the name of a  REXX variable to receive information from |
+|          | the field after a read                                           |
++----------+------------------------------------------------------------------+
+| FSCLRFLD | clear or drop an existing field                                  |
++----------+------------------------------------------------------------------+
+| FSCURSOR | set the cursor position                                          |
++----------+------------------------------------------------------------------+
+| FSEWRITE | rewrite the entire screen buffer                                 |
++----------+------------------------------------------------------------------+
+| FSWRITE  | write those parts  of the screen buffer which have  not yet been |
+|          | written                                                          |
++----------+------------------------------------------------------------------+
+| FSPANEL  | retrieve full-screen panel definition                            |
++----------+------------------------------------------------------------------+
+| FSEND    | terminate full screen control                                    |
++----------+------------------------------------------------------------------+
+ 
+All of these functions communicate with  each other through the use of internal
+tables and lists. Among these is a list  of fields on the screen, which is used
+to build  the real screen  buffer. The list  also contains REXX  variable names
+that are to be set when screen data is read.
+ 
+Please  note that  there  is no  explicit  read function.  See  FSEWRITE for  a
+description of screen input.
+ 
+For examples  of the  use of these  functions, see the  BOOGIE EXEC,  the PANEL
+EXEC, and the PANEL MACLIB.
+*** For VMCE, the Panel EXEC and Maclib will be added in a future release ***
+ 
+General Information on 3270 Data Streams
+ 
+This function  package is  intended to  do all  the work  of building  the data
+stream,  while requiring  very little  knowledge  of 3270  architecture by  the
+user. However, a little knowledge is useful.
+ 
+Each field  on a 3270  begins with  an attribute byte.  This byte does  take up
+screen  space, but  does not  ever  contain any  information. When  positioning
+fields on the screen, you should allow for one unused byte between fields.
+ 
+When a 3270  data stream is created,  the address specified for a  field is the
+address  of  the attribute  byte.  This  positioning is  done  for  you by  the
+function package;  you provide the data  address when telling where  a field is
+to start (i.e., attribute byte address + 1).
+ 
+The buffer  addresses for a  3270 are expressed  in terms of  a one-dimensional
+address space.  Again, the function  package does this  for you by  taking your
+row  and  column positions  and  translating  them  to  a buffer  address.  One
+implication of this is  that a field may extend across more  than one line. You
+may or may not  want to do this, but you should remember  that if you specify a
+field  length greater  than  the space  remaining  on a  line,  the field  will
+continue on the next  line. One situation where this is  useful occurs when you
+want a field to  start in column 1; the attribute then goes  in the last column
+on the proceeding line. (Remember, this positioning is done for you.)
+ 
+Fields may not  wrap around from the  end of the screen back  to the beginning.
+This is allowed in the 3270 architecture, but prohibited by FSDATA.
+ 
+It is  not necessary  to cover  all of  the screen  with fields.  This function
+package will ensure that screen areas  not included in fields are protected and
+blank.
+ 
+There are many different devices in the  3270 device class. Each device has its
+own  characteristics in  terms  of number  of  lines and  columns,  as well  as
+extended attribute features. The number of  rows and columns is provided to you
+by FSVARS, and you must keep your data fields inside the known screen size.
+ 
+Other 3270 features,  such as support for extended color  and highlighting, are
+hidden from you.  You may cope with this by  specifying the extended attributes
+you would  want if the  screen supported them;  the function package  will know
+whether to  use or  ignore the attributes  you specify. You  may write  code to
+give  the proper  highlighting  on all  types of  terminals  by specifying  the
+highlight field attribute as well  as extended attributes; if extended features
+are available, the highlight attribute will be ignored by the hardware.
+ 
+For  a  color device  which  does  not  support extended  features,  four-color
+support is  automatically given, based  on highlighting and  protection values.
+The colors used are:
+     GREEN - Unprotected, unhighlighted.
+     RED   - Unprotected, highlighted.
+     BLUE  - Protected, unhighlighted.
+     WHITE - Protected, highlighted.
+ 
+REXX Full Screen I/O Return Codes
+     0 - normal completion
+     1 - insufficient storage*
+     2 - terminal is not supported for full-screen I/O
+     3 - invalid parameter list (from REXX call)
+     4 - invalid parameter list (from NUCEXT call)*
+     5 - REXX variable name is more than 32 characters
+     6 - screen address is invalid
+     7 - invalid attribute value
+     8 - field is too large for the screen
+     9 - field extends past the end of the screen
+    10 - output data stream does not fit in buffer
+    11 - data is larger than field size
+    12 - named field does not exist
+    13 - modified field could not be found on the field list
+    14 - a function was called when the package was not active
+    15 - the attention key hit was not recognized
+    16 - input cursor position is invalid
+    17 - unable to find panel definition file
+    18 - error reading panel definition
+    19 - panel definition file format incorrect
+    20 - error in panel definition
+    21 - error initializing maclib

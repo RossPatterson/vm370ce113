@@ -1,0 +1,311 @@
+1                                               EXTERNAL SYMBOL DICTIONARY                                      PAGE    1
+-SYMBOL   TYPE  ID   ADDR  LENGTH LDID                                                            ASM 0201 14.02 08/29/02
+0MWCSRTCH  SD  0001 000000 00016C                                                                                        
+ MWCSRTC1  LD       000138        0001                                                                                   
+1         MWCSRTCH - SORTF LIST MERGING ROUTINE  VER 2, LEVEL 1                                                 PAGE    2
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0000000                                2 MWCSRTCH CSECT                                                          MWC00020
+                                       3 * THIS SUBROUTINE MERGES A LIST OF LISTS INTO A SINGLE LIST             MWC00030
+                                       4 * IT SAVES AND RESTORES REGISTERS IN THE USUAL FASHION                  MWC00040
+                             00000     5          USING MWCSRTCH,R15                                             MWC00050
+ 000000 902A D018      00018           6          STM   R2,R10,24(R13)                                           MWC00060
+ 000004 18AF                           7          LR    R10,R15                                                  MWC00070
+                                       8          DROP  R15                                                      MWC00080
+                             00000     9          USING MWCSRTCH,R10                                             MWC00090
+                             00000    10          USING PARMLIST,R1       POINT TO PARMLIST                      MWC00100
+                             00000    11          USING TBL1,R5                                                  MWC00110
+ 000006 5860 5008      00008          12          L     R6,NXT1        PICK UP POINTER TO FOLLOWING TABLE        MWC00120
+                             00000    13          USING TBL2,R6                                                  MWC00130
+ 00000A 5830 5000      00000          14 LOOP5    L     R3,BOT1        PICK UP ADDRESSES OF                      MWC00140
+ 00000E 5840 6000      00000          15          L     R4,BOT2        FIRST ELEMENT ON EACH LIST                MWC00150
+ 000012 D500 3004 4004 00004 00004    16 COMPARE6 CLC   4(*-*,R3),4(R4)     SKIP FIRST WORD - ADDR OF HIGHER     MWC00160
+ 000018 4720 A084      00084          17          BH    CHGPTR                                                   MWC00170
+ 00001C 47F0 A02A      0002A          18          B     FIRSTLO                                                  MWC00180
+ 000020 D500 3004 4004 00004 00004    19 COMPARE5 CLC   4(*-*,R3),4(R4)     ...                                  MWC00190
+ 000026 4720 A08C      0008C          20          BH    FIRSTHI        BECAUSE IT IS                             MWC00200
+ 00002A                               21 FIRSTLO  DS    0H                                                       MWC00210
+                                      22 ********************************************************************    MWC00220
+                                      23 *  THE FOLLOWING 10 LINES MAY BE SOMEWHAT CONFUSING.   THIS IS     *    MWC00230
+                                      24 *  THE INNERMOST LOOP OF THE MERGE PROCESS.   IN ORDER TO GET      *    MWC00240
+                                      25 *  MAX SPEED, WE DO THE TEST TWICE, ONCE FAST USING CL TO TEST     *    MWC00250
+                                      26 *  JUST FIRST 4 BYTES, THEN AGAIN (IF FIRST TIME FAILS, I.E.,      *    MWC00260
+                                      27 *  RESULT IS 'EQUAL') USING CLC ON THE REMAINDER OF THE FIELD      *    MWC00270
+                                      28 *  WHICH GIVES THE CORRECT RESULT                                  *    MWC00280
+ 00002A 5894 0004      00004          29          L     R9,4(R4)        PICK UP FIRST FOUR BYTES OF SECOND  *    MWC00290
+ 00002E 1873                          30 LOOP1    LR    R7,R3          WE MAY WANT IT LATER                 *    MWC00300
+ 000030 5833 0000      00000          31          L     R3,0(R3)       NEXT HIGHER ELEMENT                  *    MWC00310
+ 000034 1233                          32          LTR   R3,R3          IS THERE A HIGHER ELEMENT?           *    MWC00320
+ 000036 4780 A0EE      000EE          33          BZ    ENDL1                                               *    MWC00330
+ 00003A 5593 0004      00004          34          CL    R9,4(R3)          QUICK AND DIRTY TEST              *    MWC00340
+ 00003E 4720 A02E      0002E          35          BH    LOOP1                                               *    MWC00350
+ 000042 4740 A050      00050          36          BL    HIGH1                                               *    MWC00360
+                                      37 *  IF WE GET HERE, TEST FAILED, MUST USE CLC                       *    MWC00370
+ 000046 D500 3008 4008 00008 00008    38 COMPARE8 CLC   8(*-*,R3),8(R4)     COMPARE AGAIN                   *    MWC00380
+ 00004C 4740 A02E      0002E          39          BL    LOOP1          AND TRY AGAIN                        *    MWC00390
+                                      40 ********************************************************************    MWC00400
+ 000050 5893 0004      00004          41 HIGH1    L     R9,4(R3)       PICK UP 4 BYTES OF FIRST                  MWC00410
+ 000054 5047 0000      00000          42 LOOP3    ST    R4,0(R7)       PUT THIS ELEMENT                          MWC00420
+ 000058 5824 0000      00000          43          L     R2,0(R4)                           NEED THIS BELOW       MWC00430
+ 00005C 5034 0000      00000          44          ST    R3,0(R4)       INTO THE CHAIN                            MWC00440
+ 000060 1242                          45          LTR   R4,R2          GET IT BACK AND SEE IF THERE IS ONE       MWC00450
+ 000062 4780 A0FA      000FA          46          BZ    ENDL                                                     MWC00460
+ 000066 5594 0004      00004          47          CL    R9,4(R4)       QUICK AGAIN - FIRST 4 BYTES OF FIELD      MWC00470
+ 00006A 5877 0000      00000          48          L     R7,0(R7)       MOVE TRAILING POINTER UP                  MWC00480
+ 00006E 4720 A054      00054          49          BH    LOOP3                                                    MWC00490
+ 000072 4740 A02A      0002A          50          BL    FIRSTLO                                                  MWC00500
+ 000076 D500 3008 4008 00008 00008    51 COMPAR10 CLC   8(*-*,R3),8(R4)     CAN WE INSERT ANOTHER ELEM?          MWC00510
+ 00007C 4720 A054      00054          52          BH    LOOP3                                                    MWC00520
+ 000080 47F0 A02A      0002A          53          B     FIRSTLO             DONE INSERTING FROM LIST2            MWC00530
+ 000084 5040 5000      00000          54 CHGPTR   ST    R4,BOT1        FIX POINTER TO LOWEST ELEM ON LIST        MWC00540
+ 000088 5030 6000      00000          55          ST    R3,BOT2     REVERSE...                            MW1.18 MWC00550
+ 00008C                               56 FIRSTHI  DS    0H                                                       MWC00560
+1         MWCSRTCH - SORTF LIST MERGING ROUTINE  VER 2, LEVEL 1                                                 PAGE    3
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0                                     57 ********************************************************************    MWC00570
+                                      58 *  SEE THE COMMENT ABOVE                                           *    MWC00580
+ 00008C 5893 0004      00004          59          L     R9,4(R3)       GET FIRST FOUR BYTES OF FIRST        *    MWC00590
+ 000090 1884                          60 LOOP2    LR    R8,R4          WILL NEED IT WHEN SLOT IS FOUND      *    MWC00600
+ 000092 5844 0000      00000          61          L     R4,0(R4)       NEXT HIGHER RECORD                   *    MWC00610
+ 000096 1244                          62          LTR   R4,R4          IS THERE ONE?                        *    MWC00620
+ 000098 4780 A0F6      000F6          63          BZ    ENDL2          NO                                   *    MWC00630
+ 00009C 5594 0004      00004          64          CL    R9,4(R4)      COMPARE FIRST FOUR BYTES              *    MWC00640
+ 0000A0 4720 A090      00090          65          BH    LOOP2                                               *    MWC00650
+ 0000A4 4740 A0B2      000B2          66          BL    HIGH2                                               *    MWC00660
+                                      67 *  IF WE GET HERE, TEST FAILED - USE CLC INSTEAD                   *    MWC00670
+ 0000A8 D500 3008 4008 00008 00008    68 COMPARE7 CLC   8(*-*,R3),8(R4)     COMPARE AGAIN                *       MWC00680
+ 0000AE 4720 A090      00090          69          BH    LOOP2                                                    MWC00690
+                                      70 ********************************************************************    MWC00700
+ 0000B2 5894 0004      00004          71 HIGH2    L     R9,4(R4)       PICK UP FIRST 4 BYTES                     MWC00710
+ 0000B6 5038 0000      00000          72 LOOP4    ST    R3,0(R8)       PUT THIS ELEMENT                          MWC00720
+ 0000BA 5823 0000      00000          73          L     R2,0(R3)                           NEED THIS BELOW       MWC00730
+ 0000BE 5043 0000      00000          74          ST    R4,0(R3)       INTO THE CHAIN                            MWC00740
+ 0000C2 1232                          75          LTR   R3,R2          GET IT BACK AND SEE IF THERE IS ONE       MWC00750
+ 0000C4 4780 A0FA      000FA          76          BZ    ENDL                                                     MWC00760
+ 0000C8 5593 0004      00004          77          CL    R9,4(R3)       QUICK TEST                                MWC00770
+ 0000CC 5888 0000      00000          78          L     R8,0(R8)       MOVE TRAILING POINTER UP                  MWC00780
+ 0000D0 4720 A0B6      000B6          79          BH    LOOP4                                                    MWC00790
+ 0000D4 4740 A08C      0008C          80          BL    FIRSTHI                                                  MWC00800
+ 0000D8 D500 3008 4008 00008 00008    81 COMPARE9 CLC   8(*-*,R3),8(R4)     CAN WE GET ANOTHER ELEM IN?          MWC00810
+ 0000DE 4740 A0B6      000B6          82          BL    LOOP4                                                    MWC00820
+ 0000E2 47F0 A08C      0008C          83          B     FIRSTHI             NOPE-DONE INSERTING FROM LIST1       MWC00830
+ 0000E6 5888 0000      00000          84          L     R8,0(R8)       MOVE TRAILING POINTER UP                  MWC00840
+ 0000EA 47F0 A0B2      000B2          85          B     HIGH2          AND GO INSERT ANOTHER ELEMENT             MWC00850
+ 0000EE 5047 0000      00000          86 ENDL1    ST    R4,0(R7)       CHAIN TO NEXT ON 2ND LIST                 MWC00860
+ 0000F2 47F0 A0FA      000FA          87          B     ENDL                                                     MWC00870
+ 0000F6 5038 0000      00000          88 ENDL2    ST    R3,0(R8)       CHAIN TO NEXT ON 1ST LIST                 MWC00880
+ 0000FA                               89 ENDL     DS    0H  HERE WHEN END IS FOUND ON A LIST                     MWC00890
+ 0000FA D703 5008 5008 00008 00008    90          XC    NXT1(4),NXT1   CLEAR POINTER                             MWC00900
+ 000100 5860 6008      00008          91          L     R6,NXT2        PICK UP POINTER TO NEXT REMAINING LIS     MWC00910
+ 000104 1266                          92          LTR   R6,R6          MIGHT BE ZERO                             MWC00920
+ 000106 4780 A11A      0011A          93          BZ    DONECHN        DONE CHAINING                             MWC00930
+ 00010A 5060 5008      00008          94          ST    R6,NXT1        IF NOT, PUT IN PREV LIST PTR              MWC00940
+ 00010E 1856                          95          LR    R5,R6          MAKE IT THE CURRENT LIST                  MWC00950
+ 000110 5860 5008      00008          96          L     R6,NXT1        PICK UP PTR TO NXT TBL                    MWC00960
+ 000114 1266                          97          LTR   R6,R6          WHICH MIGHT BE ZERO                       MWC00970
+ 000116 4770 A00A      0000A          98          BNZ   LOOP5          IF NOT, GO ON WITH THIS CHAIN             MWC00980
+ 00011A                               99 DONECHN  DS    0H                                                       MWC00990
+ 00011A 5850 1000      00000         100          L     R5,FIRSTAB     POINT TO FIRST TABLE AGAIN                MWC01000
+ 00011E 5860 5008      00008         101          L     R6,NXT1        POINTER TO NEXT TABLE                     MWC01010
+ 000122 D703 5008 5008 00008 00008   102          XC    NXT1(4),NXT1   CLEAR POINTER                             MWC01020
+ 000128 1266                         103          LTR   R6,R6          IF SECOND TABLE POINTER NOT ZERO          MWC01030
+ 00012A 4770 A00A      0000A         104          BNZ   LOOP5          THEN MAKE ANOTHER PASS                    MWC01040
+ 00012E 982A D018      00018         105          LM    R2,R10,24(R13)                                           MWC01050
+ 000132 07FE                         106          BR    R14            BACK                                      MWC01060
+ 000138                              107          LTORG                                                          MWC01070
+1         MWCSRTCH - SORTF LIST MERGING ROUTINE  VER 2, LEVEL 1                                                 PAGE    4
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0000138                              109 MWCSRTC1 DS    0H  INITIALIZATION ENTRY POINT                           MWC01090
+                                     110          ENTRY MWCSRTC1                                                 MWC01100
+                             00138   111          USING MWCSRTC1,R15                                             MWC01110
+                             00000   112          USING PARMLIST,R1                                              MWC01120
+ 000138 58FF 0028      00028         113          L     R15,ASTARTCH-MWCSRTC1(R15)                               MWC01130
+                             00000   114          USING MWCSRTCH,R15                                             MWC01140
+ 00013C 5860 1034      00034         115          L     R6,SAVLGTH    PICK UP LENGTH                      MW1.18 MWC01150
+                                     116          DROP  R1                                                MW1.18 MWC01160
+ 000140 4260 F021      00021         117          STC   R6,COMPARE5+1  LENGTH INTO INSTRUCTION                   MWC01170
+ 000144 4260 F013      00013         118          STC   R6,COMPARE6+1  ..                                        MWC01180
+ 000148 5B60 F168      00168         119          S     R6,=F'4'   SHORTER FROM NOW ON                    MW1.18 MWC01190
+ 00014C 1066                         120          LPR   R6,R6     NO NEGITIVE LENGTHS                     MW1.18 MWC01200
+ 00014E 4260 F0A9      000A9         121          STC   R6,COMPARE7+1     STUFF IN PROPER LENGTH CODE            MWC01210
+ 000152 4260 F047      00047         122          STC   R6,COMPARE8+1                                            MWC01220
+ 000156 4260 F0D9      000D9         123          STC   R6,COMPARE9+1                                            MWC01230
+ 00015A 4260 F077      00077         124          STC   R6,COMPAR10+1                                            MWC01240
+ 00015E 07FE                         125          BR    R14    THATS ALL FOLKS...                         MW1.18 MWC01250
+ 000160 00000000                     126 ASTARTCH DC    A(MWCSRTCH)                                              MWC01260
+ 000168                              127          LTORG                                                          MWC01270
+ 000168 00000004                     128                =F'4'                                                            
+                                                                                                                         
+                                     130 * PARMLIST FOR SUBROUTINES MWCSRTIN, DMSSRCH                            MWC01290
+                                     131 * AND MWCSRTOT                                                          MWC01300
+ 000000                              132 PARMLIST DSECT                                                          MWC01310
+ 000000                              133 FIRSTAB  DS    F                                                        MWC01320
+ 000004                              134 COMPLGTH DS    F                                                        MWC01330
+ 000008                              135 ARWLIST2 DS    F                                                        MWC01340
+ 00000C                              136 GENBUF   DS    F                                                        MWC01350
+ 000010                              137 AFREEST  DS    F                                                        MWC01360
+ 000014                              138 DBUF     DS    F                                                        MWC01370
+ 000018                              139 INPTLREC DS    F                                                        MWC01380
+ 00001C                              140 INPTBLK  DS    F                                                        MWC01390
+ 000020                              141 OUTAREA  DS    F                                                        MWC01400
+ 000024                              142 DATABF   DS    F                                                        MWC01410
+ 000028                              143 OUTPTBLK DS    F                                                        MWC01420
+ 00002C                              144 ADEVNME  DS    F                                                        MWC01430
+ 000030                              145 APLSTS   DS    F                                                        MWC01440
+ 000034                              146 SAVLGTH  DS    F                                                        MWC01450
+ 000038                              147 AUGLGTH  DS    F                                                        MWC01460
+ 00003C                              148 CWREC    DS    F                                                        MWC01470
+ 000040                              149 RCNT     DS    F                                                 MW1.18 MWC01480
+ 000044                              150 WCNT     DS    F                                                 MW1.18 MWC01490
+ 000048                              151 TPINADB  DS    H                                                        MWC01500
+ 00004A                              152 TPOUTADB DS    H                                                        MWC01510
+ 00004C                              153 RDRADB   DS    2X                                                       MWC01520
+ 00004E                              154 PUNADB   DS    2X                                                       MWC01530
+ 000050                              155 FLGS1    DS    X                                                        MWC01540
+ 000051                              156 FLGS2    DS    X                                                        MWC01550
+                                                                                                                         
+                                     158 * BITS DEFINED IN FLGS1                                                 MWC01570
+                             00080   159 BUFFULL  EQU   X'80'                                                    MWC01580
+                             00040   160 USEHIGH  EQU   X'40'                                                    MWC01590
+                             00020   161 EOF      EQU   X'20'                                                    MWC01600
+                             00008   162 E15DONE  EQU   X'08'                                                    MWC01610
+                             00004   163 ADDREC   EQU   X'04'                                                    MWC01620
+1         MWCSRTCH - SORTF LIST MERGING ROUTINE  VER 2, LEVEL 1                                                 PAGE    5
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0                            00002   164 INFILE   EQU   X'02'                                                    MWC01630
+                             00001   165 OUTFILE  EQU   X'01'                                                    MWC01640
+                                                                                                                         
+ 000000                              167 TBL1     DSECT                                                          MWC01660
+ 000000                              168 BOT1     DS    F                                                        MWC01670
+ 000004                              169 TOP1     DS    F                                                        MWC01680
+ 000008                              170 NXT1     DS    F                                                        MWC01690
+                                                                                                                         
+ 000000                              172 TBL2     DSECT                                                          MWC01710
+ 000000                              173 BOT2     DS    F                                                        MWC01720
+ 000004                              174 TOP2     DS    F                                                        MWC01730
+ 000008                              175 NXT2     DS    F                                                        MWC01740
+1         MWCSRTCH - SORTF LIST MERGING ROUTINE  VER 2, LEVEL 1                                                 PAGE    6
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0                                    177          REGEQU                                                         MWC01760
+                                     178+         PUSH  PRINT                                                    00002200
+                                     179+*                                                                       00003000
+                                     180+***      SYMBOLIC REGISTER EQUATES                                      00004000
+                                     181+*                                                                       00005000
+0                                                                                                                        
+                                     183+* GENERAL PURPOSE REGISTERS                                             00007000
+                                                                                                                         
+                             00000   185+R0       EQU   0                                                        00009000
+                             00001   186+R1       EQU   1                                                        00010000
+                             00002   187+R2       EQU   2                                                        00011000
+                             00003   188+R3       EQU   3                                                        00012000
+                             00004   189+R4       EQU   4                                                        00013000
+                             00005   190+R5       EQU   5                                                        00014000
+                             00006   191+R6       EQU   6                                                        00015000
+                             00007   192+R7       EQU   7                                                        00016000
+                             00008   193+R8       EQU   8                                                        00017000
+                             00009   194+R9       EQU   9                                                        00018000
+                             0000A   195+R10      EQU   10                                                       00019000
+                             0000B   196+R11      EQU   11                                                       00020000
+                             0000C   197+R12      EQU   12                                                       00021000
+                             0000D   198+R13      EQU   13                                                       00022000
+                             0000E   199+R14      EQU   14                                                       00023000
+                             0000F   200+R15      EQU   15                                                       00024000
+                                                                                                                         
+                                     202+* FLOATING POINT REGISTERS                                              00026000
+                                                                                                                         
+                             00000   204+F0       EQU   0                                                        00028000
+                             00002   205+F2       EQU   2                                                        00029000
+                             00004   206+F4       EQU   4                                                        00030000
+                             00006   207+F6       EQU   6                                                        00031000
+                                                                                                                         
+                                     209+* EXTENDED CONTROL REGISTERS                                            00033000
+                                                                                                                         
+                             00000   211+C0       EQU   0                                                        00035000
+                             00001   212+C1       EQU   1                                                        00036000
+                             00002   213+C2       EQU   2                                                        00037000
+                             00003   214+C3       EQU   3                                                        00038000
+                             00004   215+C4       EQU   4                                                        00039000
+                             00005   216+C5       EQU   5                                                        00040000
+                             00006   217+C6       EQU   6                                                        00041000
+                             00007   218+C7       EQU   7                                                        00042000
+                             00008   219+C8       EQU   8                                                        00043000
+                             00009   220+C9       EQU   9                                                        00044000
+                             0000A   221+C10      EQU   10                                                       00045000
+                             0000B   222+C11      EQU   11                                                       00046000
+                             0000C   223+C12      EQU   12                                                       00047000
+                             0000D   224+C13      EQU   13                                                       00048000
+                             0000E   225+C14      EQU   14                                                       00049000
+                             0000F   226+C15      EQU   15                                                       00050000
+1         MWCSRTCH - SORTF LIST MERGING ROUTINE  VER 2, LEVEL 1                                                 PAGE    7
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0                                    228+         POP   PRINT                                                    00051100
+                                     229          END                                                            MWC01770
+1                                                  RELOCATION DICTIONARY                                        PAGE    8
+-POS.ID   REL.ID   FLAGS   ADDRESS                                                                ASM 0201 14.02 08/29/02
+0 0001     0001      0C     000160                                                                                       
+                                                                                                                         
+1                                                  CROSS-REFERENCE                                              PAGE    9
+-SYMBOL    LEN   VALUE   DEFN    REFERENCES                                                       ASM 0201 14.02 08/29/02
+0ASTARTCH 00004 00000160 00126  00113                                                                                    
+ BOT1     00004 00000000 00168  00014 00054                                                                              
+ BOT2     00004 00000000 00173  00015 00055                                                                              
+ CHGPTR   00004 00000084 00054  00017                                                                                    
+ COMPARE5 00006 00000020 00019  00117                                                                                    
+ COMPARE6 00006 00000012 00016  00118                                                                                    
+ COMPARE7 00006 000000A8 00068  00121                                                                                    
+ COMPARE8 00006 00000046 00038  00122                                                                                    
+ COMPARE9 00006 000000D8 00081  00123                                                                                    
+ COMPAR10 00006 00000076 00051  00124                                                                                    
+ DONECHN  00002 0000011A 00099  00093                                                                                    
+ ENDL     00002 000000FA 00089  00046 00076 00087                                                                        
+ ENDL1    00004 000000EE 00086  00033                                                                                    
+ ENDL2    00004 000000F6 00088  00063                                                                                    
+ FIRSTAB  00004 00000000 00133  00100                                                                                    
+ FIRSTHI  00002 0000008C 00056  00020 00080 00083                                                                        
+ FIRSTLO  00002 0000002A 00021  00018 00050 00053                                                                        
+ HIGH1    00004 00000050 00041  00036                                                                                    
+ HIGH2    00004 000000B2 00071  00066 00085                                                                              
+ LOOP1    00002 0000002E 00030  00035 00039                                                                              
+ LOOP2    00002 00000090 00060  00065 00069                                                                              
+ LOOP3    00004 00000054 00042  00049 00052                                                                              
+ LOOP4    00004 000000B6 00072  00079 00082                                                                              
+ LOOP5    00004 0000000A 00014  00098 00104                                                                              
+ MWCSRTCH 00001 00000000 00002  00005 00009 00114 00126                                                                  
+ MWCSRTC1 00002 00000138 00109  00110 00111 00113                                                                        
+ NXT1     00004 00000008 00170  00012 00090 00090 00094 00096 00101 00102 00102                                          
+ NXT2     00004 00000008 00175  00091                                                                                    
+ PARMLIST 00001 00000000 00132  00010 00112                                                                              
+ R1       00001 00000001 00186  00010 00112 00116                                                                        
+ R10      00001 0000000A 00195  00006 00007 00009 00105                                                                  
+ R13      00001 0000000D 00198  00006 00105                                                                              
+ R14      00001 0000000E 00199  00106 00125                                                                              
+ R15      00001 0000000F 00200  00005 00007 00008 00111 00113 00113 00114                                                
+ R2       00001 00000002 00187  00006 00043 00045 00073 00075 00105                                                      
+ R3       00001 00000003 00188  00014 00016 00019 00030 00031 00031 00032 00032 00034 00038 00041 00044 00051 00055 00059
+                                00068 00072 00073 00074 00075 00077 00081 00088                                          
+ R4       00001 00000004 00189  00015 00016 00019 00029 00038 00042 00043 00044 00045 00047 00051 00054 00060 00061 00061
+                                00062 00062 00064 00068 00071 00074 00081 00086                                          
+ R5       00001 00000005 00190  00011 00095 00100                                                                        
+ R6       00001 00000006 00191  00012 00013 00091 00092 00092 00094 00095 00096 00097 00097 00101 00103 00103 00115 00117
+                                00118 00119 00120 00120 00121 00122 00123 00124                                          
+ R7       00001 00000007 00192  00030 00042 00048 00048 00086                                                            
+ R8       00001 00000008 00193  00060 00072 00078 00078 00084 00084 00088                                                
+ R9       00001 00000009 00194  00029 00034 00041 00047 00059 00064 00071 00077                                          
+ SAVLGTH  00004 00000034 00146  00115                                                                                    
+ TBL1     00001 00000000 00167  00011                                                                                    
+ TBL2     00001 00000000 00172  00013                                                                                    
+1                                                  LITERAL CROSS-REFERENCE                                      PAGE   10
+-SYMBOL    LEN   VALUE   DEFN    REFERENCES                                                       ASM 0201 14.02 08/29/02
+0=F'4'    00004 00000168 00128  00119                                                                                    
+1                                                  ASSEMBLER DIAGNOSTICS AND STATISTICS                         PAGE   11
+-                                                                                                 ASM 0201 14.02 08/29/02
+0NO STATEMENTS FLAGGED IN THIS ASSEMBLY                                                                                  
+ HIGHEST SEVERITY WAS    0                                                                                               
+ OPTIONS FOR THIS ASSEMBLY                                                                                               
+   ALIGN, ALOGIC, BUFSIZE(STD), NODECK, ESD, FLAG(0), LINECOUNT(55), LIST, NOMCALL, YFLAG, WORKSIZE(2097152)             
+   NOMLOGIC, NUMBER, OBJECT, NORENT, RLD, STMT, NOLIBMAC, TERMINAL, NOTEST, XREF(SHORT)                                  
+   SYSPARM()                                                                                                             
+ WORK FILE BUFFER SIZE/NUMBER = 7294/ 1                                                                                  
+ TOTAL RECORDS READ FROM SYSTEM INPUT        177                                                                         
+ TOTAL RECORDS READ FROM SYSTEM LIBRARY       57                                                                         
+ TOTAL RECORDS PUNCHED                        11                                                                         
+ TOTAL RECORDS PRINTED                       311                                                                         

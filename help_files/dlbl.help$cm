@@ -1,0 +1,645 @@
+DLBL                                                      CMS Transient command
+                                                                               
+   Use the DLBL command:                                                       
+                                                                               
+   *  In CMS/DOS, to  define DOS and CMS sequential disk  files for program    
+      input/output, and to identify DOS files  and libraries; and to define    
+      and  identify  VSAM  catalogs,  clusters, and  data  spaces,  and  to    
+      identify VSAM, DOS, or CMS files  used for VSAM program input/output,    
+      and Access Method Services functions.                                    
+                                                                               
+   *  In CMS,  to define  and identify  VSAM catalogs,  clusters, and  data    
+      spaces; to identify VSAM files used for  program input/output; and to    
+      identify input/output files for AMSERV.                                  
+                                                                               
+   The format of the DLBL command is                                           
++----------+------------------------------------------------------------------+
+| DLBL     | [ddname mode|DUMMY [CMS fn ft|CMS FILE ddname]                   |
+|          |    [(optionA optionB[)]]                                         |
+|          |                                                                  |
+|          | [ddname mode|DUMMY [DSN qual1 [qual2..qualn]|DSN ?]              |
+|          |    [(optionA optionB optionC[)]]                                 |
+|          |                                                                  |
+|          | [ddname|* CLEAR]                                                 |
+|          |                                                                  |
+|          | optionA:                                                         |
+|          |    SYSxxx                                                        |
+|          |                                                                  |
+|          | optionB:                                                         |
+|          |    PERM   CHANGE|NOCHANGE                                        |
+|          |                                                                  |
+|          | optionC:                                                         |
+|          |    VSAM   EXTENT|MULT   CAT catdd|BUFSP nnnnnn                   |
++----------+------------------------------------------------------------------+
+   Note: The operands and options of  the DLBL command are described below.    
+   Usage notes are provided for general usage, followed by additional notes    
+   for CMS/DOS users, and then additional notes for OS VSAM users.             
+                                                                               
+   where:                                                                      
+                                                                               
+   ddname    specifies a 1- to 7-character  program ddname (OS) or filename    
+             (DOS), or  dname (as  specified in  the FILE  parameter of  an    
+             Access Method  Services control statement).   An  asterisk (*)    
+             entered  with  the  CLEAR  operand  indicates  that  all  DLBL    
+             definitions,  except those  that  are  entered with  the  PERM    
+             option, are to be cleared.                                        
+                                                                               
+   mode      specifies  a  valid  CMS  disk  mode  letter  and  optionally,    
+             filemode number.  A  letter must be specified; if  a number is    
+             not specified,  it defaults to 1.   The disk must  be accessed    
+             when the DLBL command is issued.                                  
+                                                                               
+   DUMMY     specifies  that  no real  I/O  is  to  be performed.   A  read    
+             operation  results in  an end-of-file  condition  and a  write    
+             operation results in  a successful return code.   DUMMY should    
+             not be used for as VSAM data sets (see Usage Note 3).             
+                                                                               
+   CLEAR     removes  any existing  definitions for  the specified  ddname.    
+             Clearing  a ddname  before  defining it  ensures  that a  file    
+             definition  does not  exist and  that  any options  previously    
+             defined with that ddname no longer have any effect.               
+                                                                               
+   CMS fn ft indicates that this is a CMS file, and the file identifier (fn    
+             ft) that follows is a CMS filename and filetype.                  
+                                                                               
+             FILE ddname is the default CMS file identifier associated with    
+             all non-CMS data sets. (See Usage Note 3 for CMS/DOS users.)      
+                                                                               
+   DSN       indicates that this is a non-CMS file.                            
+                                                                               
+   ?         indicates  that you  are  going to  enter  the  data set  name    
+             interactively.  When prompted, you enter  the data set name or    
+             fileid in its exact form,  including embedded blanks, hyphens,    
+             or periods.                                                       
+                                                                               
+   qual1 [qual2...qualn]                                                       
+             is an OS  data set name or  DOS fi1e-id. Only data  sets named    
+             according to standard OS conventions  may be entered this way;    
+             you must omit the periods between qualifiers.  (See Usage Note    
+             2.)                                                               
+                                                                               
+   Options:                                                                    
+                                                                               
+      SYSxxx    (CMS/DOS only.) indicates the  system or programmer logical    
+                unit that  is associated  with the disk  on which  the disk    
+                file resides.  The  logical unit must have  been previously    
+                assigned with  the ASSGN command.  If a DLBL  definition is    
+                already in effect  for the specified ddname,  SYSxxx may be    
+                omitted; otherwise, it is required.                            
+                                                                               
+      PERM      indicates that  this DLBL  definition can  be cleared  only    
+                with an  explicit CLEAR  request.  It  will not  be cleared    
+                when the DLBL * CLEAR command line is entered.                 
+                                                                               
+                All DLBL definitions, including those entered with the PERM    
+                option, are  cleared as a result  of a program abend  or HX    
+                (halt execution) Immediate command.                            
+                                                                               
+      CHANGE    indicates that any existing DLBL for  this ddname is not be    
+                be  canceled,  but  that  conflicting  options  are  to  be    
+                overridden and new options merged i nto the old definition.    
+                Both the ddname and the file identifier must be the same in    
+                order for the definitions to be merged.                        
+                                                                               
+      NOCHANGE  does  not  alter  any  existing  DLBL  definition  for  the    
+                specified  ddname,   but  creates  a  definition   if  none    
+                existed.                                                       
+                                                                               
+      VSAM      indicates that  the file  is a VSAM  data set.  This option    
+                must be  specified for  VSAM functions  unless the  EXTENT,    
+                MULT, CAT,  or BUFSP  options are  entered, or  the ddnames    
+                IJSYSCT or IJSYSUC are used.                                   
+                                                                               
+      EXTENT    indicates that you are going  to use Access Method Services    
+                to define a VSAM catalog, data space, or unique cluster and    
+                you want to enter extent information.                          
+                                                                               
+      MULT      indicates  that you  are  going  to reference  an  existing    
+                multivolume  data set  and  you want  to  enter the  volume    
+                specifications.                                                
+                                                                               
+      CAT catdd identifies the  VSAM catalog  (defined by  a previous  DLBL    
+                definition) which contains the entry for this data set. You    
+                must use  the CAT  option when  the VSAM  data set  you are    
+                creating or identifying is not cataloged in the current job    
+                catalog.  catdd  is the ddname  in the DLBL  definition for    
+                the catalog.                                                   
+                                                                               
+      BUFSP nnnnnn                                                             
+                specifes the  number of bytes (in  decimal) to be  used for    
+                I/O  buffers   by  VSAM  data  management   during  program    
+                execution, overriding  the BUFSP value  in the ACB  for the    
+                file.  The  maximum value  for nnnnnn  is 999999;  embedded    
+                commas are not permitted.                                      
+ 
+Usage Notes:                                                                   
+                                                                               
+   1.  To display  all of  the current  DLBL definitions,  enter the  DLBL     
+       command with no operands:                                               
+                                                                               
+            dlbl                                                               
+                                                                               
+   2.  To enter an as or DOS file identification on the DLBL command line,     
+       it  must  consist of  1-  to  8-character gualifiers  separated  by     
+       periods, with a maximum length of 44 characters, including periods.     
+       For example,  the file TEST.INPUT.SOURCE.D  could be  identified as     
+       follows:                                                                
+                                                                               
+            dlbl dd1 c dsn test input source d (options...                     
+                                                                               
+       Or, it may be entered interactively, as follows:                        
+                                                                               
+            dlbl dd1 c dsn ? (options                                          
+            DMSDLB220R ENTER DATA SET NAME:                                    
+            test.input.source.d                                                
+                                                                               
+       Note that when the data set name is entered interactively, the data     
+       set name  must be entered  in its exact  form; when entered  on the     
+       DLBL command line, the periods must be omitted.                         
+                                                                               
+       You  must use  the interactive  form to  enter a  DOS file-id  that     
+       contains embe dded blanks or hyphens.                                   
+                                                                               
+   3.  In DOS/VS, a VSAM data set that has been defined as DUMMY is opened     
+       with an error code of X'11'.  CMS supports the DUMMY operand of the     
+       DLBL command in the same manner.  OS users should not use the DUMMY     
+       operand in CMS, since a dummy data set does not return, on open, an     
+       end-of-file indication.                                                 
+                                                                               
+                                                                               
+Additional Notes for CMS/DOS Users:                                            
+                                                                               
+   1.  Each DLBL definition must be associated with a system or programmer     
+       logical unit  assignment, previously  made with  an ASSGN  command.     
+       Specify the  SYSxxx option on the  first, or only,  DLBL definition     
+       for a particular  ddname.  Many DLBL definitions  may be associated     
+       with the same logical unit. For example,                                
+                                                                               
+            assgn sys100 b                                                     
+            dlbl dd1 b cms test file1 (sys100                                  
+            dlbl dd2 b cms test file2 (sys100                                  
+            dlbl dd1 cms test file3                                            
+                                                                               
+       is a valid command sequence.                                            
+                                                                               
+   2.  The following  special ddnames must be  used to define  DOS private     
+       libraries, and must be associated with the indicated logical units:     
+                                                                               
+                      Logical                                                  
+            ddname    Unit     Library                                         
+            -------   -------  -------                                         
+            IJSYSSL   SYSSLB   Source statement                                
+            IJSYSRL   SYSRLB   Relocatable                                     
+            IJSYSCL   SYSCLB   Core image                                      
+                                                                               
+       These libraries  must be identified  in order to  perform librarian     
+       functions (with  the SSERV,  ESERV, DSERV,  or RSERV  commands) for     
+       private libraries; or to link-edit or  fetch modules or phases from     
+       private relocatable or  core image libraries (with  the DOSLKED and     
+       FETCH commands).                                                        
+                                                                               
+   3.  Each  DOS file  has a  CMS file  identifier associated  with it  by     
+       default; the filename is always FILE and the filetype is always the     
+       same as the ddname.   For example, if you enter a  DLBL command for     
+       an DOS file MOD.TEST.STREAM as follows                                  
+                                                                               
+            dlbl test c dsn mod test stream                                    
+                                                                               
+       then you can  refer to this OS data  set as FILE TEST  when you use     
+       the STATE command:                                                      
+                                                                               
+            state file test                                                    
+                                                                               
+       When you enter a DLBL command specifying only a ddname and mode, as     
+       follows:                                                                
+                                                                               
+            dlbl junk a                                                        
+                                                                               
+       CMS assigns a file identifier of FILE JUNK A1 to the ddname JUNK.       
+                                                                               
+   4.  The FILEDEF command performs a function similar to that of the DLBL     
+       command; you need to use the FILEDEF command in CMS/DOS only:           
+                                                                               
+       *  When you  want to  override a  default ddname  for an  assembler     
+          input or output file.                                                
+                                                                               
+       *  When you want to use the MOVEFILE command to process a file.         
+                                                                               
+   5.  If you use the DUMMY operand, you must have issued an ASSGN command     
+       specifying a  device type of  IGN, or  ignore, for the  SYSxxx unit     
+       specified in the DLBL command, for example,                             
+                                                                               
+            assgn sys003 ign                                                   
+            dlbl test dummy (sys003                                            
+                                                                               
+   SPECIFYING VSAM EXTENT INFORMATION: You  must specify extent information    
+   when you use the Access Method Services control statements DEFINE SPACE,    
+   DEFINE MASTERCATALOG,  DEFINE USERCATALOG,  DEFINE CLUSTER  (UNIQUE); or    
+   when you use the IMPORT or IMPORTRA functions for a unique file.            
+                                                                               
+      When  you enter  the  EXTENT  option of  the  DLBL  command, you  are    
+   prompted to  enter the disk  extents for  the specified file.   You must    
+   enter extent information in accordance with the following rules:            
+                                                                               
+    * You must specify  the starting track number and number  of tracks for    
+      each extent, as follows:                                                 
+                                                                               
+             19 38                                                             
+                                                                               
+      This extent allocates 38 tracks, beginning  with the 19th track, on a    
+      3330 device.                                                             
+                                                                               
+    * All extents must begin and end  on cylinder boundaries, regardless of    
+      whether  the AMSERV  file  contains extent  information  in terms  of    
+      cylinders, tracks, or records.                                           
+                                                                               
+    * Multiple extents for  the same volume must be  entered in numerically    
+      ascending order, for example                                             
+                                                                               
+           20 400, 600 80                                                      
+                                                                               
+      These extents are valid for a 2314 device.                               
+                                                                               
+    * Multiple extent entries may be entered on a single line, separated by    
+      commas (as above), or on different lines. Commas at the end of a line    
+      are ignored.                                                             
+                                                                               
+    * The maximum track value for starting or ending track is 2147483647.      
+                                                                               
+    * When you enter multivolume extents, you  must specify the mode letter    
+      and logical  unit associated  with each  disk that  contains extents;    
+      extents for each disk must be entered consecutively. For example,        
+                                                                               
+           assgn sys001 b                                                      
+           assgn sys002 c                                                      
+           assgn sys003 d                                                      
+           dlbl file1 b (extent sys001                                         
+           DMSDLB331R ENTER EXTENT SPECIFICATIONS:                             
+           100 60, 400 80, 60 40 d sys003                                      
+           200 100 c sys002                                                    
+           400 100 c sys002                                                    
+           (null line)                                                         
+                                                                               
+      specifies extents  on disks  accessed at  modes B,  C, and  D.  These    
+      disks are assigned  to the logical units 5YS001,  SYS002, and SYS003.    
+      Since B is the  mode specified on the DLBL command  line, it does not    
+      need to be respecified along with the extent information.                
+                                                                               
+    * A DASD volume  must be mounted, accessed, and assigned  for each disk    
+      mode referenced in an extent.                                            
+                                                                               
+      When you are  finished entering extent information, you must  enter a    
+   null line  to terminate  the DLBL command  sequence. If  you do  not, an    
+   error may result and  you will have to reenter the  DLBL command. If you    
+   make any  error entering the  extents, you  must reenter all  the extent    
+   information.                                                                
+                                                                               
+      The DLBL  command does not  check the extents to  see if they  are on    
+   cylinder boundaries or that they are  entered in the proper sequence. If    
+   you  do not  enter them  correctly,  the Access  Method Services  DEFINE    
+   function will terminate with an error.                                      
+                                                                               
+      CMS assigns sequence numbers to the extents according to the order in    
+   which they were entered. These sequence  numbers are listed when you use    
+   the LISTDS command with the EXTENT option.                                  
+                                                                               
+                                                                               
+   IDENTIFYING MULTIVOLUME VSAM EXTENTS: When you want to execute a program    
+   or use Access Method Services to  reference an existing multivolume VSAM    
+   data  set, you  must  use  the MULT  option  on  the DLBL  command  that    
+   identifies the file.                                                        
+                                                                               
+      When you  use the MULT option,  you are prompted to  enter additional    
+   disk mode letters, as follows:                                              
+                                                                               
+        assgn sys001 c                                                         
+        assgn sys002 d                                                         
+        assgn sys003 e                                                         
+        assgn sys004 f                                                         
+        assgn sys005 g                                                         
+        dlbl infile c (mult sys001                                             
+        DMSDLB330R ENTER VOLUME SPECIFICATIONS:                                
+        d sys002, e sys003 , f sys004                                          
+        g sys005                                                               
+        (null line)                                                            
+                                                                               
+   The above identifies a file that has  extents on disks accessed at modes    
+   C, D, E, F, and G.  These disks  have been assigned to the logical units    
+   SYS001,  SYS002, SYS003,  SYS004, and  SYS005.  The  rules for e ntering    
+   multiple extents are:                                                       
+                                                                               
+    * All disks must be mounted, accessed,  and assigned when you issue the    
+      DLBL command.                                                            
+                                                                               
+    * You must not repeat the mode letter and logical unit of the disk that    
+      is entered on the DLBL command line (C, in the above example).           
+                                                                               
+    * If you enter  more than one mode  letter and logical unit  on a line,    
+      they  must be  separated by  commas; trailing  commas on  a line  are    
+      ignored.                                                                 
+                                                                               
+    * A maximum of nine disks may be  specified; you do not need to specify    
+      them in alphabetical order.                                              
+                                                                               
+      You must  enter a  null line to  terminate the  command when  you are    
+   finished entering  extents; if  not, an  error may  result and  you must    
+   reenter the entire command sequence.                                        
+                                                                               
+   USING  VSAM CATALOGS:  There are  two special  ddnames you  must use  to    
+   identify a VSAM master catalog and job catalog:                             
+                                                                               
+   IJSYSCT   identifies the  master catalog  when you  initially define  it    
+             (using AMSERV),  and when you  begin a terminal  session.  You    
+             should use the PERM option when you define it.                    
+                                                                               
+             You must assign  the logical unit SYSCAT to the  disk on which    
+             the master  catalog resides.  If  you are redefining  a master    
+             catalog that  has already  been identified,  you may  omit the    
+             SYSCAT option on the DLBL command line.                           
+                                                                               
+   IJSYSUC   identifies a job catalog to be used for subsequent AMSERV jobs    
+             or VSAM programs.                                                 
+                                                                               
+             Any  programmer logical  unit  may be  used  to  assign a  job    
+             catalog.                                                          
+                                                                               
+      Only  one VSAM  catalog  is ever  searched when  a  VSAM function  is    
+   performed.  If a  job catalog is defined,  you may override it  by using    
+   the CAT option  on the DLBL command  for a data set.  The following DLBL    
+   command sequence illustrates the use of catalogs:                           
+                                                                               
+        assgn syscat c                                                         
+        dlbl ijsysct c dsn mastcat (perm syscat                                
+                                                                               
+   identifies the master catalog, MASTCAT, for the terminal session.           
+                                                                               
+        assgn sys010 d                                                         
+        dlbl ijsysuc d dsn mycat (perm sys010                                  
+                                                                               
+   identifies the job (user) catalog, MYCAT, for the terminal session.         
+                                                                               
+        assgn sys100 e                                                         
+        dlbl intest1 e dsn test case (vsam sys100                              
+                                                                               
+   identifies a VSAM file  to be used in a program. It  is cataloged in the    
+   job catalog, MYCAT.                                                         
+                                                                               
+        assgn sys101 f                                                         
+        dlbl cat3 f dsn testcat (cat ijsysct sys101                            
+                                                                               
+   identifies an additional user catalog, which  has an entry in the master    
+   catalog.  Since a job catalog is in use,  you must use the CAT option to    
+   indicate that another  catalog, in this case the  master catalog, should    
+   be used.                                                                    
+                                                                               
+        dlbl infile f dsn test input (cat cat3 sys101                          
+                                                                               
+   identifies an  input file cataloged in  the user catalog  TESTCAT, which    
+   was identified with a ddname of CAT3 on the DLBL command.                   
+                                                                               
+      The selection  of a VSAM  catalog for  AMSERV jobs and  VSAM programs    
+   running in CMS is summarized below:                                         
+                                                                               
+                                                                               
+     IS THE CAT OPTION                   USE THE CATALOG                       
+     SPECIFIED ON THE     --- YES --->   DEFINED BY THAT                       
+       DLBL COMMAND?                         DDNAME                            
+             |                                                                 
+            NO                                                                 
+             |                                                                 
+             V                                                                 
+        IS THERE A DLBL                                                        
+      ACTIVE FOR IJSYSUC?  --- YES --->   USE THE JOB CATALOG                  
+             |                                                                 
+            NO                                                                 
+             |                                                                 
+             V                                                                 
+    USE THE MASTER CATALOG                                                     
+                                                                               
+                                                                               
+Usages Notes for OS VSAM Users:                                                
+                                                                               
+   1.  You  must  use the  DLBL  command  to  identify all  Access  Method     
+       Services input and output files, and to identify all VSAM input and     
+       output files referenced in programs.                                    
+                                                                               
+       For all  other file  definitions, including  OS or  CMS disk  files     
+       referenced in programs that use VSAM  data management, you must use     
+       the FILEDEF command.                                                    
+                                                                               
+   2.  A DLBL  ddname may  have a  maximum of  7 characters.  If you  have     
+       ddnames in your programs that are 8 characters long, only the first     
+       7 characters are  processed when the programs are  executed in CMS.     
+       If you have  two ddnames with the  same first 7 characters  and you     
+       attempt to  execute this program in  CMS, you will receive  an open     
+       error when the  second file is opened.  You  should recompile these     
+       programs providing unique 7-character ddnames.                          
+                                                                               
+   3.  If you  release a  disk for  which you  have a  DLBL definition  in     
+       effect, you should  clear the DLBL definition before  you execute a     
+       VSAM program or  an AMSERV command.  CMS checks that  all disks for     
+       which there  are DLBL  definitions are  accessed, and  issues error     
+       message DMSSTT069E if any are not.                                      
+                                                                               
+                                                                               
+   SPECIFYING VSAM EXTENT INFORMATION: You  must specify extent information    
+   when you use the Access Method Services control statements DEFINE SPACE,    
+   DEFINE MASTERCATALOG,  DEFINE USERCATALOG,  DEFINE CLUSTER  (UNIQUE); or    
+   when you use the IMPORT or IMPORTRA  functions for a unique file.  Space    
+   allocation is made only for primary allocation amounts.                     
+                                                                               
+      When  you enter  the  EXTENT  option of  the  DLBL  command, you  are    
+   prompted to  enter the disk  extents for  the specified file.   You must    
+   enter extent information in accordance with the following rules:            
+                                                                               
+    * You must specify  the starting track number and number  of tracks for    
+      each extent, as follows:                                                 
+                                                                               
+           19 38                                                               
+                                                                               
+      This extent allocates 38 tracks, beginning  with the 19th track, on a    
+      3330 device.                                                             
+                                                                               
+    * All extents must begin and end  on cylinder boundaries, regardless of    
+      whether  the AMSERV  file  contains extent  information  in terms  of    
+      cylinders, tracks, or records.                                           
+                                                                               
+    * Multiple extents for  the same volume must be  entered in numerically    
+      ascending order, for example                                             
+                                                                               
+           20 400, 600 80                                                      
+                                                                               
+      These extents are valid for a 2314 device.                               
+                                                                               
+    * Multiple extent entries may be entered on a single line, separated by    
+      commas (as above), or on different lines. Commas at the end of a line    
+      are ignored.                                                             
+                                                                               
+    * The maximum track value for starting or ending track is 2147483647.      
+                                                                               
+    * When you enter multivolume extents, you  must specify the mode letter    
+      for  extents on  additional  disks; extents  for  each  disk must  be    
+      entered consecutively. For example,                                      
+                                                                               
+           dlbl file1 b (extent                                                
+           DMSDLE331R ENTER EXTENT SPECIFICATIONS:                             
+           100 60, 400 80, 60 40 d                                             
+           200 100 c                                                           
+           400 100 c                                                           
+           (null line)                                                         
+                                                                               
+      specifies extents on disks accessed at modes  B, C, and D. Since B is    
+      the mode specified on t he DLEL command line, it does  not need to be    
+      respecified along with the extent information.                           
+                                                                               
+    * A DASD volume  must be mounted and accessed for  each mode referenced    
+      in an extent.                                                            
+                                                                               
+      When you are  finished entering extent information, you  must enter a    
+   null line  to terminate  the DLBL command  sequence. If  you do  not, an    
+   error may result and  you will have to reenter the  entire DLBL command.    
+   If you  make any error  entering the extents,  you must reenter  all the    
+   extent information.                                                         
+                                                                               
+      The DLBL  command does not  check the extents to  see if they  are on    
+   cylinder boundaries or that they are  entered in the proper sequence. If    
+   you  do not  enter them  correctly,  the Access  Method Services  DEFINE    
+   function terminates with an error.                                          
+                                                                               
+      CMS assigns sequence numbers to the extents according to the order in    
+   which they were entered. These sequence  numbers are listed when you use    
+   the LISTDS command with the EXTENT option.                                  
+                                                                               
+                                                                               
+   IDENTIFYING MULTIVOLUME VSAM EXTENTS: When you want to execute a program    
+   or use Access Method Services to  reference an existing multivolume VSAM    
+   data  set, you  must  use  the MULT  option  on  the DLBL  command  that    
+   identifies the file.                                                        
+                                                                               
+      When you  use the MULT option,  you are prompted to  enter additional    
+   disk mode letters, as follows:                                              
+                                                                               
+        dlbl infile c (mult                                                    
+        DMSDLB330R ENTER VOLUME SPECIFICATIONS:                                
+        d, e, f                                                                
+        g                                                                      
+        (null line)                                                            
+                                                                               
+   The above example  identifies a file that has extents  on disks accessed    
+   at modes C, D, H, F, and G. The rules for entering multiple extents are:    
+                                                                               
+    * All  disks must  be  mounted and a ccessed when  you  issue the  DLBL    
+      command.                                                                 
+                                                                               
+    * You must not  repeat the mode letter  of the disk that i s entered on    
+      the DLBL command line (C, in the above example).                         
+                                                                               
+    * If you enter  more than  one mode  letter on  a  line,  they must  be    
+      separated by commas; trailing commas on a line are ignored.              
+                                                                               
+    * A maximum of nine disks may be  specified; you do not need to specify    
+      in alphabetical order.                                                   
+                                                                               
+      You must  enter a  null line to  terminate the  command when  you are    
+   finished entering  extents; if  not, an  error may  result and  you must    
+   re-enter the entire command sequence.                                       
+                                                                               
+                                                                               
+   USING  VSAM CATALOGS:  There are  two special  ddnames you  must use  to    
+   identify a VSAM master catalog and job catalog:                             
+                                                                               
+   IJSYSCT   identifies the master catalog, both  when you initially define    
+             it (using AMSERV), and when you begin a terminal session.  You    
+             should use the PERM option when you define it.                    
+                                                                               
+   IJSYSUC   identifies a job catalog to be used for subsequent AMSERV jobs    
+             or VSAM programs.                                                 
+                                                                               
+      Only  one VSAM  catalog  is ever s earched when  a  VSAM function  is    
+   performed.  If a  job catalog is defined,  you may override it  by using    
+   the CAT option  on the DLBL command  for a data set.  The following DLBL    
+   command sequence illustrates the use of catalogs:                           
+                                                                               
+        dlbl ijsysct c dsn mastcat (perm                                       
+                                                                               
+   identifies the master catalog, MASTCAT, for the terminal session.           
+                                                                               
+        dlbl ijsysuc d dsn mycat (perm                                         
+                                                                               
+   identifies the job (user) catalog, MYCAT, for the terminal session.         
+                                                                               
+        dlbl intest1 e dsn test case (vsam                                     
+                                                                               
+   identifies a VSAM file  to be used in a program. It  is cataloged in the    
+   job catalog, MYCAT.                                                         
+                                                                               
+        dlbl cat3 dsn testcat (cat ijsysct                                     
+                                                                               
+   identifies an additional user catalog, which  has an entry in the master    
+   catalog.  Since a job catalog is in use,  you must use the CAT option to    
+   indicate that another  catalog, in this case the  master catalog, should    
+   be used.                                                                    
+                                                                               
+        dlbl infile e dsn test input (cat cat3                                 
+                                                                               
+   identifies an  input file cataloged in  the user catalog  TESTCAT, which    
+   was identified with a ddname of CAT3 on the DLBL command.                   
+                                                                               
+      The selection  of a VSAM  catalog for  AMSERV jobs and  VSAM programs    
+   running in CMS was summarized above.                                        
+                                                                               
+                                                                               
+Responses:                                                                     
+                                                                               
+   If  the DLBL  command  is  issued with  no  operands,  the current  DLBL    
+   definitions are displayed at your terminal:                                 
+                                                                               
+        ddname1 device1 [fn1 ft1 fm1 [datasetname1]]                           
+           .      .       .   .   .      .                                     
+           .      .       .   .   .      .                                     
+           .      .       .   .   .      .                                     
+        ddnamen devicen [fnn ftn fmn [datasetnamen]]                           
+                                                                               
+   DMSDLB220R ENTER DATA SET NAME:                                             
+                                                                               
+        This message is displayed  when you use the DSN ?  form of the DLBL    
+        command. Enter the exact DOS or OS data set name.                      
+                                                                               
+   DMSDLB320I MAXIMUM NUMBER OF DISK ENTRIES RECORDED                          
+                                                                               
+        This message indicates that nine volumes  have been specified for a    
+        VSAM data set, which is the maximum allowed under CMS.                 
+                                                                               
+   DMSDLB321I MAXIMUM NUMBER OF EXTENTS RECORDED                               
+                                                                               
+        This message indicates that 16 extents on a single disk or minidisk    
+        have been specified for a VSAM  data space, catalog, or unique data    
+        set.  This is  the maximum number of extents allowed  on a minidisk    
+        or disk.                                                               
+                                                                               
+   DMSDLB322I DDNAME 'ddname' NOT FOUND; NO CLEAR EXECUTED                     
+                                                                               
+        This message  indicates that the  clear function was  not performed    
+        because no DLBL definition is in effect for the ddname.                
+                                                                               
+   DMSDLB232I MASTER|JOB CATALOG DLBL CLEARED                                  
+                                                                               
+        This  message  indicates that  either  the  master catalog  or  job    
+        catalog has been cleared as a result of a clear request.               
+                                                                               
+        You also receive this message if you  issue a DLBL * CLEAR command,    
+        and any  DLBL definition is in  effect for IJSYSCT or  IJSYSUC that    
+        was not entered with the PERM option.                                  
+                                                                               
+   DMSDLB330R ENTER VOLUME SPECIFICATIONS:                                     
+                                                                               
+        This  message  prompts  you  to  enter  volume  specifications  for    
+        existing multivolume VSAM files. (See "Identifying Multivolume VSAM    
+        Extents" in the appropriate usage section.)                            
+                                                                               
+   DMSDLB331R ENTER EXTENT SPECIFICATIONS:                                     
+                                                                               
+        This message prompts you to enter in the data set extent or extents    
+        of  a new  VSAM  data  space, catalog  or  unique  data set.   (See    
+        "Specifying  VSAM  Extent  Information" in  the  appropriate  usage    
+        section.)                                                              

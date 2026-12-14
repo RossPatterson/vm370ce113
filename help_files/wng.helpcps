@@ -1,0 +1,10 @@
++----------+------------------------------------------------------------------+ 
+| SET      | WNG       ON|OFF                                                 | 
++----------+------------------------------------------------------------------+ 
+WNG ON | OFF                                                                    
+         controls whether warning messages are displayed at the terminal.  If   
+         ON is specified, all warning messages sent via the CP WARNING command  
+         from the system operator are received at the terminal.  If OFF is      
+         specified, no warning messages are received.  When you log on to       
+         VM/370, WNG is set ON.                                                 
+                                                                                

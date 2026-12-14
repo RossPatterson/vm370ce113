@@ -1,0 +1,19 @@
+RETURN                                                         DEBUG subcommand 
+                                                                                
+Use the RETURN subcommand to exit from the debug environment and enter the CMS  
+command environment.                                                            
+                                                                                
+The format of the RETURN subcommand is:                                         
++----------+------------------------------------------------------------------+ 
+| RETurn   |                                                                  | 
++----------+------------------------------------------------------------------+ 
+                                                                                
+Usage Note:                                                                     
+                                                                                
+The RETURN subcommand is valid only when the debug environment was entered via  
+the DEBUG command.                                                              
+                                                                                
+Response:                                                                       
+                                                                                
+The CMS ready message indicates that control has been returned to the CMS       
+environment.                                                                    

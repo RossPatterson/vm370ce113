@@ -1,0 +1,21 @@
+SET                                                       CMS Transient command 
+                                                                                
++----------+------------------------------------------------------------------+ 
+|          |                                                                  | 
+| SET      | DOSPART nnnnnK|OFF                                               | 
+|          |                                                                  | 
++----------+------------------------------------------------------------------+ 
+                                                                                
+DOSPART nnnnnK | OFF                                                            
+         specifies the size of the partition in which you want a program to     
+         execute in the CMS/DOS environment.                                    
+                                                                                
+         nnnnnK specifies the size of the virtual partition in which you want a 
+         program to execute.  The value, nnnnnK, may not exceed the amount of   
+         user free storage available in your virtual machine.  You should use   
+         this setting only when you can control the performance of a particular 
+         program by reducing the amount of available virtual storage.           
+                                                                                
+         OFF specifies that you no longer want to control your virtual machine  
+         partition size.  When the DOSPART setting is OFF, CMS computes         
+         the partition size whenever a program is executed.                     

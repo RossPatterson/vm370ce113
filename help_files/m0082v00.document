@@ -1,0 +1,38 @@
+    * * * * * *     PLI-F  FROM OS/360 MVT RELEASE 21.8   * * * * * * *         
+                                                                                
+                                                                                
+1)  THIS IS PL1/F FROM OS AS DISTRIBUTED FOR CP67-CMS AND CONVERTED TO VM/370.  
+    AT THE TIME OF THE CONVERSION, THE COMPILER WAS UPDATED TO                  
+    VERSION 5.5 OF PLI/F.                                                       
+                                                                                
+2)  THE SUPPORT FOR PLI/F CONSISTS OF SUPPORT FOR ALL FEATURES OF PLI THAT      
+    WOULD BE SUPPORTED BY CMS WHICH INCLUDES MOST EVERYTHING BUT DOES NOT       
+    INCLUDE ASYNCHRONOUS OR MULTITASKING STATEMENTS.                            
+                                                                                
+3)  INCLUDED ARE 3 ADDITIONAL CMS-ORIENTED ROUTINES WHICH ARE DOCUMENTED        
+    IN INDIVIDUAL MEMOS. ("IXEFILE", "IXECLOK", AND "IXEDO")                    
+                                                                                
+4) THE USE OF THE COMPILER IS DESCRIBED IN "PLICOMP MEMO".                      
+                                                                                
+5) SUGGESTED METHOD OF INSTALLING THE PLI/F COMPILER ON A CMS SYSTEM:           
+                                                                                
+     A) LOAD THE FILE ONTO A TEMPORARY DISK AREA.                               
+     B) COPY THE MODULES, AND PLI AND PLIDIRT TEXT FILES                        
+        ONTO THE SYSTEM DISK OR DISK TO CONTAIN THE COMPILER.                   
+     C) ISSUE:                                                                  
+             LOAD PLI PLIDIRT (CLEAR                                            
+             GENDIRT PLIDIRT ?                                                  
+             GENMOD PLI MODULE ?2 (NOMAP)   ... WHERE ? IS THE FILEMODE..       
+                                                                                
+        THE GENDIRT STATEMENT MAY NEED TO BE DIFFERENT DEPENDING ON             
+        THE DISK SETUP FOR THE COMPILER. (Y-DISK,Z-DISK,ETC.)                   
+        MAKE SURE THE TXTLIB HAS A FILEMODE NUMBER OF 2. (S2, ETC.)             
+      D) COPY THE PLILIB TXTLIB TO THE DESIRED DISK.                            
+                                                                                
+                                                                                
+6) NOTE:  WHEN MESSING WITH THE TXTLIB GEN, THE TEXT DECK FOR "IXECMS" IS       
+     INCLUDED IN THE FILE "IHESAPA TEXT". (NECESSARY FOR PROPER ENTRY           
+     TO EXECUTION)  IXECMS HAS ALSO HAD AN 'ENTRY IXECMS' CARD ADDED TO THE END 
+     OF THE DECK.                                                               
+                                                                                
+7) THIS COMPILER HAS BEEN TESTED AND RUNS UNDER A STOCK CMS 6.11 BSEPP SYSTEM.  

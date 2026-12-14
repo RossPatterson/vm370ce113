@@ -1,0 +1,853 @@
+EXECIO                                                    CMS Transient command 
+                                                                                
+Use the EXECIO command to perform various I/O and CP functions in an EXEC file  
+environment.  EXECIO can be used to read from files, to write to files, to read 
+cards, to punch cards, to print records, to issue CP commands and retrieve the  
+response from CP and to edit messages according to CP SET EMSG settings.        
+                                                                                
++-------+---------------------------------------------------------------------+ 
+|EXECIO |                                               Options:              | 
+|       | +-   -*                                                             | 
+|       | |lines| <DISKR fn ft (fm (linenum)) (((FINIs) (a) (b))          ())>| 
+|       | |  *  | <CARD  ((                             (a) (b))          ())>| 
+|       | +-   -* <CP    ((                             (a) (b) (d)) (e)) ())>| 
+|       |         <DISKW fn ft fm (linenum                                   >| 
+|       |         <      (recfm (lrecl)))  (((FINIs)    (b) (c) (d))      ())>| 
+|       |         <PUNCH ((                             (b) (c) (d))      ())>| 
+|       |         <PRINT (((CC <code>)                  (b) (c) (d))      ())>| 
+|       |         <      ( (   <DATA>)                                       >| 
+|       |         <EMSG  ((                             (b) (c) (d))      ())>| 
+|       |                                                                     | 
+|       | Option formats:                                                     | 
+|       |                                                                     | 
+|       |   (a)                                                               | 
+|       |   +-            -+    +-          -+   +-  -+                       | 
+|       |   |FInd /chars/  |    |Zone <n1 n2>|   |LIFO|   (SKip)              | 
+|       |   |LOcate /chars/|    |     <1  * >|   |FIFO|                       | 
+|       |   |Avoid /chars/ |    +-          -+   +-  -+                       | 
+|       |   +-            -+                                                  | 
+|       |                                                                     ] 
+|       |   (b)                                                               ] 
+|       |   +-             -+                        +-        -+             ] 
+|       |   |Margins <n1 n2>|   (STRIP)   (NOTYPE)   |STEm xxxxn|             ] 
+|       |   |        <1  * >|                        |VAR xxxx  |             ] 
+|       |   +-             -+                        +-        -+             ] 
+|       |                                                                     ] 
+|       |   (c)                                                               ] 
+|       |   +-      -+                                                        ] 
+|       |   |CAse <U>|                                                        ] 
+|       |   |     <M>|                                                        ] 
+|       |   +-      -+                                                        ] 
+|       |                                                                     ] 
+|       |   (d)                                                               ] 
+|       |   (STring xxx...)                                                   ] 
+|       |                                                                     ] 
+|       |   (e)                                                               ] 
+|       |   (BUFfer length)                                                   ] 
++-------+---------------------------------------------------------------------+ 
+                                                                                
+Note:  Parsing of the EXECIO command differs from that of other CMS             
+commands in that it involves handling of strings that may contain               
+embedded blanks, parentheses, other special characters, and words of            
+more that eight characters.  Therefore, if a right parenthesis is used          
+to mark the end of an EXECIO option, it must be preceded by at least            
+one blank character.  A right parenthesis cannot be used to mark the            
+end of the STRING option.                                                       
+                                                                                
+where:                                                                          
+                                                                                
+lines                                                                           
+     is the number of source lines processed.  This can be any                  
+     non-negative integer.  With the VAR option, the number of lines            
+     must be 1.  An asterisk (*) indicates that the operation is to             
+     terminate when:                                                            
+                                                                                
+     1.  a null (0-length) line is read during an output operation;             
+                                                                                
+     2.  an end-of-file condition is detected during an input                   
+         operation.                                                             
+                                                                                
+     Specification of *, together with the STRING option, is valid              
+     only with the CP operand.  Using the * and STRING combination              
+     with any other operand causes an error message to be issued.               
+     Also the combination of the * and the VAR options is not allowed.          
+     If "lines" is specified as zero (0), no I/O operation is                   
+     performed other than FINIS, when it is specified as an option.             
+                                                                                
+DISKR                                                                           
+     is used to read a specified number of lines from the CMS file "fn          
+     ft (fm)" to the program stack FIFO (first-in first-out) or to a            
+     REXX variable if the STEM or VAR options are specified.                    
+                                                                                
+CARD                                                                            
+     is used to read a specified number of lines from the virtual               
+     reader to the program stack (FIFO) or to a REXX variable if                
+     the STEM or VAR options are specified.                                     
+                                                                                
+CP                                                                              
+     causes output resulting from a CP command to be placed on the              
+     program stack (FIFO) or to a REXX variable if the STEM or VAR              
+     options are specified.                                                     
+     To obtain the reply from a CP command, specify the "lines" operand         
+     as an asterisk (*). If you want to issue a command to CP,                  
+     suppressing messages and obtaining only the return code, specify           
+     the "lines" operand as a zero (0). You may specify which CP command        
+     is to be issued via:                                                       
+                                                                                
+     1.  the STRING option on the EXECIO command line;                          
+                                                                                
+     2.  the next line from the program stack.                                  
+                                                                                
+     Keep in mind that all characters of CP commands must be in upper           
+     case.                                                                      
+                                                                                
+DISKW                                                                           
+     is used to write a specified number of lines from the program              
+     stack or from a REXX variable if the STEM or VAR options are               
+     specified to a new or existing CMS file "fn ft fm."                        
+                                                                                
+     Inserting a line into a variable length CMS file can cause                 
+     truncation of the portion of the file following the inserted               
+     line.  See the extended DISKW operand description.                         
+                                                                                
+recfm                                                                           
+lrecl                                                                           
+     define the record format and record length for any new file                
+     created as a result of a DISKW operation.  The default value for           
+     recfm is V (variable), in which case "lrecl" has no meaning.  If           
+     you specify F (fixed) for recfm, the default lrecl value is 80.            
+     The maximum lrecl value that may be specified is 255 unless the            
+     VAR or STEM option is used to bypass the use of the program                
+     stack, in which case the maximum is that which is defined for the          
+     type of file in use.  If recfm or lrecl is specified for the               
+     DISKW operation, then a linenum value must be specified explicitly.        
+                                                                                
+PUNCH                                                                           
+     is used to transfer a specified number of lines from the program           
+     stack or from a REXX variable, if the STEM or VAR options are              
+     the STEM or VAR options are specified, to the virtual punch.               
+                                                                                
+PRINT                                                                           
+     is used to transfer a specified number of lines from the program           
+     stack or from a REXX variable, if the STEM or VAR options are              
+     specified, to the virtual printer using the PRINTL macro.                  
+     using the PRINTL macro.                                                    
+                                                                                
+CC                                                                              
+     is used with the PRINT operand to specify carriage control for             
+     each line transferred to the virtual printer.  Using the CC                
+     operand, you can supply carriage control code explicitly, or, by           
+     specifying DATA, indicate that the carriage control character is           
+     the first byte of each line.                                               
+                                                                                
+     NOTE:  See the description of the CC OPERAND later in this file            
+            for additional information concerning carriage control and          
+            printing from the program stack.                                    
+                                                                                
+code                                                                            
+     is the character (ASA or machine code) that defines carriage               
+     control.  A blank code (the default value) cannot be specified on          
+     the command line.                                                          
+                                                                                
+DATA                                                                            
+     specifies that the first byte of each line sent to the virtual             
+     printer is a carriage control character.                                   
+                                                                                
+EMSG                                                                            
+     causes a message to be displayed.  The text of the message may             
+     be:                                                                        
+                                                                                
+     1.  the character string specified on the STRING option;                   
+                                                                                
+     2.  the next available line(s) from the program stack;                     
+                                                                                
+     3.  the information from a STEM or VAR variable.                           
+                                                                                
+     Messages are edited according to the current CP SET EMSG                   
+     settings.                                                                  
+                                                                                
+fn                                                                              
+     is the filename of the file.                                               
+                                                                                
+ft                                                                              
+     is the filetype of the file.                                               
+                                                                                
+fm                                                                              
+     is the filemode of the file.  When filemode is specified, that             
+     disk and its extensions are searched.  If filemode is not                  
+     specified, or is specified as an asterisk (*), all accessed disks          
+     are searched for the specified file.                                       
+                                                                                
+linenum                                                                         
+     is the absolute line number within the specified file where a              
+     DISKR or DISKW operation is to begin.  If a value is zero or not           
+     specified for newly opened files, reading begins at the first              
+     line and writing begins at the last line.  For other files,                
+     reading or writing begins at the line following the one at which           
+     the previous operation ended.  Because EXEC processors manipulate          
+     EXECs that are currently executing, a read or write to a                   
+     currently running EXEC should explicitly specify the linenum               
+     operand.  Failure to do so may cause the first line to be read or          
+     written each time.  If recfm or lrecl is specified for the DISKW           
+     operation, then a linenum value must be specified explicitly.              
+                                                                                
+FINIs                                                                           
+     causes the specified file to be closed following completion of a           
+     DISKR or DISKW operation.                                                  
+                                                                                
++-----------------------------------------------------------------------------+ 
+OPTION A                                                                        
+                                                                                
+FInd                                                                            
+     is used to write to the program stack LIFO (last-in first-out) or          
+     FIFO (first-in first-out) to a REXX array.                                 
+                                                                                
+     1.  the contents of that line;                                             
+                                                                                
+     2.  the line number of the first occurrence of a line (or zone             
+         portion of that line) that begins with the characters                  
+         specified between delimiters.  For DISKR operations both the           
+         relative and absolute line numbers are written.  Otherwise,            
+         only the relative line number is written.                              
+                                                                                
+     If you wish to search only a portion of each line, use the ZONE            
+     option, explained below.  If you wish to write only a portion of           
+     any line matching the search argument to the program stack or a            
+     variable, use the MARGINS option, also explained below.                    
+                                                                                
+LOcate                                                                          
+     is like the FIND option explained above, except that the object            
+     characters may occur any place within a line (or zone portion of           
+     that line).                                                                
+                                                                                
+Avoid                                                                           
+     is like the LOCATE option explained above, except that the search          
+     is for a line (or zone portion of that line) that does not                 
+     contain the specified characters.                                          
+                                                                                
+Zone                                                                            
+     is used to restrict the portion of the input lines searched as a           
+     result of the FIND, LOCATE, or AVOID options.  The search is               
+     between columns n1 and n2 (inclusive), if specified.  The default          
+     values are column 1 through the end of the line (*).  The limits           
+     of values that may be specified for n1 or n2 are 1 through                 
+     2(31)-1.                                                                   
+                                                                                
+                                                                                
+LIFO                                                                            
+FIFO                                                                            
+     defines the order in which lines are written to the program                
+     stack.  Generally, the default order is FIFO (first-in                     
+     first-out).  The exceptions are operations that put line numbers           
+     on the program stack as a result of a search operation (FIND,              
+     LOCATE, or AVOID).  These operations default to LIFO (last-in              
+     first-out).  The use of VAR or STEM is not valid with this                 
+     option.                                                                    
+                                                                                
+SKip                                                                            
+     allows a read function (DISKR, CARD, CP) to occur without writing          
+     any information to the program stack.                                      
++-----------------------------------------------------------------------------+ 
+OPTION B                                                                        
+                                                                                
+Margins                                                                         
+     specifies that only a portion (columns n1 through n2 inclusive)            
+     of affected lines is to be processed (from the stack or a                  
+     variable).  The default values are column 1 through the end of             
+     each line (*).  The limits of values that may be specified for n1          
+     or n2 are 1 through 2(31)-1.                                               
+                                                                                
+STRIP                                                                           
+     specifies that trailing blank characters are to be removed from            
+     any output lines or lines returned.                                        
+                                                                                
+NOTYPE                                                                          
+     suppresses the display of message DMSEIO632E at the virtual                
+     console.                                                                   
+                                                                                
+STEm xxxxn                                                                      
+     indicates that the variables xxxxn are to be used to supply input          
+     data for output-type operations (PUNCH, PRINT, EMSG, and DISKW)            
+     or that variables xxxxn are the destination for output for the             
+     input-type operations (CARD, DISKR, and CP).  The variables used           
+     are a concatenation of the specified stem and a number that                
+     corresponds to the number of lines of output.  The special                 
+     variable xxxx0 is set to the number of lines of information                
+     returned for the input-type operations.  STEM can be used with             
+     the STRING operation only with the CP operation.  If the STEM option       
+     is used on a print operation, then channel 9 or channel 12                 
+     indications returned from the hardware will be ignored.                    
+     The maximum length variable name with the STEM option is 240 bytes.        
+                                                                                
+VAR xxxx                                                                        
+     indicates that the variable xxxx is to be used to supply input             
+     data for output-type operations (PUNCH, PRINT, EMSG, and DISKW)            
+     or that variable xxxx is the destination for output for the                
+     input-type operations (CARD, DISKR, and CP).  If VAR is                    
+     specified, then the number of lines must be 1.  VAR cannot be              
+     used with the FIFO or LIFO options, nor with the FIND, AVOID, and          
+     LOCATE options because they cause more than one line of output to          
+     be written.  VAR can be used with the STRING option only with the          
+     CP operation.  The maximum length variable name is 250                     
+     characters.                                                                
+                                                                                
++-----------------------------------------------------------------------------+ 
+OPTION C                                                                        
+                                                                                
+CAse                                                                            
+     causes data read from the program stack, from a STEM, or from a            
+     variable to be:                                                            
+                                                                                
+     1.  translated to uppercase if U is specified;                             
+                                                                                
+     2.  not translated (mixed) if M is specified.                              
+                                                                                
+     M (mixed) is the default value.                                            
+                                                                                
++-----------------------------------------------------------------------------+ 
+OPTION D                                                                        
+                                                                                
+STring                                                                          
+     is used to supply output data explicitly on the EXECIO command             
+     line.  Any characters following the STRING keyword are treated as          
+     string data, not additional EXECIO operands.  Therefore, STRING,           
+     if specified, must be the final option on the command line.                
+                                                                                
++-----------------------------------------------------------------------------+ 
+OPTION E                                                                        
+                                                                                
+BUFfer length                                                                   
+     specifies the length, in characters (bytes), of the CP command             
+     response expected from a CP operation.  The limits of values that          
+     may be specified for length are 1 through 2(31)-1.  If this                
+     option is not specified, up to 8192 characters of the response             
+     are returned.                                                              
+                                                                                
+Extended Descriptions and Use Information                                       
+                                                                                
+General comments:                                                               
+                                                                                
+EXECIO commands are normally issued as statements from REXX.                    
+Because some EXECIO option values can exceed eight characters,                  
+an extended parameter list is required for calling EXECIO when                  
+these options are specified.  Otherwise, an error message is issued.            
+REXX supplies a tokenized parameter list and, if necessary, an                  
+extended parameter list.                                                        
+                                                                                
+You should keep in mind that when a CMS operation completes and the             
+READY message (Ready;) displays, CMS closes all files.  Any subsequent          
+EXECIO read operation will begin at file line one unless a "linenum"            
+value is specified.  Any subsequent EXECIO write operation will begin           
+at the end of the file unless a "linenum" value is specified.                   
+Therefore, when possible, it is a good idea to specify a "linenum"              
+value on the EXECIO command line.                                               
+                                                                                
+For write operations, data to be written is normally taken from the             
+program stack.  However, data to be written may be supplied via the             
+STRING option or via the VAR or STEM options if called from a REXX EXEC.        
+                                                                                
+If the STEM option is used for a print operation, then any channel 9            
+or channel 12 indications returned by the hardware will be ignored.             
+When channel 9 or channel 12 is detected by the hardware, the hardware          
+informs the issuer via a return code.  A return code of 102 indicates           
+channel 12 was sensed.  A return code 103 indicates channel 9 was sensed.       
+If there is a need for the issuer of the EXECIO print operation to be           
+able to handle channel 9 or 12 indications, then the issuer of the EXECIO       
+should use the VAR, STACK or STRING operand rather than the STEM.               
+                                                                                
+Program stack:                                                                  
+                                                                                
+The program stack is a buffer area, expanded as necessary from                  
+available free storage.  Data flow into and out of the program stack            
+is:                                                                             
+                                                                                
+1.  normally FIFO (first-in first-out) for read or write operations;            
+                                                                                
+2.  LIFO (last-in first-out) for read options, such as FIND or LOCATE,          
+    that result in a line number being stacked.                                 
+                                                                                
+A successful search (LOCATE, FIND, etc.) operation results in two               
+lines being written (LIFO) to the program stack:                                
+                                                                                
+1.  the contents of the line that satisfied the search argument;                
+                                                                                
+2.  the relative line number (number of lines read to obtain a match            
+    for the search argument), and for a DISKR operation only, the               
+    absolute line number (position from the top of the file).                   
+                                                                                
+Stacked line number values may be used on subsequent EXECIO operations          
+for "lines" or "linenum" operands.                                              
+                                                                                
+The CMS SENTRIES command results in a return code equal to the number           
+of lines in the program stack.  Thus, the difference between SENTRIES           
+return codes, one before and one after an EXECIO operation, is the              
+number of lines stacked as a result of that operation.                          
+                                                                                
+The REXX QUEUED() function can be used to return the same information           
+as the CMS SENTRIES command.                                                    
+                                                                                
+Note:  During a Print operation, if Carriage Control (CC) is used               
+and the Virtual Printer is a device type which reflects channel                 
+code 9 and/or channel code 12 sensing back to the user, see the                 
+description of CC Operand for additional information.                           
+                                                                                
+Setting Variables Directly:                                                     
+                                                                                
+The VAR and STEM options allow REXX variables to be set directly,               
+bypassing the use of the stack.  Data flow into and out of the                  
+variable(s) is:                                                                 
+                                                                                
+*   always FIFO (first-in first-out) for read or write operations               
+    using STEM variables.                                                       
+                                                                                
+*   FIFO  for read options, such as FIND or LOCATE, that result in a            
+    line number being returned.                                                 
+                                                                                
+A successful search (LOCATE, FIND, etc.) operation results in two               
+lines being assigned (FIFO) to EXEC variables if the STEM option has            
+been used:                                                                      
+                                                                                
+1.  the contents of the line that satisfies the search argument;                
+                                                                                
+2.  the relative line number (number of lines read to obtain a match            
+    for the search argument), and for a DISKR operation only, the               
+    absolute line number (position from the top of the file).                   
+                                                                                
+Returned line number values may be used on subsequent EXECIO                    
+operations for "lines" or "linenum" operands.                                   
+                                                                                
+If the STEM option was specified, then variable xxxx0 contains the              
+number of lines of data returned.                                               
+                                                                                
+If the command returns a non-zero return code, the variables                    
+specified by the command will be undefined and cannot be used.                  
+                                                                                
+Closing files and virtual devices:                                              
+                                                                                
+EXECIO (DISKR or DISKW) operations do not close referenced files when           
+the operation terminates unless the FINIS operand is specified on the           
+command line.  (Some CMS commands, such as ERASE and STATE, close the           
+referenced file, then execute.)  If you choose, you may close these             
+files manually by invoking the CMS FINIS command.  There is                     
+considerable system overhead associated with the execution of FINIS.            
+Therefore, if multiple references are to be made to a given file, it            
+should be closed only when necessary.                                           
+                                                                                
+If successive EXECIO commands reference a particular internal area of           
+a CMS file, it is probably more efficient to let the file remain open           
+until the last of these commands is issued.  If so, each operation              
+begins at the file line following the last line processed.  This                
+eliminates much of the need for calculating the "linenum" value.                
+                                                                                
+EXECIO does not close virtual spool devices.  Therefore, to cause any           
+spooled EXECIO output to be processed you must close the corresponding          
+device.  For example:                                                           
+                                                                                
+  CP CLOSE PRINTER                                                              
+                                                                                
+If an input spool file is read with the EXECIO CARD operation and the           
+read is not completed (that is, the virtual machine does not get a              
+last-card indication), you must issue a CP CLOSE READER command to be           
+able to read that file again (or to read any other file).  The file is          
+purged unless you specify HOLD when you close a reader file.  Refer to          
+the CP CLOSE command for details.                                               
+                                                                                
+If you have specified the PRINT or PUNCH operand and you try to write           
+a line that is longer than the virtual device (PRINTER or PUNCH)                
+allows, you will get an error message.                                          
+                                                                                
+"lines" operand:                                                                
+                                                                                
+For a DISKW, PUNCH, PRINT, or EMSG operation (if the STEM option had            
+not been specified), if the "lines" operand exceeds the number of               
+lines on the program stack, reading continues through the terminal              
+input buffer.  If the "lines" operand is still not satisfied, a VM              
+READ is issued to the terminal.  At that point, you must enter the              
+balance of the lines (the number specified in the "lines" operand)              
+from the terminal.  Entering a blank character (null line) does not             
+terminate the EXECIO operation; it writes a blank character to the              
+output device.  When the "lines" operand has been satisfied, the EXEC           
+from which EXECIO was issued continues to execute.                              
+                                                                                
+If * (to end of file) is specified for "lines" on an output operation,          
+and you want the operation to terminate at any given line in the                
+program stack or a STEM array, you must make sure that line is null.            
+Reading a null line terminates any of the four output operations if *           
+is specified for the "lines" operand.                                           
+                                                                                
+For input operations (DISKR,CARD,and CP), the number of lines written           
+to the program stack or the STEM array does not necessarily equal the           
+number specified by "lines."  For example, an end-of-file or a satisfied        
+search condition terminates a read operation, even if the specified             
+number of lines has not been written to the program stack or the STEM           
+array.  When a search argument (FIND, LOCATE, AVOID option) is                  
+satisfied, and no SKIP option is specified, and the default stacking            
+order (LIFO) is used, the line at the top (first line out) of the stack         
+or the STEM array contains the number of operations required to satisfy         
+the search.  The next line contains the line that satisfied the search.         
+                                                                                
+If the search argument (FIND, LOCATE, AVOID option) is not satisfied,           
+a return code of 3 is always given,  even if EOF occurs before the              
+specified number of lines has been read.  Return code of 3 will also            
+be given if * is specified for "lines" on a read operation,  and the            
+search argument is not satisfied.                                               
+                                                                                
+When a number greater than 0 is specified for "lines" with input                
+operation CP, and the number of lines written to the program stack,             
+stem array, or variable name is not equal to the number specified               
+by "lines", a return code of 2 will be given.                                   
+                                                                                
+When * is specified for "lines" on a read operation, the operation is           
+terminated at end-of-file.  A return code of 0 is given because the *           
+is an explicit request to read to end-of-file.                                  
+                                                                                
+When a search argument (FIND, LOCATE, and AVOID options) is not                 
+satisfied and an end-of-file situation occurs for the EXECIO CARD               
+operation, the reader file is purged unless a CP SPOOL READER HOLD was          
+previously specified.  For more information on how spool file are               
+processed, refer to the CP CLOSE and CP SPOOL commands in the VM/SP CP          
+Command Reference.                                                              
+                                                                                
+DISKR operation:                                                                
+                                                                                
+The first line read on a DISKR operation may be:                                
+                                                                                
+1.  the first line of the specified file;                                       
+                                                                                
+2.  specified using the "linenum" operand;                                      
+                                                                                
+3.  determined by the results of a previous operation.                          
+                                                                                
+The DISKR operation may be used to simply read a specified number of            
+lines from a specified file and write them to the program stack or a            
+variable.  For example, suppose file MYFILE DATA contains:                      
+                                                                                
+  The number one color is red                                                   
+  The number two color is yellow                                                
+  The number three color is green                                               
+  The number four color is blue                                                 
+  The number five color is black                                                
+                                                                                
+The command:                                                                    
+                                                                                
+  EXECIO 2 DISKR MYFILE DATA * 1                                                
+                                                                                
+writes to the program stack (FIFO) two lines beginning with line one,           
+like this:                                                                      
+                                                                                
+  | The number one color is red    |<-next line read                            
+  | The number two color is yellow |                                            
+  |              .                 |                                            
+  /              .                 /                                            
+                                                                                
+However, a little more complex version of this command:                         
+                                                                                
+  EXECIO 2 DISKR MYFILE DATA * 3 (LIFO MARGINS 5 14                             
+                                                                                
+would have resulted in this program stack:                                      
+                                                                                
+  | number fou                       |<-next line read                          
+  | number thr                       |                                          
+  |             .                    |                                          
+  /             .                    /                                          
+                                                                                
+Note the use of * as a filemode operand on the command lines just               
+above to serve as a place holder.  The command:                                 
+                                                                                
+  EXECIO 2 DISKR MYFILE DATA * 1 (STEM X.                                       
+                                                                                
+assigns to variables X.1 and X.2 one line each, beginning with line             
+one, like this:                                                                 
+                                                                                
+  | The number one color is red    | X.1                                        
+  | The number two color is yellow | X.2                                        
+  |              .                 |                                            
+  /              .                 /                                            
+                                                                                
+The X.0 variable contains the number of lines (in this example, 2).             
+                                                                                
+When a line satisfies the LOCATE, FIND, or AVOID option for a DISKR             
+operation, EXECIO writes that line to the program stack (LIFO) or a             
+variable (FIFO) and in an additional stack line or variable, writes             
+the relative (number of lines read to satisfy the search) and absolute          
+(position from the top of the file) line numbers.                               
+                                                                                
+CP operand:                                                                     
+                                                                                
+When a search argument is required, the CP operand uses the FIND,               
+LOCATE, and AVOID options to process output resulting from the                  
+associated CP command.  Each line that satisfies the search criteria            
+is written to the program stack or a variable.  When data exceeds 8192          
+characters, it is truncated and an error code is returned.  If you              
+specify the BUFFER option, data is truncated after the number of                
+characters specified in length or 8192 is reached, whichever is                 
+greater.  The number of read operations required to match the search            
+argument is written to the next stack line.                                     
+                                                                                
+If you do not supply the CP command to be issued via the STRING                 
+option, the next line in the program stack is treated as that command.          
+If there are no lines in the program stack, the next line in the                
+console input buffer is treated as the CP command.  If there are no             
+lines in the console input buffer, then a VM READ is issued to the              
+terminal.  A null line terminates the operation.                                
+                                                                                
+The responses from the CP command are treated as input. If CP SET IMSG          
+has been set OFF, there will be no response issued by some CP commands.         
+This may result in a return code of 2, if a number other than zero (0)          
+was specified for "lines". The return code of 2 indicates the end of            
+the input file has been reached before the specified number of lines            
+could be read. This will not occur if the "lines" operand was specified         
+as an asterisk (*). For more information regarding which CP commands are        
+affected by the setting of IMSG refer to the CP SET command in the              
+VM/SP CP Command Reference.                                                     
+                                                                                
+Keep in mind that all characters of CP commands must be uppercase.              
+                                                                                
+ZONE and MARGINS options do not affect the reading of the CP command;           
+however, they do affect the portions of the lines processed as a                
+result of the command execution.                                                
+                                                                                
+DISKW operand:                                                                  
+                                                                                
+The DISKW operand causes the next lines from the program stack to be            
+written to a CMS file.  The point at which writing begins in an                 
+existing file on a DISKW operation may:                                         
+                                                                                
+1.  follow the last file line (default "linenum" when writing to a              
+    newly opened file, for example);                                            
+                                                                                
+2.  be specified using the "linenum" operand;                                   
+                                                                                
+3.  be determined by the results of a previous operation.                       
+                                                                                
+For example, suppose you want to write 10 lines from the program stack          
+to the end of an existing A-disk file, BUCKET STACK A.  Your EXEC file          
+statement to do this would be:                                                  
+                                                                                
+  EXECIO 10 DISKW BUCKET STACK A                                                
+                                                                                
+Now, take a slightly more complex requirement.  Using stack lines down          
+to the first null line, create a new A-disk file, BASKET STAX A, then           
+close the file after it is written.  Also, make the file fixed length           
+format with a record length of 60.  The EXECIO command to do this is:           
+                                                                                
+  EXECIO * DISKW BASKET STAX A 1 F 60 (FINIS                                    
+                                                                                
+A word of caution about using the linenum operand to insert lines in            
+the middle of CMS variable length files.  Because of the way CMS                
+handles these files, any variable length line inserted must be equal            
+in length to the line it displaces.  Otherwise, for disks formatted             
+in 800-byte blocks, the file remains unchanged and CMS issues message           
+    105S (nn=15).                                                               
+                                                                                
+For example, assume a disk format in 2K-byte blocks.  The variable              
+format file WORDS LEARNING A is:                                                
+                                                                                
+  A is for apple                                                                
+  C is for cake                                                                 
+  C is for candy                                                                
+  D is for dog                                                                  
+                                                                                
+execution of:                                                                   
+                                                                                
+  EXECIO 1 DISKW WORDS LEARNING A 2 (STRING B is for butterfly                  
+                                                                                
+produces a file that contains only:                                             
+                                                                                
+  A is for apple                                                                
+  B is for butterfly                                                            
+                                                                                
+Because "B is for butterfly" contains more characters than the line it          
+writes over, "C is for cake," all lines following it are truncated.             
+However, slightly modifying the command to:                                     
+                                                                                
+  EXECIO 1 DISKW WORDS LEARNING A 2 (STRING B is for baby                       
+                                                                                
+results in:                                                                     
+                                                                                
+  A is for apple                                                                
+  B is for baby                                                                 
+  C is for candy                                                                
+  D is for dog                                                                  
+                                                                                
+To prevent truncation when inserting records in a variable-length               
+file, you can use fixed-format files.                                           
+                                                                                
+recfm                                                                           
+lrecl operands:                                                                 
+                                                                                
+The default value for recfm is V (variable), in which case "lrecl" has          
+no meaning.  If you specify F (fixed) for recfm, the default lrecl              
+value is 80.  The maximum lrecl value that you may specify is 255               
+unless the VAR or STEM option is used to bypass the use of the program          
+stack, in which case the maximum is that which is defined for the type          
+of file in use (800 byte or EDF file).                                          
+                                                                                
+When lines are written to an existing file, the record format and               
+record length of that file apply.  Specifying recfm or lrecl values on          
+the EXECIO command line that conflict with those of the existing file           
+causes an error message to be issued.                                           
+                                                                                
+CC operand:                                                                     
+                                                                                
+When you specify CC together with the DATA operand, be sure the first           
+character of each line to be sent to the virtual printer may be                 
+removed and interpreted as carriage control for that line.                      
+                                                                                
+You may use ASA or machine code characters with the CC operand to               
+specify carriage control.  For example, CC 0 causes space two lines             
+before printing.  You can find information about these codes under the          
+PRINTL macro description in VM/SP CMS Macros and Functions Reference.           
+                                                                                
+If you are using the EXECIO with either the VAR, STACK or STRING operand,       
+and the virtual FCB defines channel 9 or channel 12, it may be necessary        
+to reset the carriage control.  When channel 9 (return code 103) or             
+channel 12 (return code 102) is sensed, the write operation terminates          
+after carriage spacing, but before writing the line.  If you are printing       
+from the program stack, then the line will remain in the stack.                 
+The carriage control character should be modified to take appropriate           
+action (for example, skip to channel, or print with no space).                  
+                                                                                
+EMSG operand:                                                                   
+                                                                                
+Lines to be displayed by EMSG should have the format:                           
+                                                                                
+  xxxmmmnnns                                                                    
+                                                                                
+where:                                                                          
+                                                                                
+xxxmmm is the issuing module name                                               
+                                                                                
+nnn    is the message number                                                    
+                                                                                
+s      indicates the message  type (E - error, I - informational, W -           
+       warning etc.)                                                            
+                                                                                
+The current settings of the CP SET EMSG command control the displayed           
+lines.  These settings, combined with message length, can cause                 
+messages to be abbreviated or not displayed at all.                             
+                                                                                
+linenum operand:                                                                
+                                                                                
+When a linenum value (default 0) is not specified on the EXECIO                 
+command line, the number of the next file line available for reading            
+or writing depends on results of previous operations that referenced            
+that file.  For example, consider the two EXECIO DISKR operations just          
+below.  By looking at the first of these commands you can see:                  
+                                                                                
+1.  Four lines are to be read from MYFILE DATA, starting at line 1;             
+                                                                                
+2.  Because FINIS is not specified on the command line, MYFILE DATA             
+    remains open after the first read operation.  Because the first             
+    command reads 4 lines, the subsequent read operation will begin at          
+    line 5.                                                                     
+                                                                                
+                  .                                                             
+      EXECIO 4 DISKR MYFILE DATA * 1                                            
+                  .                                                             
+                  .                                                             
+      EXECIO 3 DISKR MYFILE DATA (FINIS                                         
+                  .                                                             
+                                                                                
+Because the second EXECIO command specifies no linenum operand,                 
+reading of the specified 3 lines begins at line 5.                              
+                                                                                
+Two situations that would cause the second EXECIO command to not begin          
+execution at line 5 are:                                                        
+                                                                                
+1.  a program other than EXECIO accessing MYFILE DATA after the first           
+    and before the second EXECIO command is executed;                           
+                                                                                
+2.  a CMS operation completing such that the CMS READY message                  
+    (Ready;) is displayed.  In that case CMS closes associated files.           
+    Therefore, subsequent operations using these files would begin at           
+    line 1.                                                                     
+                                                                                
+The FINIS operand causes MYFILE DATA to close.  Therefore, any                  
+subsequent DISKR operation using a default linenum value would begin            
+reading at line 1.                                                              
+                                                                                
+FIND                                                                            
+LOCATE                                                                          
+AVOID options:                                                                  
+                                                                                
+The delimiter pair for the specified character string need not be / /.          
+They may be any character not included in the string.  For example:             
+                                                                                
+  EXECIO * DISKR MYFILE DATES (LOCATE $12/25/81$                                
+                                                                                
+FIFO                                                                            
+LIFO options:                                                                   
+                                                                                
+Most EXECIO operations that write to the program stack default to               
+FIFO, first line written to the stack will be the first read out.  The          
+exceptions (LIFO) are operations involving a search (LOCATE, FIND, and          
+AVOID options).  These operations result in the relative line number            
+(number of lines read to satisfy the search) being stacked.  For DISKR          
+operations the absolute line number (position from the top of file) is          
+also stacked on the same line.  It is necessary to have these numbers           
+at the top of the stack so that they are immediately accessible to a            
+subsequent EXECIO command.                                                      
+                                                                                
+SKIP option:                                                                    
+                                                                                
+On EXECIO read operations the SKIP operand prevents input lines from            
+being written to the program stack or a variable.  For example, you             
+might want to put on the program stack all lines of MYFILE DATA that            
+follow the line containing "4120 Rock Road."  First, to search through          
+the file for the line after which reading to the program stack is to            
+begin, issue:                                                                   
+                                                                                
+  EXECIO * DISKR MYFILE DATA * 1 (LOCATE /4120 Rock Road/ SKIP                  
+                                                                                
+The SKIP option prevents the line being searched for, together with             
+the line number, from being written to the program stack.  Then, to             
+write to the program stack the next line through the end of file,               
+issue:                                                                          
+                                                                                
+  EXECIO * DISKR MYFILE DATA                                                    
+                                                                                
+Keep in mind that accessing MYFILE DATA by another program or causing           
+a CMS READY message to be displayed prior to issuing the second EXECIO          
+command would change the point at which the second command begins               
+reading.  When possible, you should specify the linenum operand                 
+explicitly.                                                                     
+                                                                                
+Another use of the SKIP option might be the execution of a CP command           
+via the CP operand to obtain a return code without displaying the               
+resulting messages or writing them to the program stack or a variable.          
+For example:                                                                    
+                                                                                
+  EXECIO * CP (SKIP STRING Q userid                                             
+                                                                                
+The userid must be uppercase.                                                   
+                                                                                
+As an alternative, specifying 0 for the "lines" operand value with the          
+CP operand also causes results not to be displayed or written to the            
+program stack.                                                                  
+                                                                                
+STEM option:                                                                    
+                                                                                
+On EXECIO operations, the STEM option allows a REXX variable array              
+to be set directly, bypassing the use of the stack. For example, if             
+you want the first 3 lines of MYFILE DATA to be assigned to REXX                
+variables: X.1, X.2, and X.3, issue:                                            
+                                                                                
+  'EXECIO 3 DISKR MYFILE DATA * 1 (STEM X.'                                     
+                                                                                
+Variable X.1 now contains the first line of MYFILE DATA, variable X.2           
+contains the second line, and variable X.3 contains the third line.             
+Variable X.0 contains the number of lines (in this example, 3).                 
+                                                                                
+The REXX variable name must be enclosed in quotes, and must be in               
+uppercase.                                                                      
+                                                                                
+For the STEM option, the maximum length variable name is 240 bytes.             
+                                                                                
+VAR option:                                                                     
+                                                                                
+On EXECIO operations, the VAR option allows a REXX variable to be               
+set directly, bypassing the use of the stack. The variable name should          
+be enclosed in quotes and must be in uppercase.                                 
+                                                                                
+For the VAR option, the maximum length variable name is 250 bytes.              

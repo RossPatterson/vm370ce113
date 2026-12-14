@@ -1,0 +1,9 @@
++----------+------------------------------------------------------------------+ 
+| SET      | ISAM      ON|OFF                                                 | 
++----------+------------------------------------------------------------------+ 
+                                                                                
+ISAM ON | OFF                                                                   
+         controls whether additional checking is performed on virtual I/O       
+         requests to DASD in order to support the OS Indexed Sequential Access  
+         Method (ISAM).  When you log on VM/370, ISAM is set according to the   
+         user's directory options; ON if ISAM was specified and OFF if not.     

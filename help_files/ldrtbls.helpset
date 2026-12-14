@@ -1,0 +1,29 @@
+SET                                                       CMS Transient command 
+                                                                                
++----------+------------------------------------------------------------------+ 
+|          |                                                                  | 
+| SET      | LDRTBLS nn                                                       | 
+|          |                                                                  | 
++----------+------------------------------------------------------------------+ 
+                                                                                
+LDRTBLS nn                                                                      
+         defines the number (nn) of pages of storage to be used for loader      
+         tables.  To ensure that the SET LDRTBLS command executes properly, it  
+         must be invoked immediately after IPL.  If SET LDRTBLS is issued at    
+         any other time, system results can be unpredictable.  By default, a    
+         virtual machine having up to 384K of addressable real storage has two  
+         pages of loader tables; a larger virtual machine has three pages,      
+         while a virtual machine 4MB or greater has sixty four pages.           
+         Each loader table page has a capacity of 204 external names.  During   
+         LOAD and INCLUDE command processing, each unique external name         
+         encountered in a TEXT deck is entered in the loader table.  The LOAD   
+         command clears the table before reading TEXT files; INCLUDE does not.  
+         This number can be changed with the SET LDRTBLS nn command provided    
+         that: (1) nn is a decimal number between 0 and 128, and (2) the        
+         virtual machine has enough storage available to allow nn pages to be   
+         used for loader tables. If these two conditions are met, nn pages are  
+         set aside for loader tables.  If you plan to change the number of      
+         pages allocated for loader tables, you should deallocate storage at    
+         the high end of storage so that the storage for the loader tables may  
+         be obtained from that area.  Usually, you can de-allocate storage by   
+         releasing one or more of the disks that were accessed.                 

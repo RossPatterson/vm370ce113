@@ -1,0 +1,7 @@
+MAKEBUF                                                     CMS Nucleus command 
+                                                                                
+Use the MAKEBUF command to create a new program stack buffer.                   
+                                                                                
++----------+------------------------------------------------------------------+ 
+| MAKEBUF  |                                                                  | 
++----------+------------------------------------------------------------------+ 

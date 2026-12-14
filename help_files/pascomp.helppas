@@ -1,0 +1,23 @@
+PASCOMP                                                   Stanford Pascal EXEC
+ 
+Run the compiler only (Pass 1).
++----------+------------------------------------------------------------------+
+| PASCOMP  | filename                                                         |
++----------+------------------------------------------------------------------+
+ 
+where:
+ 
+filename    is the name of the Pascal source file to be compiled.  The file must
+ 
+            have filetype PASCAL and must have a RECFM F, fixed record format
+            and LRECL 80, logical record length of 80.
+ 
+Usage:
+ 
+This command is normally not needed by the end user. It calls the compiler pass
+one only. It is called internally by the PASCAL EXEC.
+ 
+The result are listings and diagnose outputs and a file with the filetype of
+PCODE.
+ 
+For help on any PASCAL topic, enter HELP PASCAL topic.

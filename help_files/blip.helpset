@@ -1,0 +1,22 @@
+SET                                                       CMS Transient command 
+                                                                                
++----------+------------------------------------------------------------------+ 
+|          |                                                                  | 
+| SET      | BLIP string[(count)]|ON|OFF                                      | 
+|          |                                                                  | 
++----------+------------------------------------------------------------------+ 
+                                                                                
+BLIP string[(count)] | ON | OFF                                                 
+         defines the characters which are displayed at the terminal to indicate 
+         every 2 seconds of virtual interval time time.  This time is made up   
+         of virtual CPU time plus, if the REALTIMER option is on, self-imposed  
+         wait time.                                                             
+                                                                                
+         You can define up to 8 characters as a blip string; if you want        
+         trailing blanks, you must specify count.  ON and OFF cannot be used as 
+         BLIP characters.                                                       
+                                                                                
+         ON sets the BLIP character string to its default, which is a string of 
+         characters that rotates the typeball on a 2471 typewriter terminal.    
+                                                                                
+         OFF turns off BLIP.  This is the default for display terminals.        

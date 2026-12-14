@@ -1,0 +1,19 @@
+SET                                                       CMS Transient command 
+                                                                                
++----------+------------------------------------------------------------------+ 
+|          |                                                                  | 
+| SET      | RDYMSG LMSG|SMSG                                                 | 
+|          |                                                                  | 
++----------+------------------------------------------------------------------+ 
+                                                                                
+RDYMSG LMSG | SMSG                                                              
+         sets the CMS ready message to its long or short form.                  
+                                                                                
+         LMSG indicates that the long CMS ready message, including current and  
+         elapsed time, is used.  The format of the long Ready message is:       
+            Ready; T=s.ss/s.ss  hh:mm:ss                                        
+         where the virtual processor time (in seconds), real processor time (in 
+         seconds), and clock time are listed.                                   
+                                                                                
+         SMSG indicates that a shortened form of the CMS ready message (Ready;) 
+         which does not include the time, is used.                              

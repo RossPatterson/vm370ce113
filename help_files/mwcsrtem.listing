@@ -1,0 +1,733 @@
+1                                               EXTERNAL SYMBOL DICTIONARY                                      PAGE    1
+-SYMBOL   TYPE  ID   ADDR  LENGTH LDID                                                            ASM 0201 14.02 08/29/02
+0MWCSRTEM  SD  0001 000000 000778                                                                                        
+1                                                                                                               PAGE    2
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0                                      1          MACRO                                                          MWC00010
+                                       2 &NM      MWCERR &MF=I,                I|L|(E,ADDR)|(E,(REG))           *MWC00020
+                                                        &NUM=*-*,               NUM | (REG)                     *MWC00030
+                                                        &NUMA=*-*,              ADDR | (REG)                    *MWC00040
+                                                        &LET=*,                 LETTER | (REG)                  *MWC00050
+                                                        &LETA=*-*,              ADDR | (REG)                    *MWC00060
+                                                        &CSECT=*,               * | NAME                        *MWC00070
+                                                        &TEXT=,                 'MESSAGE-TEXT'                  *MWC00080
+                                                        &TEXTA=*-*,             ADDR | (REG)                    *MWC00090
+                                                        &COMP=YES,              YES | NO                        *MWC00100
+                                                        &DOT=YES,               YES | NO                        *MWC00110
+                                                        &SUB=,                  (TYPE,VALUE,...)                *MWC00120
+                                                        &MAXSUBS=0,             NUMBER                          *MWC00130
+                                                        &DISP=ERRMSG,       ERRMSG|TYPE|SIO|NONE|PRINT|CPCOMM   *MWC00140
+                                                        &BUFFA=*-*,             ADDR | (REG)                    *MWC00150
+                                                        &DIE=NO,                YES | NO                        *MWC00160
+                                                        &HALT=NO,               YES | NO (SAME AS 'DIE')        *MWC00170
+                                                        &RENT=YES,              YES | NO                        *MWC00180
+                                                        &TYPCALL=SVC            SVC | BALR                       MWC00190
+                                       3          LCLC  &NWTXT                                                   MWC00200
+                                       4 &NWTXT   SETC  ''''.'&SYSECT'(1,6).'&NUM'.'&LET'.' '.'&TEXT'(2,254)     MWC00210
+                                       5 &NM      DMSLN DMSHDR=NO,COMP=&COMP,DOT=&DOT,                          *MWC00220
+                                                        MF=&MF,NUM=&NUM,NUMA=&NUMA,LET=&LET,LETA=&LETA,         *MWC00230
+                                                        CSECT=&CSECT,TEXT=&NWTXT,TEXTA=&TEXTA,SUB=&SUB,         *MWC00240
+                                                        MAXSUBS=&MAXSUBS,DISP=&DISP,BUFFA=&BUFFA,DIE=&DIE,      *MWC00250
+                                                        HALT=&HALT,RENT=&RENT,TYPCALL=&TYPCALL                   MWC00260
+                                       6          MEND                                                           MWC00270
+1                                                                                                               PAGE    3
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0000000                                8 MWCSRTEM CSECT                                                          MWC00290
+                                       9 * THIS ROUTINE CONTAINS ONLY ERROR MESSAGES. IT DOES NOT SAVE REGISTERS MWC00300
+                                      10 * EXCEPT FOR R10 - CALLER'S BASE REG.                                   MWC00310
+                             00000    11          USING MWCSRTEM,R15                                             MWC00320
+ 000000 50A0 F774      00774          12          ST    R10,SAVE10     SAVE OLD BASE REG                         MWC00330
+ 000004 18AF                          13          LR    R10,R15                                                  MWC00340
+                                      14          DROP  R15                                                      MWC00350
+                             00000    15          USING MWCSRTEM,R10                                             MWC00360
+ 000006 1211                          16          LTR   R1,R1          COULD IT BE NEGATIVE?                     MWC00370
+ 000008 4740 A084      00084          17          BM    ABEND          IF IT IS                                  MWC00380
+ 00000C 5910 A080      00080          18          C     R1,AMAXCODE    BE SURE IT ISN'T TOO HIGH                 MWC00390
+ 000010 4720 A084      00084          19          BH    ABEND          PROGRAM CHECK IF SO                       MWC00400
+ 000014 47F1 A018      00018          20          B     BTAB(R1)       INTO BRANCH TABLE                         MWC00410
+ 000018 47F0 A458      00458          21 BTAB     B     ERR2E          0                                         MWC00420
+ 00001C 47F0 A088      00088          22          B     ERR9E          4                                         MWC00430
+ 000020 47F0 A49C      0049C          23          B     ERR19E         8                                         MWC00440
+ 000024 47F0 A4CA      004CA          24          B     ERR34E         12                                        MWC00450
+ 000028 47F0 A51A      0051A          25          B     ERR37E         16                                        MWC00460
+ 00002C 47F0 A0CA      000CA          26          B     ERR53E         20                                        MWC00470
+ 000030 47F0 A13E      0013E          27          B     ERR55E         24                                        MWC00480
+ 000034 47F0 A176      00176          28          B     ERR56E         28                                        MWC00490
+ 000038 47F0 A1BA      001BA          29          B     ERR58E         32                                        MWC00500
+ 00003C 47F0 A55C      0055C          30          B     ERR62E         36                                        MWC00510
+ 000040 47F0 A5A8      005A8          31          B     ERR63E         40                                        MWC00520
+ 000044 47F0 A60A      0060A          32          B     ERR70E         44                                        MWC00530
+ 000048 47F0 A646      00646          33          B     ERR71E         48                                        MWC00540
+ 00004C 47F0 A1F2      001F2          34          B     ERR104S        52                                        MWC00550
+ 000050 47F0 A262      00262          35          B     ERR105S        56                                        MWC00560
+ 000054 47F0 A322      00322          36          B     ERR110S        60                                        MWC00570
+ 000058 47F0 A392      00392          37          B     ERR113S        64                                        MWC00580
+ 00005C 47F0 A420      00420          38          B     ERR205W        68                                        MWC00590
+ 000060 47F0 A2D2      002D2          39          B     ERR215E        72                                        MWC00600
+ 000064 47F0 A3CA      003CA          40          B     ERR390E        76                                        MWC00610
+ 000068 47F0 A67A      0067A          41          B     ERR391E        80                                        MWC00620
+ 00006C 47F0 A6EA      006EA          42          B     ERR393E        84                                        MWC00630
+ 000070 47F0 A35A      0035A          43          B     ERR111S        88                                        MWC00640
+ 000074 47F0 A72C      0072C          44          B     ERR109S        92                                        MWC00650
+ 000078 47F0 A106      00106          45          B     ERR54E         96                                 MW1.06 MWC00660
+ 00007C 47F0 A5D4      005D4          46          B     ERR069E         100                               MW1.18 MWC00670
+                             00064    47 MAXCODE  EQU   *-BTAB-4                                                 MWC00680
+ 000080 00000064                      48 AMAXCODE DC    A(MAXCODE)     MAXIMUM ALLOWED CODE                      MWC00690
+ 000084 00000000                      49 ABEND    DC    F'0'           TO CAUSE PGM CHECK ON INVALID CODE        MWC00700
+1                                                                                                               PAGE    4
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0                                     51 ERR9E    MWCERR NUM=9,LET=E,SUB=(DEC,(R4)),TEXT='COLUMN ''...'' EXCEEDS*MWC00720
+                                                         RECORD LENGTH'                                          MWC00730
+ 000088                               52+ERR9E    DS    0H                                                       00099000
+ 000088 4510 A0BC      000BC          53+         BAL   1,DMSA0002                                               00113000
+ 00008C 10C0                          54+         DC    AL1(16,192)             FLAG BYTES                       00115000
+ 00008E 81                            55+         DC    AL1(DMSC0002)                                            00019000
+ 00008F 2B                            56+DMST0002 DC    AL1(DMSL0002)           LENGTH OF MESSAGE TEXT           00144000
+ 000090 D4E6C3E2D9E3F9C5              57+         DC    C'MWCSRT9E COLUMN ''...'' EXCEEDS RECORD LENGTH'         00147000
+                             0002B    58+DMSL0002 EQU   *-DMST0002-1            TEXT LENGTH                      00150000
+ 0000BC                               59+DMSA0002 DS    0H                                                       00152000
+                             00081    60+DMSC0002 EQU   129                     SUBSTITUTION CODE                00061000
+ 0000BC 1804                          61+         LR    0,R4                                                     00017000
+ 0000BE 0ACB                          62+         SVC   203                                                      00019000
+ 0000C0 FFFA                          63+         DC    H'-6'                                                    00019000
+ 0000C2 41F0 0018      00018          64          LA    R15,24         RETURN CODE = 24                          MWC00740
+ 0000C6 47F0 A76C      0076C          65          B     ERET                                                     MWC00750
+                                                                                                                         
+                                      67 ERR53E   MWCERR NUM=53,LET=E,TEXT='INVALID SORT FIELD PAIR DEFINED'     MWC00770
+ 0000CA                               68+ERR53E   DS    0H                                                       00099000
+ 0000CA 4510 A0FA      000FA          69+         BAL   1,DMSA0034                                               00113000
+ 0000CE 00C0                          70+         DC    AL1(0,192)              FLAG BYTES                       00115000
+ 0000D0 29                            71+DMST0034 DC    AL1(DMSL0034)           LENGTH OF MESSAGE TEXT           00144000
+ 0000D1 D4E6C3E2D9E3F5F3              72+         DC    C'MWCSRT53E INVALID SORT FIELD PAIR DEFINED'             00147000
+                             00029    73+DMSL0034 EQU   *-DMST0034-1            TEXT LENGTH                      00150000
+ 0000FA                               74+DMSA0034 DS    0H                                                       00152000
+ 0000FA 0ACB                          75+         SVC   203                                                      00019000
+ 0000FC FFFA                          76+         DC    H'-6'                                                    00019000
+ 0000FE 41F0 0018      00018          77          LA    R15,24         RETURN CODE = 24                          MWC00780
+ 000102 47F0 A76C      0076C          78          B     ERET                                                     MWC00790
+                                                                                                                         
+                                      80 ERR54E   MWCERR NUM=54,LET=E,TEXT='INCOMPLETE FILEID SPECIFIED'  MW1.06 MWC00810
+ 000106                               81+ERR54E   DS    0H                                                       00099000
+ 000106 4510 A132      00132          82+         BAL   1,DMSA0061                                               00113000
+ 00010A 00C0                          83+         DC    AL1(0,192)              FLAG BYTES                       00115000
+ 00010C 25                            84+DMST0061 DC    AL1(DMSL0061)           LENGTH OF MESSAGE TEXT           00144000
+ 00010D D4E6C3E2D9E3F5F4              85+         DC    C'MWCSRT54E INCOMPLETE FILEID SPECIFIED'                 00147000
+                             00025    86+DMSL0061 EQU   *-DMST0061-1            TEXT LENGTH                      00150000
+ 000132                               87+DMSA0061 DS    0H                                                       00152000
+ 000132 0ACB                          88+         SVC   203                                                      00019000
+ 000134 FFFA                          89+         DC    H'-6'                                                    00019000
+ 000136 41F0 0018      00018          90          LA    R15,24                                            MW1.06 MWC00820
+ 00013A 47F0 A76C      0076C          91          B     ERET                                              MW1.06 MWC00830
+                                                                                                                         
+                                      93 ERR55E   MWCERR               NUM=55,LET=E,SUB=(CHARA,(R2)),           ?MWC00850
+                                                        TEXT='INVALID SORT TYPE  ''..'''                         MWC00860
+ 00013E                               94+ERR55E   DS    0H                                                       00099000
+ 00013E 4510 A168      00168          95+         BAL   1,DMSA0088                                               00113000
+ 000142 10C0                          96+         DC    AL1(16,192)             FLAG BYTES                       00115000
+ 000144 C2                            97+         DC    AL1(DMSC0088)                                            00019000
+ 000145 21                            98+DMST0088 DC    AL1(DMSL0088)           LENGTH OF MESSAGE TEXT           00144000
+ 000146 D4E6C3E2D9E3F5F5              99+         DC    C'MWCSRT55E INVALID SORT TYPE  ''..'''                   00147000
+                             00021   100+DMSL0088 EQU   *-DMST0088-1            TEXT LENGTH                      00150000
+ 000168                              101+DMSA0088 DS    0H                                                       00152000
+                             000C2   102+DMSC0088 EQU   194                     SUBSTITUTION CODE                00061000
+ 000168 1802                         103+         LR    0,R2                                                     00017000
+1                                                                                                               PAGE    5
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+000016A 0ACB                         104+         SVC   203                                                      00019000
+ 00016C FFFA                         105+         DC    H'-6'                                                    00019000
+ 00016E 41F0 0018      00018         106          LA    R15,24         RETURN CODE                               MWC00870
+ 000172 47F0 A76C      0076C         107          B     ERET                                                     MWC00880
+                                     108 ERR56E   MWCERR               NUM=56,LET=E,SUB=(CHARA,(R2)),           ?MWC00890
+                                                        TEXT='INVALID SEQUENCE SPECIFICATION  ''..'''            MWC00900
+ 000176                              109+ERR56E   DS    0H                                                       00099000
+ 000176 4510 A1AC      001AC         110+         BAL   1,DMSA0120                                               00113000
+ 00017A 10C0                         111+         DC    AL1(16,192)             FLAG BYTES                       00115000
+ 00017C C2                           112+         DC    AL1(DMSC0120)                                            00019000
+ 00017D 2E                           113+DMST0120 DC    AL1(DMSL0120)           LENGTH OF MESSAGE TEXT           00144000
+ 00017E D4E6C3E2D9E3F5F6             114+         DC    C'MWCSRT56E INVALID SEQUENCE SPECIFICATION  ''..'''      00147000
+                             0002E   115+DMSL0120 EQU   *-DMST0120-1            TEXT LENGTH                      00150000
+ 0001AC                              116+DMSA0120 DS    0H                                                       00152000
+                             000C2   117+DMSC0120 EQU   194                     SUBSTITUTION CODE                00061000
+ 0001AC 1802                         118+         LR    0,R2                                                     00017000
+ 0001AE 0ACB                         119+         SVC   203                                                      00019000
+ 0001B0 FFFA                         120+         DC    H'-6'                                                    00019000
+ 0001B2 41F0 0018      00018         121          LA    R15,24         RETURN CODE                               MWC00910
+ 0001B6 47F0 A76C      0076C         122          B     ERET                                                     MWC00920
+                                                                                                                         
+                                     124 ERR58E   MWCERR               NUM=58,LET=E,                            ?MWC00940
+                                                        TEXT='END-OF-FILE OR END-OF-TAPE'                        MWC00950
+ 0001BA                              125+ERR58E   DS    0H                                                       00099000
+ 0001BA 4510 A1E6      001E6         126+         BAL   1,DMSA0152                                               00113000
+ 0001BE 00C0                         127+         DC    AL1(0,192)              FLAG BYTES                       00115000
+ 0001C0 24                           128+DMST0152 DC    AL1(DMSL0152)           LENGTH OF MESSAGE TEXT           00144000
+ 0001C1 D4E6C3E2D9E3F5F8             129+         DC    C'MWCSRT58E END-OF-FILE OR END-OF-TAPE'                  00147000
+                             00024   130+DMSL0152 EQU   *-DMST0152-1            TEXT LENGTH                      00150000
+ 0001E6                              131+DMSA0152 DS    0H                                                       00152000
+ 0001E6 0ACB                         132+         SVC   203                                                      00019000
+ 0001E8 FFFA                         133+         DC    H'-6'                                                    00019000
+ 0001EA 41F0 0028      00028         134          LA    R15,40                                                   MWC00960
+ 0001EE 47F0 A76C      0076C         135          B     ERET                                                     MWC00970
+                                                                                                                         
+                                     137 ERR104S  MWCERR NUM=104,LET=S,SUB=(DEC,(R0),CHAR8A,(R2)),              *MWC00990
+                                                        TEXT='ERROR ''..'' READING FILE ''....................''*MWC01000
+                                                         FROM DISK',RENT=NO                                V0314 MWC01010
+ 0001F2                              138+ERR104S  DS    0H                                                       00099000
+ 0001F2 4510 A246      00246         139+         BAL   1,DMSA0179                                               00113000
+ 0001F6 08C0                         140+         DC    AL1(8,192)              FLAG BYTES                       00115000
+ 0001F8 0000000000000000             141+         DC    (2)XL5'00'                                               00019000
+ 000202 43                           142+DMST0179 DC    AL1(DMSL0179)           LENGTH OF MESSAGE TEXT           00144000
+ 000203 D4E6C3E2D9E3F1F0             143+         DC    C'MWCSRT104S ERROR ''..'' READING FILE ''...............X00147000
+ 00020B F4E240C5D9D9D6D9                +               .....'' FROM DISK'                                               
+                             00043   144+DMSL0179 EQU   *-DMST0179-1            TEXT LENGTH                      00150000
+ 000246                              145+DMSA0179 DS    0H                                                       00152000
+ 000246 9201 1002      00002         146+         MVI   2(1),1                  SET OPTION CODE                  00093000
+ 00024A BE0F 1003      00003         147+         STCM  R0,B'1111',3(1)                                          00015000
+ 00024E 92C4 1007      00007         148+         MVI   7(1),196                SET OPTION CODE                  00093000
+ 000252 BE27 1008      00008         149+         STCM  R2,B'0111',8(1)                                          00015000
+ 000256 0ACB                         150+         SVC   203                                                      00019000
+ 000258 FFFA                         151+         DC    H'-6'                                                    00019000
+ 00025A 41F0 0064      00064         152          LA    R15,100             RETURN CODE = 100                    MWC01020
+ 00025E 47F0 A76C      0076C         153          B     ERET                                                     MWC01030
+1                                                                                                               PAGE    6
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0                                    155 ERR105S  MWCERR NUM=105,LET=S,SUB=(DEC,(R0),CHAR8A,(R2)),              *MWC01050
+                                                        TEXT='ERROR ''...'' WRITING FILE ''....................'*MWC01060
+                                                        ' ON DISK',RENT=NO                                       MWC01070
+ 000262                              156+ERR105S  DS    0H                                                       00099000
+ 000262 4510 A2B6      002B6         157+         BAL   1,DMSA0228                                               00113000
+ 000266 08C0                         158+         DC    AL1(8,192)              FLAG BYTES                       00115000
+ 000268 0000000000000000             159+         DC    (2)XL5'00'                                               00019000
+ 000272 42                           160+DMST0228 DC    AL1(DMSL0228)           LENGTH OF MESSAGE TEXT           00144000
+ 000273 D4E6C3E2D9E3F1F0             161+         DC    C'MWCSRT105S ERROR ''...'' WRITING FILE ''..............X00147000
+ 00027B F5E240C5D9D9D6D9                +               ......'' ON DISK'                                                
+                             00042   162+DMSL0228 EQU   *-DMST0228-1            TEXT LENGTH                      00150000
+ 0002B6                              163+DMSA0228 DS    0H                                                       00152000
+ 0002B6 9201 1002      00002         164+         MVI   2(1),1                  SET OPTION CODE                  00093000
+ 0002BA BE0F 1003      00003         165+         STCM  R0,B'1111',3(1)                                          00015000
+ 0002BE 92C4 1007      00007         166+         MVI   7(1),196                SET OPTION CODE                  00093000
+ 0002C2 BE27 1008      00008         167+         STCM  R2,B'0111',8(1)                                          00015000
+ 0002C6 0ACB                         168+         SVC   203                                                      00019000
+ 0002C8 FFFA                         169+         DC    H'-6'                                                    00019000
+ 0002CA 41F0 0064      00064         170          LA    R15,100             RETURN CODE = 100                    MWC01080
+ 0002CE 47F0 A76C      0076C         171          B     ERET                                                     MWC01090
+                                                                                                                         
+                                     173 ERR215E  MWCERR  NUM=215,LET=E,SUB=(DEC,(R9)),                         ?MWC01110
+                                                        TEXT='SORT TOO LARGE - INCREASE MACH. SIZE BY .....K'    MWC01120
+ 0002D2                              174+ERR215E  DS    0H                                                       00099000
+ 0002D2 4510 A314      00314         175+         BAL   1,DMSA0277                                               00113000
+ 0002D6 10C0                         176+         DC    AL1(16,192)             FLAG BYTES                       00115000
+ 0002D8 81                           177+         DC    AL1(DMSC0277)                                            00019000
+ 0002D9 39                           178+DMST0277 DC    AL1(DMSL0277)           LENGTH OF MESSAGE TEXT           00144000
+ 0002DA D4E6C3E2D9E3F2F1             179+         DC    C'MWCSRT215E SORT TOO LARGE - INCREASE MACH. SIZE BY ...X00147000
+ 0002E2 F5C540E2D6D9E340                +               ..K'                                                             
+                             00039   180+DMSL0277 EQU   *-DMST0277-1            TEXT LENGTH                      00150000
+ 000314                              181+DMSA0277 DS    0H                                                       00152000
+                             00081   182+DMSC0277 EQU   129                     SUBSTITUTION CODE                00061000
+ 000314 1809                         183+         LR    0,R9                                                     00017000
+ 000316 0ACB                         184+         SVC   203                                                      00019000
+ 000318 FFFA                         185+         DC    H'-6'                                                    00019000
+ 00031A 41F0 0028      00028         186          LA    R15,40         RETURN CODE = 40                          MWC01130
+ 00031E 47F0 A76C      0076C         187          B     ERET                                                     MWC01140
+                                                                                                                         
+                                     189 ERR110S  MWCERR               NUM=110,LET=S,SUB=(CHARA,(R2)),          ?MWC01160
+                                                        TEXT='ERROR READING .........'                           MWC01170
+ 000322                              190+ERR110S  DS    0H                                                       00099000
+ 000322 4510 A34C      0034C         191+         BAL   1,DMSA0309                                               00113000
+ 000326 10C0                         192+         DC    AL1(16,192)             FLAG BYTES                       00115000
+ 000328 C2                           193+         DC    AL1(DMSC0309)                                            00019000
+ 000329 22                           194+DMST0309 DC    AL1(DMSL0309)           LENGTH OF MESSAGE TEXT           00144000
+ 00032A D4E6C3E2D9E3F1F1             195+         DC    C'MWCSRT110S ERROR READING .........'                    00147000
+                             00022   196+DMSL0309 EQU   *-DMST0309-1            TEXT LENGTH                      00150000
+ 00034C                              197+DMSA0309 DS    0H                                                       00152000
+                             000C2   198+DMSC0309 EQU   194                     SUBSTITUTION CODE                00061000
+ 00034C 1802                         199+         LR    0,R2                                                     00017000
+ 00034E 0ACB                         200+         SVC   203                                                      00019000
+ 000350 FFFA                         201+         DC    H'-6'                                                    00019000
+ 000352 41F0 0064      00064         202          LA    R15,100                                                  MWC01180
+ 000356 47F0 A76C      0076C         203          B     ERET                                                     MWC01190
+1                                                                                                               PAGE    7
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0                                    205 ERR111S  MWCERR  TEXT='ERROR WRITING .........',                       ?MWC01210
+                                                        NUM=111,LET=S,SUB=(CHARA,(R2))                           MWC01220
+ 00035A                              206+ERR111S  DS    0H                                                       00099000
+ 00035A 4510 A384      00384         207+         BAL   1,DMSA0341                                               00113000
+ 00035E 10C0                         208+         DC    AL1(16,192)             FLAG BYTES                       00115000
+ 000360 C2                           209+         DC    AL1(DMSC0341)                                            00019000
+ 000361 22                           210+DMST0341 DC    AL1(DMSL0341)           LENGTH OF MESSAGE TEXT           00144000
+ 000362 D4E6C3E2D9E3F1F1             211+         DC    C'MWCSRT111S ERROR WRITING .........'                    00147000
+                             00022   212+DMSL0341 EQU   *-DMST0341-1            TEXT LENGTH                      00150000
+ 000384                              213+DMSA0341 DS    0H                                                       00152000
+                             000C2   214+DMSC0341 EQU   194                     SUBSTITUTION CODE                00061000
+ 000384 1802                         215+         LR    0,R2                                                     00017000
+ 000386 0ACB                         216+         SVC   203                                                      00019000
+ 000388 FFFA                         217+         DC    H'-6'                                                    00019000
+ 00038A 41F0 0064      00064         218          LA    R15,100                                                  MWC01230
+ 00038E 47F0 A76C      0076C         219          B     ERET                                                     MWC01240
+                                     220 ERR113S  MWCERR               NUM=113,LET=S,SUB=(CHARA,(R2)),          ?MWC01250
+                                                        TEXT='......... NOT ATTACHED'                            MWC01260
+ 000392                              221+ERR113S  DS    0H                                                       00099000
+ 000392 4510 A3BC      003BC         222+         BAL   1,DMSA0373                                               00113000
+ 000396 10C0                         223+         DC    AL1(16,192)             FLAG BYTES                       00115000
+ 000398 C2                           224+         DC    AL1(DMSC0373)                                            00019000
+ 000399 21                           225+DMST0373 DC    AL1(DMSL0373)           LENGTH OF MESSAGE TEXT           00144000
+ 00039A D4E6C3E2D9E3F1F1             226+         DC    C'MWCSRT113S ......... NOT ATTACHED'                     00147000
+                             00021   227+DMSL0373 EQU   *-DMST0373-1            TEXT LENGTH                      00150000
+ 0003BC                              228+DMSA0373 DS    0H                                                       00152000
+                             000C2   229+DMSC0373 EQU   194                     SUBSTITUTION CODE                00061000
+ 0003BC 1802                         230+         LR    0,R2                                                     00017000
+ 0003BE 0ACB                         231+         SVC   203                                                      00019000
+ 0003C0 FFFA                         232+         DC    H'-6'                                                    00019000
+ 0003C2 41F0 0064      00064         233          LA    R15,100                                                  MWC01270
+ 0003C6 47F0 A76C      0076C         234          B     ERET                                                     MWC01280
+                                     235 ERR390E  MWCERR               NUM=390,LET=E,SUB=(DECA,(R2)),           ?MWC01290
+                                                        TEXT='INPUT BLOCKSIZE ...... NOT INTEGRAL MULTIPLE OF LR?MWC01300
+                                                        ECL'                                                     MWC01310
+ 0003CA                              236+ERR390E  DS    0H                                                       00099000
+ 0003CA 4510 A412      00412         237+         BAL   1,DMSA0405                                               00113000
+ 0003CE 10C0                         238+         DC    AL1(16,192)             FLAG BYTES                       00115000
+ 0003D0 C1                           239+         DC    AL1(DMSC0405)                                            00019000
+ 0003D1 40                           240+DMST0405 DC    AL1(DMSL0405)           LENGTH OF MESSAGE TEXT           00144000
+ 0003D2 D4E6C3E2D9E3F3F9             241+         DC    C'MWCSRT390E INPUT BLOCKSIZE ...... NOT INTEGRAL MULTIPLX00147000
+ 0003DA F0C540C9D5D7E4E3                +               E OF LRECL'                                                      
+                             00040   242+DMSL0405 EQU   *-DMST0405-1            TEXT LENGTH                      00150000
+ 000412                              243+DMSA0405 DS    0H                                                       00152000
+                             000C1   244+DMSC0405 EQU   193                     SUBSTITUTION CODE                00061000
+ 000412 1802                         245+         LR    0,R2                                                     00017000
+ 000414 0ACB                         246+         SVC   203                                                      00019000
+ 000416 FFFA                         247+         DC    H'-6'                                                    00019000
+ 000418 41F0 005A      0005A         248          LA    R15,90         RETURN CODE                               MWC01320
+ 00041C 47F0 A76C      0076C         249          B     ERET                                                     MWC01330
+                                                                                                                         
+                                     251 ERR205W  MWCERR    NUM=205,LET=W,TEXT='READER EMPTY OR NOT READY'       MWC01350
+ 000420                              252+ERR205W  DS    0H                                                       00099000
+ 000420 4510 A44C      0044C         253+         BAL   1,DMSA0437                                               00113000
+ 000424 00C0                         254+         DC    AL1(0,192)              FLAG BYTES                       00115000
+1                                                                                                               PAGE    8
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0000426 24                           255+DMST0437 DC    AL1(DMSL0437)           LENGTH OF MESSAGE TEXT           00144000
+ 000427 D4E6C3E2D9E3F2F0             256+         DC    C'MWCSRT205W READER EMPTY OR NOT READY'                  00147000
+                             00024   257+DMSL0437 EQU   *-DMST0437-1            TEXT LENGTH                      00150000
+ 00044C                              258+DMSA0437 DS    0H                                                       00152000
+ 00044C 0ACB                         259+         SVC   203                                                      00019000
+ 00044E FFFA                         260+         DC    H'-6'                                                    00019000
+ 000450 41F0 0008      00008         261          LA    R15,8          RETURN CODE                               MWC01360
+ 000454 47F0 A76C      0076C         262          B     ERET                                                     MWC01370
+                                     263 ERR2E    MWCERR NUM=2,LET=E,SUB=(CHAR8A,(R2)),                         *MWC01380
+                                                        TEXT='FILE ''....................'' NOT FOUND'           MWC01390
+ 000458                              264+ERR2E    DS    0H                                                       00099000
+ 000458 4510 A48E      0048E         265+         BAL   1,DMSA0464                                               00113000
+ 00045C 10C0                         266+         DC    AL1(16,192)             FLAG BYTES                       00115000
+ 00045E C4                           267+         DC    AL1(DMSC0464)                                            00019000
+ 00045F 2E                           268+DMST0464 DC    AL1(DMSL0464)           LENGTH OF MESSAGE TEXT           00144000
+ 000460 D4E6C3E2D9E3F2C5             269+         DC    C'MWCSRT2E FILE ''....................'' NOT FOUND'      00147000
+                             0002E   270+DMSL0464 EQU   *-DMST0464-1            TEXT LENGTH                      00150000
+ 00048E                              271+DMSA0464 DS    0H                                                       00152000
+                             000C4   272+DMSC0464 EQU   196                     SUBSTITUTION CODE                00061000
+ 00048E 1802                         273+         LR    0,R2                                                     00017000
+ 000490 0ACB                         274+         SVC   203                                                      00019000
+ 000492 FFFA                         275+         DC    H'-6'                                                    00019000
+ 000494 41F0 001C      0001C         276          LA    R15,28              RETURN CODE = 28                     MWC01400
+ 000498 47F0 A76C      0076C         277          B     ERET                                                     MWC01410
+0                                                                                                                        
+                                     279 ERR19E   MWCERR NUM=19,LET=E,TEXT='IDENTICAL FILEIDS'                   MWC01430
+ 00049C                              280+ERR19E   DS    0H                                                       00099000
+ 00049C 4510 A4BE      004BE         281+         BAL   1,DMSA0496                                               00113000
+ 0004A0 00C0                         282+         DC    AL1(0,192)              FLAG BYTES                       00115000
+ 0004A2 1B                           283+DMST0496 DC    AL1(DMSL0496)           LENGTH OF MESSAGE TEXT           00144000
+ 0004A3 D4E6C3E2D9E3F1F9             284+         DC    C'MWCSRT19E IDENTICAL FILEIDS'                           00147000
+                             0001B   285+DMSL0496 EQU   *-DMST0496-1            TEXT LENGTH                      00150000
+ 0004BE                              286+DMSA0496 DS    0H                                                       00152000
+ 0004BE 0ACB                         287+         SVC   203                                                      00019000
+ 0004C0 FFFA                         288+         DC    H'-6'                                                    00019000
+ 0004C2 41F0 0018      00018         289          LA    R15,24              RETURN CODE = 24                     MWC01440
+ 0004C6 47F0 A76C      0076C         290          B     ERET                                                     MWC01450
+0                                                                                                                        
+                                     292 ERR34E   MWCERR NUM=34,LET=E,SUB=(CHAR8A,(R2)),                        *MWC01470
+                                                        TEXT='FILE ''....................'' IS NOT FIXED LENGTH' MWC01480
+ 0004CA                              293+ERR34E   DS    0H                                                       00099000
+ 0004CA 4510 A50C      0050C         294+         BAL   1,DMSA0523                                               00113000
+ 0004CE 10C0                         295+         DC    AL1(16,192)             FLAG BYTES                       00115000
+ 0004D0 C4                           296+         DC    AL1(DMSC0523)                                            00019000
+ 0004D1 39                           297+DMST0523 DC    AL1(DMSL0523)           LENGTH OF MESSAGE TEXT           00144000
+ 0004D2 D4E6C3E2D9E3F3F4             298+         DC    C'MWCSRT34E FILE ''....................'' IS NOT FIXED LX00147000
+ 0004DA C540C6C9D3C5407D                +               ENGTH'                                                           
+                             00039   299+DMSL0523 EQU   *-DMST0523-1            TEXT LENGTH                      00150000
+ 00050C                              300+DMSA0523 DS    0H                                                       00152000
+                             000C4   301+DMSC0523 EQU   196                     SUBSTITUTION CODE                00061000
+ 00050C 1802                         302+         LR    0,R2                                                     00017000
+ 00050E 0ACB                         303+         SVC   203                                                      00019000
+ 000510 FFFA                         304+         DC    H'-6'                                                    00019000
+1                                                                                                               PAGE    9
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0000512 41F0 0020      00020         305          LA    R15,32              RETURN CODE = 32                     MWC01490
+ 000516 47F0 A76C      0076C         306          B     ERET                                                     MWC01500
+0                                                                                                                        
+                                     308 ERR37E   MWCERR NUM=37,LET=E,SUB=(CHARA,(R2)),                         *MWC01520
+                                                        TEXT='DISK ''..'' IS READ/ONLY'                          MWC01530
+ 00051A                              309+ERR37E   DS    0H                                                       00099000
+ 00051A 4510 A542      00542         310+         BAL   1,DMSA0555                                               00113000
+ 00051E 10C0                         311+         DC    AL1(16,192)             FLAG BYTES                       00115000
+ 000520 C2                           312+         DC    AL1(DMSC0555)                                            00019000
+ 000521 20                           313+DMST0555 DC    AL1(DMSL0555)           LENGTH OF MESSAGE TEXT           00144000
+ 000522 D4E6C3E2D9E3F3F7             314+         DC    C'MWCSRT37E DISK ''..'' IS READ/ONLY'                    00147000
+                             00020   315+DMSL0555 EQU   *-DMST0555-1            TEXT LENGTH                      00150000
+ 000542                              316+DMSA0555 DS    0H                                                       00152000
+                             000C2   317+DMSC0555 EQU   194                     SUBSTITUTION CODE                00061000
+ 000542 1802                         318+         LR    0,R2                                                     00017000
+ 000544 0ACB                         319+         SVC   203                                                      00019000
+ 000546 FFFA                         320+         DC    H'-6'                                                    00019000
+ 000548 41F0 0024      00024         321          LA    R15,36              RETURN CODE = 36                     MWC01540
+ 00054C 47F0 A76C      0076C         322          B     ERET                                                     MWC01550
+0                                                                                                                        
+ 000550 4120 1008      00008         324 ERR62I   LA    R2,8(,R1)      POINT TO INPUT FILEID                     MWC01570
+ 000554 47F0 A55C      0055C         325          B     ERR62E                                                   MWC01580
+ 000558 4120 1020      00020         326 ERR62O   LA    R2,32(,R1)     POINT TO OUTPUT FILEID                    MWC01590
+                                     327 *                                                                       MWC01600
+                                     328 ERR62E   MWCERR NUM=62,LET=E,SUB=(CHAR8A,(R2)),TEXT='INVALID ''*'' IN F*MWC01610
+                                                        ILEID ''....................'''                          MWC01620
+ 00055C                              329+ERR62E   DS    0H                                                       00099000
+ 00055C 4510 A59A      0059A         330+         BAL   1,DMSA0587                                               00113000
+ 000560 10C0                         331+         DC    AL1(16,192)             FLAG BYTES                       00115000
+ 000562 C4                           332+         DC    AL1(DMSC0587)                                            00019000
+ 000563 36                           333+DMST0587 DC    AL1(DMSL0587)           LENGTH OF MESSAGE TEXT           00144000
+ 000564 D4E6C3E2D9E3F6F2             334+         DC    C'MWCSRT62E INVALID ''*'' IN FILEID ''..................X00147000
+ 00056C C540C9D5E5C1D3C9                +               ..'''                                                            
+                             00036   335+DMSL0587 EQU   *-DMST0587-1            TEXT LENGTH                      00150000
+ 00059A                              336+DMSA0587 DS    0H                                                       00152000
+                             000C4   337+DMSC0587 EQU   196                     SUBSTITUTION CODE                00061000
+ 00059A 1802                         338+         LR    0,R2                                                     00017000
+ 00059C 0ACB                         339+         SVC   203                                                      00019000
+ 00059E FFFA                         340+         DC    H'-6'                                                    00019000
+ 0005A0 41F0 0014      00014         341          LA    R15,20              RETURN CODE = 20                     MWC01630
+ 0005A4 47F0 A76C      0076C         342          B     ERET                                                     MWC01640
+0                                                                                                                        
+                                     344 ERR63E   MWCERR NUM=63,LET=E,TEXT='NO LIST ENTERED'                     MWC01660
+ 0005A8                              345+ERR63E   DS    0H                                                       00099000
+ 0005A8 4510 A5C8      005C8         346+         BAL   1,DMSA0619                                               00113000
+ 0005AC 00C0                         347+         DC    AL1(0,192)              FLAG BYTES                       00115000
+ 0005AE 19                           348+DMST0619 DC    AL1(DMSL0619)           LENGTH OF MESSAGE TEXT           00144000
+ 0005AF D4E6C3E2D9E3F6F3             349+         DC    C'MWCSRT63E NO LIST ENTERED'                             00147000
+                             00019   350+DMSL0619 EQU   *-DMST0619-1            TEXT LENGTH                      00150000
+ 0005C8                              351+DMSA0619 DS    0H                                                       00152000
+ 0005C8 0ACB                         352+         SVC   203                                                      00019000
+ 0005CA FFFA                         353+         DC    H'-6'                                                    00019000
+1                                                                                                               PAGE   10
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+00005CC 41F0 0028      00028         354          LA    R15,40              RETURN CODE = 40                     MWC01670
+ 0005D0 47F0 A76C      0076C         355          B     ERET                                                     MWC01680
+0                                                                                                                        
+                                     357 ERR069E  MWCERR NUM=69,LET=E,SUB=(CHARA,(R2)),TEXT='DISK ''..'' NOT ACC?MWC01700
+                                                        ESSED'                                            MW1.18 MWC01710
+ 0005D4                              358+ERR069E  DS    0H                                                       00099000
+ 0005D4 4510 A5FC      005FC         359+         BAL   1,DMSA0646                                               00113000
+ 0005D8 10C0                         360+         DC    AL1(16,192)             FLAG BYTES                       00115000
+ 0005DA C2                           361+         DC    AL1(DMSC0646)                                            00019000
+ 0005DB 20                           362+DMST0646 DC    AL1(DMSL0646)           LENGTH OF MESSAGE TEXT           00144000
+ 0005DC D4E6C3E2D9E3F6F9             363+         DC    C'MWCSRT69E DISK ''..'' NOT ACCESSED'                    00147000
+                             00020   364+DMSL0646 EQU   *-DMST0646-1            TEXT LENGTH                      00150000
+ 0005FC                              365+DMSA0646 DS    0H                                                       00152000
+                             000C2   366+DMSC0646 EQU   194                     SUBSTITUTION CODE                00061000
+ 0005FC 1802                         367+         LR    0,R2                                                     00017000
+ 0005FE 0ACB                         368+         SVC   203                                                      00019000
+ 000600 FFFA                         369+         DC    H'-6'                                                    00019000
+ 000602 41F0 0024      00024         370          LA    R15,36                    RETURN CODE = 36        MW1.18 MWC01720
+ 000606 47F0 A76C      0076C         371          B     ERET                                              MW1.18 MWC01730
+                                     372 ERR70E   MWCERR NUM=70,LET=E,SUB=(CHARA,(R2)),TEXT='INVALID PARAMETER '*MWC01740
+                                                        '........'''                                             MWC01750
+ 00060A                              373+ERR70E   DS    0H                                                       00099000
+ 00060A 4510 A638      00638         374+         BAL   1,DMSA0678                                               00113000
+ 00060E 10C0                         375+         DC    AL1(16,192)             FLAG BYTES                       00115000
+ 000610 C2                           376+         DC    AL1(DMSC0678)                                            00019000
+ 000611 26                           377+DMST0678 DC    AL1(DMSL0678)           LENGTH OF MESSAGE TEXT           00144000
+ 000612 D4E6C3E2D9E3F7F0             378+         DC    C'MWCSRT70E INVALID PARAMETER ''........'''              00147000
+                             00026   379+DMSL0678 EQU   *-DMST0678-1            TEXT LENGTH                      00150000
+ 000638                              380+DMSA0678 DS    0H                                                       00152000
+                             000C2   381+DMSC0678 EQU   194                     SUBSTITUTION CODE                00061000
+ 000638 1802                         382+         LR    0,R2                                                     00017000
+ 00063A 0ACB                         383+         SVC   203                                                      00019000
+ 00063C FFFA                         384+         DC    H'-6'                                                    00019000
+ 00063E 41F0 0018      00018         385          LA    R15,24              RETURN CODE = 24                     MWC01760
+ 000642 47F0 A76C      0076C         386          B     ERET                                                     MWC01770
+0                                                                                                                        
+                                     388 ERR71E   MWCERR NUM=71,LET=E,TEXT='INVALID PARAMETER LIST'              MWC01790
+ 000646                              389+ERR71E   DS    0H                                                       00099000
+ 000646 4510 A66E      0066E         390+         BAL   1,DMSA0710                                               00113000
+ 00064A 00C0                         391+         DC    AL1(0,192)              FLAG BYTES                       00115000
+ 00064C 20                           392+DMST0710 DC    AL1(DMSL0710)           LENGTH OF MESSAGE TEXT           00144000
+ 00064D D4E6C3E2D9E3F7F1             393+         DC    C'MWCSRT71E INVALID PARAMETER LIST'                      00147000
+                             00020   394+DMSL0710 EQU   *-DMST0710-1            TEXT LENGTH                      00150000
+ 00066E                              395+DMSA0710 DS    0H                                                       00152000
+ 00066E 0ACB                         396+         SVC   203                                                      00019000
+ 000670 FFFA                         397+         DC    H'-6'                                                    00019000
+ 000672 41F0 0018      00018         398          LA   R15,24                                                    MWC01800
+ 000676 47F0 A76C      0076C         399          B    ERET                                                      MWC01810
+                                     400 ERR391E  MWCERR  TEXT='INVALID RETURN CODE ... FROM ... FLAGS ....',   ?MWC01820
+                                                        NUM=391,LET=E,SUB=(DEC,(R0),CHARA,(R3),HEXA,(R2)),      ?MWC01830
+                                                        RENT=NO                                                  MWC01840
+ 00067A                              401+ERR391E  DS    0H                                                       00099000
+ 00067A 4510 A6C6      006C6         402+         BAL   1,DMSA0737                                               00113000
+1                                                                                                               PAGE   11
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+000067E 08C0                         403+         DC    AL1(8,192)              FLAG BYTES                       00115000
+ 000680 0000000000000000             404+         DC    (3)XL5'00'                                               00019000
+ 00068F 36                           405+DMST0737 DC    AL1(DMSL0737)           LENGTH OF MESSAGE TEXT           00144000
+ 000690 D4E6C3E2D9E3F3F9             406+         DC    C'MWCSRT391E INVALID RETURN CODE ... FROM ... FLAGS ....X00147000
+ 000698 F1C540C9D5E5C1D3                +               '                                                                
+                             00036   407+DMSL0737 EQU   *-DMST0737-1            TEXT LENGTH                      00150000
+ 0006C6                              408+DMSA0737 DS    0H                                                       00152000
+ 0006C6 9201 1002      00002         409+         MVI   2(1),1                  SET OPTION CODE                  00093000
+ 0006CA BE0F 1003      00003         410+         STCM  R0,B'1111',3(1)                                          00015000
+ 0006CE 9242 1007      00007         411+         MVI   7(1),66                 SET OPTION CODE                  00093000
+ 0006D2 BE37 1008      00008         412+         STCM  R3,B'0111',8(1)                                          00015000
+ 0006D6 92C0 100B      0000B         413+         MVI   11(1),192               SET OPTION CODE                  00093000
+ 0006DA BE27 100C      0000C         414+         STCM  R2,B'0111',12(1)                                         00015000
+ 0006DE 0ACB                         415+         SVC   203                                                      00019000
+ 0006E0 FFFA                         416+         DC    H'-6'                                                    00019000
+ 0006E2 41F0 0010      00010         417          LA    R15,16         RETURN CODE                               MWC01850
+ 0006E6 47F0 A76C      0076C         418          B     ERET                                                     MWC01860
+                                     419 ERR393E  MWCERR  TEXT='INVALID NUMERIC FIELD ''........''',            ?MWC01870
+                                                        NUM=393,LET=E,SUB=(CHARA,(R2))                           MWC01880
+ 0006EA                              420+ERR393E  DS    0H                                                       00099000
+ 0006EA 4510 A71E      0071E         421+         BAL   1,DMSA0793                                               00113000
+ 0006EE 10C0                         422+         DC    AL1(16,192)             FLAG BYTES                       00115000
+ 0006F0 C2                           423+         DC    AL1(DMSC0793)                                            00019000
+ 0006F1 2B                           424+DMST0793 DC    AL1(DMSL0793)           LENGTH OF MESSAGE TEXT           00144000
+ 0006F2 D4E6C3E2D9E3F3F9             425+         DC    C'MWCSRT393E INVALID NUMERIC FIELD ''........'''         00147000
+                             0002B   426+DMSL0793 EQU   *-DMST0793-1            TEXT LENGTH                      00150000
+ 00071E                              427+DMSA0793 DS    0H                                                       00152000
+                             000C2   428+DMSC0793 EQU   194                     SUBSTITUTION CODE                00061000
+ 00071E 1802                         429+         LR    0,R2                                                     00017000
+ 000720 0ACB                         430+         SVC   203                                                      00019000
+ 000722 FFFA                         431+         DC    H'-6'                                                    00019000
+ 000724 41F0 0020      00020         432          LA    R15,32         RETURN CODE                               MWC01890
+ 000728 47F0 A76C      0076C         433          B     ERET                                                     MWC01900
+                                     434 ERR109S  MWCERR  NUM=109,LET=S,                                        ?MWC01910
+                                                        TEXT='VIRTUAL STORAGE CAPACITY EXCEEDED'                 MWC01920
+ 00072C                              435+ERR109S  DS    0H                                                       00099000
+ 00072C 4510 A760      00760         436+         BAL   1,DMSA0825                                               00113000
+ 000730 00C0                         437+         DC    AL1(0,192)              FLAG BYTES                       00115000
+ 000732 2C                           438+DMST0825 DC    AL1(DMSL0825)           LENGTH OF MESSAGE TEXT           00144000
+ 000733 D4E6C3E2D9E3F1F0             439+         DC    C'MWCSRT109S VIRTUAL STORAGE CAPACITY EXCEEDED'          00147000
+                             0002C   440+DMSL0825 EQU   *-DMST0825-1            TEXT LENGTH                      00150000
+ 000760                              441+DMSA0825 DS    0H                                                       00152000
+ 000760 0ACB                         442+         SVC   203                                                      00019000
+ 000762 FFFA                         443+         DC    H'-6'                                                    00019000
+ 000764 41F0 0068      00068         444          LA    R15,104        RETURN CODE                               MWC01930
+ 000768 47F0 A76C      0076C         445          B     ERET                                                     MWC01940
+ 00076C 58A0 A774      00774         446 ERET     L     R10,SAVE10                                               MWC01950
+ 000770 07FE                         447          BR    R14            BACK                                      MWC01960
+ 000772 0000                                                                                                             
+ 000774 FFFFFFFF                     448 SAVE10   DC    F'-1'                                                    MWC01970
+1                                                                                                               PAGE   12
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0                                    450          REGEQU                                                         MWC01990
+                                     451+         PUSH  PRINT                                                    00002200
+                                     452+*                                                                       00003000
+                                     453+***      SYMBOLIC REGISTER EQUATES                                      00004000
+                                     454+*                                                                       00005000
+0                                                                                                                        
+                                     456+* GENERAL PURPOSE REGISTERS                                             00007000
+                                                                                                                         
+                             00000   458+R0       EQU   0                                                        00009000
+                             00001   459+R1       EQU   1                                                        00010000
+                             00002   460+R2       EQU   2                                                        00011000
+                             00003   461+R3       EQU   3                                                        00012000
+                             00004   462+R4       EQU   4                                                        00013000
+                             00005   463+R5       EQU   5                                                        00014000
+                             00006   464+R6       EQU   6                                                        00015000
+                             00007   465+R7       EQU   7                                                        00016000
+                             00008   466+R8       EQU   8                                                        00017000
+                             00009   467+R9       EQU   9                                                        00018000
+                             0000A   468+R10      EQU   10                                                       00019000
+                             0000B   469+R11      EQU   11                                                       00020000
+                             0000C   470+R12      EQU   12                                                       00021000
+                             0000D   471+R13      EQU   13                                                       00022000
+                             0000E   472+R14      EQU   14                                                       00023000
+                             0000F   473+R15      EQU   15                                                       00024000
+                                                                                                                         
+                                     475+* FLOATING POINT REGISTERS                                              00026000
+                                                                                                                         
+                             00000   477+F0       EQU   0                                                        00028000
+                             00002   478+F2       EQU   2                                                        00029000
+                             00004   479+F4       EQU   4                                                        00030000
+                             00006   480+F6       EQU   6                                                        00031000
+                                                                                                                         
+                                     482+* EXTENDED CONTROL REGISTERS                                            00033000
+                                                                                                                         
+                             00000   484+C0       EQU   0                                                        00035000
+                             00001   485+C1       EQU   1                                                        00036000
+                             00002   486+C2       EQU   2                                                        00037000
+                             00003   487+C3       EQU   3                                                        00038000
+                             00004   488+C4       EQU   4                                                        00039000
+                             00005   489+C5       EQU   5                                                        00040000
+                             00006   490+C6       EQU   6                                                        00041000
+                             00007   491+C7       EQU   7                                                        00042000
+                             00008   492+C8       EQU   8                                                        00043000
+                             00009   493+C9       EQU   9                                                        00044000
+                             0000A   494+C10      EQU   10                                                       00045000
+                             0000B   495+C11      EQU   11                                                       00046000
+                             0000C   496+C12      EQU   12                                                       00047000
+                             0000D   497+C13      EQU   13                                                       00048000
+                             0000E   498+C14      EQU   14                                                       00049000
+                             0000F   499+C15      EQU   15                                                       00050000
+1                                                                                                               PAGE   13
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0                                    501+         POP   PRINT                                                    00051100
+                                     502          END                                                            MWC02000
+1                                                  CROSS-REFERENCE                                              PAGE   14
+-SYMBOL    LEN   VALUE   DEFN    REFERENCES                                                       ASM 0201 14.02 08/29/02
+0ABEND    00004 00000084 00049  00017 00019                                                                              
+ AMAXCODE 00004 00000080 00048  00018                                                                                    
+ BTAB     00004 00000018 00021  00020 00047                                                                              
+ DMSA0002 00002 000000BC 00059  00053                                                                                    
+ DMSA0034 00002 000000FA 00074  00069                                                                                    
+ DMSA0061 00002 00000132 00087  00082                                                                                    
+ DMSA0088 00002 00000168 00101  00095                                                                                    
+ DMSA0120 00002 000001AC 00116  00110                                                                                    
+ DMSA0152 00002 000001E6 00131  00126                                                                                    
+ DMSA0179 00002 00000246 00145  00139                                                                                    
+ DMSA0228 00002 000002B6 00163  00157                                                                                    
+ DMSA0277 00002 00000314 00181  00175                                                                                    
+ DMSA0309 00002 0000034C 00197  00191                                                                                    
+ DMSA0341 00002 00000384 00213  00207                                                                                    
+ DMSA0373 00002 000003BC 00228  00222                                                                                    
+ DMSA0405 00002 00000412 00243  00237                                                                                    
+ DMSA0437 00002 0000044C 00258  00253                                                                                    
+ DMSA0464 00002 0000048E 00271  00265                                                                                    
+ DMSA0496 00002 000004BE 00286  00281                                                                                    
+ DMSA0523 00002 0000050C 00300  00294                                                                                    
+ DMSA0555 00002 00000542 00316  00310                                                                                    
+ DMSA0587 00002 0000059A 00336  00330                                                                                    
+ DMSA0619 00002 000005C8 00351  00346                                                                                    
+ DMSA0646 00002 000005FC 00365  00359                                                                                    
+ DMSA0678 00002 00000638 00380  00374                                                                                    
+ DMSA0710 00002 0000066E 00395  00390                                                                                    
+ DMSA0737 00002 000006C6 00408  00402                                                                                    
+ DMSA0793 00002 0000071E 00427  00421                                                                                    
+ DMSA0825 00002 00000760 00441  00436                                                                                    
+ DMSC0002 00001 00000081 00060  00055                                                                                    
+ DMSC0088 00001 000000C2 00102  00097                                                                                    
+ DMSC0120 00001 000000C2 00117  00112                                                                                    
+ DMSC0277 00001 00000081 00182  00177                                                                                    
+ DMSC0309 00001 000000C2 00198  00193                                                                                    
+ DMSC0341 00001 000000C2 00214  00209                                                                                    
+ DMSC0373 00001 000000C2 00229  00224                                                                                    
+ DMSC0405 00001 000000C1 00244  00239                                                                                    
+ DMSC0464 00001 000000C4 00272  00267                                                                                    
+ DMSC0523 00001 000000C4 00301  00296                                                                                    
+ DMSC0555 00001 000000C2 00317  00312                                                                                    
+ DMSC0587 00001 000000C4 00337  00332                                                                                    
+ DMSC0646 00001 000000C2 00366  00361                                                                                    
+ DMSC0678 00001 000000C2 00381  00376                                                                                    
+ DMSC0793 00001 000000C2 00428  00423                                                                                    
+ DMSL0002 00001 0000002B 00058  00056                                                                                    
+ DMSL0034 00001 00000029 00073  00071                                                                                    
+ DMSL0061 00001 00000025 00086  00084                                                                                    
+ DMSL0088 00001 00000021 00100  00098                                                                                    
+ DMSL0120 00001 0000002E 00115  00113                                                                                    
+ DMSL0152 00001 00000024 00130  00128                                                                                    
+ DMSL0179 00001 00000043 00144  00142                                                                                    
+ DMSL0228 00001 00000042 00162  00160                                                                                    
+ DMSL0277 00001 00000039 00180  00178                                                                                    
+ DMSL0309 00001 00000022 00196  00194                                                                                    
+ DMSL0341 00001 00000022 00212  00210                                                                                    
+1                                                  CROSS-REFERENCE                                              PAGE   15
+-SYMBOL    LEN   VALUE   DEFN    REFERENCES                                                       ASM 0201 14.02 08/29/02
+0DMSL0373 00001 00000021 00227  00225                                                                                    
+ DMSL0405 00001 00000040 00242  00240                                                                                    
+ DMSL0437 00001 00000024 00257  00255                                                                                    
+ DMSL0464 00001 0000002E 00270  00268                                                                                    
+ DMSL0496 00001 0000001B 00285  00283                                                                                    
+ DMSL0523 00001 00000039 00299  00297                                                                                    
+ DMSL0555 00001 00000020 00315  00313                                                                                    
+ DMSL0587 00001 00000036 00335  00333                                                                                    
+ DMSL0619 00001 00000019 00350  00348                                                                                    
+ DMSL0646 00001 00000020 00364  00362                                                                                    
+ DMSL0678 00001 00000026 00379  00377                                                                                    
+ DMSL0710 00001 00000020 00394  00392                                                                                    
+ DMSL0737 00001 00000036 00407  00405                                                                                    
+ DMSL0793 00001 0000002B 00426  00424                                                                                    
+ DMSL0825 00001 0000002C 00440  00438                                                                                    
+ DMST0002 00001 0000008F 00056  00058                                                                                    
+ DMST0034 00001 000000D0 00071  00073                                                                                    
+ DMST0061 00001 0000010C 00084  00086                                                                                    
+ DMST0088 00001 00000145 00098  00100                                                                                    
+ DMST0120 00001 0000017D 00113  00115                                                                                    
+ DMST0152 00001 000001C0 00128  00130                                                                                    
+ DMST0179 00001 00000202 00142  00144                                                                                    
+ DMST0228 00001 00000272 00160  00162                                                                                    
+ DMST0277 00001 000002D9 00178  00180                                                                                    
+ DMST0309 00001 00000329 00194  00196                                                                                    
+ DMST0341 00001 00000361 00210  00212                                                                                    
+ DMST0373 00001 00000399 00225  00227                                                                                    
+ DMST0405 00001 000003D1 00240  00242                                                                                    
+ DMST0437 00001 00000426 00255  00257                                                                                    
+ DMST0464 00001 0000045F 00268  00270                                                                                    
+ DMST0496 00001 000004A2 00283  00285                                                                                    
+ DMST0523 00001 000004D1 00297  00299                                                                                    
+ DMST0555 00001 00000521 00313  00315                                                                                    
+ DMST0587 00001 00000563 00333  00335                                                                                    
+ DMST0619 00001 000005AE 00348  00350                                                                                    
+ DMST0646 00001 000005DB 00362  00364                                                                                    
+ DMST0678 00001 00000611 00377  00379                                                                                    
+ DMST0710 00001 0000064C 00392  00394                                                                                    
+ DMST0737 00001 0000068F 00405  00407                                                                                    
+ DMST0793 00001 000006F1 00424  00426                                                                                    
+ DMST0825 00001 00000732 00438  00440                                                                                    
+ ERET     00004 0000076C 00446  00065 00078 00091 00107 00122 00135 00153 00171 00187 00203 00219 00234 00249 00262 00277
+                                00290 00306 00322 00342 00355 00371 00386 00399 00418 00433 00445                        
+ ERR069E  00002 000005D4 00358  00046                                                                                    
+ ERR104S  00002 000001F2 00138  00034                                                                                    
+ ERR105S  00002 00000262 00156  00035                                                                                    
+ ERR109S  00002 0000072C 00435  00044                                                                                    
+ ERR110S  00002 00000322 00190  00036                                                                                    
+ ERR111S  00002 0000035A 00206  00043                                                                                    
+ ERR113S  00002 00000392 00221  00037                                                                                    
+ ERR19E   00002 0000049C 00280  00023                                                                                    
+ ERR2E    00002 00000458 00264  00021                                                                                    
+ ERR205W  00002 00000420 00252  00038                                                                                    
+ ERR215E  00002 000002D2 00174  00039                                                                                    
+ ERR34E   00002 000004CA 00293  00024                                                                                    
+1                                                  CROSS-REFERENCE                                              PAGE   16
+-SYMBOL    LEN   VALUE   DEFN    REFERENCES                                                       ASM 0201 14.02 08/29/02
+0ERR37E   00002 0000051A 00309  00025                                                                                    
+ ERR390E  00002 000003CA 00236  00040                                                                                    
+ ERR391E  00002 0000067A 00401  00041                                                                                    
+ ERR393E  00002 000006EA 00420  00042                                                                                    
+ ERR53E   00002 000000CA 00068  00026                                                                                    
+ ERR54E   00002 00000106 00081  00045                                                                                    
+ ERR55E   00002 0000013E 00094  00027                                                                                    
+ ERR56E   00002 00000176 00109  00028                                                                                    
+ ERR58E   00002 000001BA 00125  00029                                                                                    
+ ERR62E   00002 0000055C 00329  00030 00325                                                                              
+ ERR63E   00002 000005A8 00345  00031                                                                                    
+ ERR70E   00002 0000060A 00373  00032                                                                                    
+ ERR71E   00002 00000646 00389  00033                                                                                    
+ ERR9E    00002 00000088 00052  00022                                                                                    
+ MAXCODE  00001 00000064 00047  00048                                                                                    
+ MWCSRTEM 00001 00000000 00008  00011 00015                                                                              
+ R0       00001 00000000 00458  00147 00165 00410                                                                        
+ R1       00001 00000001 00459  00016 00016 00018 00020 00324 00326                                                      
+ R10      00001 0000000A 00468  00012 00013 00015 00446                                                                  
+ R14      00001 0000000E 00472  00447                                                                                    
+ R15      00001 0000000F 00473  00011 00013 00014 00064 00077 00090 00106 00121 00134 00152 00170 00186 00202 00218 00233
+                                00248 00261 00276 00289 00305 00321 00341 00354 00370 00385 00398 00417 00432 00444      
+ R2       00001 00000002 00460  00103 00118 00149 00167 00199 00215 00230 00245 00273 00302 00318 00324 00326 00338 00367
+                                00382 00414 00429                                                                        
+ R3       00001 00000003 00461  00412                                                                                    
+ R4       00001 00000004 00462  00061                                                                                    
+ R9       00001 00000009 00467  00183                                                                                    
+ SAVE10   00004 00000774 00448  00012 00446                                                                              
+1                                                  ASSEMBLER DIAGNOSTICS AND STATISTICS                         PAGE   17
+-                                                                                                 ASM 0201 14.02 08/29/02
+0NO STATEMENTS FLAGGED IN THIS ASSEMBLY                                                                                  
+ HIGHEST SEVERITY WAS    0                                                                                               
+ OPTIONS FOR THIS ASSEMBLY                                                                                               
+   ALIGN, ALOGIC, BUFSIZE(STD), NODECK, ESD, FLAG(0), LINECOUNT(55), LIST, NOMCALL, YFLAG, WORKSIZE(2097152)             
+   NOMLOGIC, NUMBER, OBJECT, NORENT, RLD, STMT, NOLIBMAC, TERMINAL, NOTEST, XREF(SHORT)                                  
+   SYSPARM()                                                                                                             
+ WORK FILE BUFFER SIZE/NUMBER = 7294/ 1                                                                                  
+ TOTAL RECORDS READ FROM SYSTEM INPUT        200                                                                         
+ TOTAL RECORDS READ FROM SYSTEM LIBRARY      538                                                                         
+ TOTAL RECORDS PUNCHED                        43                                                                         
+ TOTAL RECORDS PRINTED                       733                                                                         

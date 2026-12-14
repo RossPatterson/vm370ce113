@@ -1,0 +1,611 @@
+/* +-------+------------------------------------------------*/
+/* |       |                                                */
+/* |       | +-                              -+             */
+/* | HELP  | | [component-name] command-name  | [ Options ] */
+/* |       | | component-name   MENU          |             */
+/* |       | +-                              -+             */
+/* |       |                                                */
+/* |       | Options are:  ALL | BRIEF | MORE               */
+/* |       |                                                */
+/* |       | When no operands are specified, a list of      */
+/* |       | available HELP tasks is displayed.             */
+/* +-------+------------------------------------------------*/
+address ''
+ 
+/*----------------------------------------------------------*/
+/* The next logic bypasses an existing BREXX bug with the   */
+/* parse templates containing constants like '('.           */
+/* Replaces:                                                */
+/* parse upper arg env subcmd rest '(' options              */
+/*----------------------------------------------------------*/
+ 
+Parse arg argstring
+optpos = pos('(', argstring) /* Separate operands & options */
+If optpos = 0 Then            /* No parenthesis on cmd line */
+   Do
+      Parse var argstring env subcmd
+      options  = ''
+   End
+Else
+   Do
+      Parse value substr(argstring,1,optpos-1) ,
+            with env subcmd                     /* Operands */
+      options = substr(argstring,optpos+1)      /* Options  */
+   End
+ 
+/*----------------------------------------------------------*/
+/* More than two argument tokens is invalid.                */
+/*----------------------------------------------------------*/
+If Words(subcmd) > 1 Then
+   Call Errmsg 24 'Invalid operand:' subword(subcmd,2)
+ 
+/*----------------------------------------------------------*/
+/* Validate the option tokens.                              */
+/*----------------------------------------------------------*/
+Parse upper var options opt options
+Do While (opt <> '')
+   If wordpos(opt,'BRIEF ALL MORE') = 0 Then
+      Call Errmsg 24 'Invalid option:' opt
+   Parse upper var options opt options
+End
+ 
+/*----------------------------------------------------------*/
+/* Fetch and parse a list of tasknames, task file types,    */
+/* and task descriptions. This allows new types to be added */
+/* without modifying this EXEC. The control file looks like */
+/* this:                                                    */
+/*                                                          */
+/* COMMAND   HELP$*   Show VM/370 commands that you can use */
+/* CP        HELP$CP  Show CP commands that you can use     */
+/* CMS       HELP$CM  Show CMS commands that you can use    */
+/* EDIT      HELPEDT  Show EDIT subcommands                 */
+/* EXEC      HELPEXE  Show CMS EXEC processor statements    */
+/* DEBUG     HELPDBG  Show DEBUG subcommands                */
+/*                                                          */
+/* Read in the HELP HELPTASK control file.                  */
+/*----------------------------------------------------------*/
+'EXECIO * DISKR HELP HELPTASK ( FINIS STEM TASKS.'
+If rc <> 0 Then
+   tasks.0 = 0        /* Problem reading HELP HELPTASK file */
+                      /* Separate taskname, filetype, and   */
+Do i = 1 to tasks.0   /* description.                       */
+   Parse var tasks.i tasknames.i taskft.i taskdesc.i
+   taskdesc.i = strip(taskdesc.i)
+End
+ 
+Call fsvars       /* Init the RXUSERFN fullscreen interface */
+If rows = 'ROWS' Then Exit 77           /* Exit if not 3270 */
+ 
+/*----------------------------------------------------------*/
+/* When operand is a single token, set subcmd to the token, */
+/* and search for an existing HELP file with one of the     */
+/* defined filetypes.                                       */
+/*----------------------------------------------------------*/
+screennext = 0
+If env <> '' Then
+   Do
+      env = left(env,8)
+      If subcmd = '' Then
+         Do i = 1 to tasks.0
+            'STATE' env taskft.i '*'
+            If rc = 0 Then
+               Do
+                  subcmd = env
+                  env = tasknames.i
+                  Leave i
+               End
+         End
+      Else
+         subcmd = left(subcmd,8)
+   End
+ 
+Call Nextscreen env '$' subcmd /* Show 1st requested screen */
+Exit 0                                  /* return to caller */
+ 
+/*----------------------------------------------------------*/
+/* Router for the next requested screen                     */
+/*                                                          */
+/* This entry goes to a new screen to start a new           */
+/*      1. Menu of available tasks                          */
+/*      2. Menu for a specific task                         */
+/*  or  3. Topic command display                            */
+/*----------------------------------------------------------*/
+Nextscreen:
+   /* Get the new screen arguments */
+   Parse upper arg env '$' subcmd .
+   /* Save the current arguments */
+   screennext = screennext + 1
+   screenargs.screennext = env '$' subcmd
+ 
+   /* Reset for a new screen */
+   Call fsreset
+   Select
+      When env = '' Then             /* No operands present */
+         Call taskmenu
+      When subcmd = 'MENU' Then      /* 2nd operand is MENU */
+         Call submenu
+      Otherwise
+         Call topiccmd               /* Has env and subcmd  */
+   End
+ 
+   screennext = screennext - 1    /* Out to previous screen */
+   If screennext = 0 Then Return
+   Parse var screenargs.screennext env '$' subcmd .
+   Return
+ 
+/*----------------------------------------------------------*/
+/* The screen building routines below use the fsdata        */
+/* function in the RXUSERFN package to set the              */
+/* characteristics for each 3270 field:                     */
+/*                                                          */
+/* Argument   Definition                                    */
+/* --------   ----------                                    */
+/*  1         Field Attribute                               */
+/*  2         Color Attribute                               */
+/*  3         Highlighting Attribute                        */
+/*  4         Screen Row Number                             */
+/*  5         Screen Column Number                          */
+/*  6         Field Length                                  */
+/*  7         Data                                          */
+/*  8         Variable (Field) Name                         */
+/*----------------------------------------------------------*/
+ 
+/*----------------------------------------------------------*/
+/* Build task menu if HELP with no operands                 */
+/*----------------------------------------------------------*/
+taskmenu:
+   Do FOREVER
+      Call fsclear
+      title = center('Task Help Information',columns-1)
+      title = 'HELP TASKS' substr(title, 11)
+      Call fsdata protect,white,normal,1,1,length(title),title
+ 
+      title = 'Move the cursor to the task that you want,' ,
+              'then press the ENTER key.'
+      Call fsdata protect,white,normal,3,1,length(title),title
+ 
+ 
+      /*----------------------------------------------------*/
+      /* Place output lines on screen, starting on line 5   */
+      /*----------------------------------------------------*/
+      Call fscursor 5,1       /* Put cursor on first choice */
+      taskScreenrow = 4 /* Starting screen line number - 1  */
+      Do i = 1 to tasks.0
+         Parse var tasks.i tasknames.i taskft.i taskdesc.i
+         taskdesc.i = strip(taskdesc.i)
+         what = '-' taskdesc.i
+         taskScreenrow = taskScreenrow + 1  /* 1st row is 5 */
+         Call fsdata modified,white,normal,taskScreenrow, ,
+                                             1,8,tasknames.i
+         Call fsdata protect,green,normal,taskScreenrow,     ,
+                                          14,length(what),what
+      End
+ 
+      listcol = trunc(columns/10)  /* Count of name columns */
+      listrow =
+      pf='PF1=          2=          3= Quit   ' ,
+         ' 4= Return     5=          6=  '
+      Call fsdata protect,blue,normal,rows-1,1,length(pf),pf
+      pf='PF7= Backward 8= Forward  9=        ' ,
+         '10=           11=         12=       '
+      Call fsdata protect,blue,normal,rows,1,length(pf),pf
+ 
+      Call fsewrite unlock
+      Select
+         When aid = 'ENTER' Then
+            Do
+               /*-------------------------------------------*/
+               /* Set the index to the tasknames. array     */
+               /* so that the index is 1 if the row is 5    */
+               /*                      2               6    */
+               /*                      3               7 etc*/
+               /*-------------------------------------------*/
+               If cursor_row < 5 |,
+                  cursor_row > (5 + tasks.0 -1) Then
+                  Exit 0 /* invalid cursor position */
+               lnumber = cursor_row - 4
+               Call Nextscreen tasknames.lnumber '$ MENU'
+            End
+         When aid = 'PF3' Then
+            Do
+               Call fsreset
+               Return
+            End
+         When aid = 'PF4' Then
+            Do
+               Call fsreset
+               Exit 0
+            End
+         Otherwise
+      End
+   End /* FOREVER */
+ 
+/*----------------------------------------------------------*/
+/* HELP topic MENU                                          */
+/* Build subcommand menu for a specific topic.              */
+/*----------------------------------------------------------*/
+submenu:
+               /* Find the taskname in the valid name array */
+   Do i = 1 to tasks.0
+      If env = tasknames.i Then
+         Leave
+   End
+   If i > tasks.0 Then
+      Call Errmsg 28 'Invalid topic:' env
+   ft = taskft.i  /* Filetype to display  */
+ 
+   /*-------------------------------------------------------*/
+   /* Build an array of the topic filenames and filetypes   */
+   /*-------------------------------------------------------*/
+   'MAKEBUF'; bno = rc
+   'SENTRIES'; queued = rc
+   /* Put the fileid(s) we will display onto the stack      */
+   'LISTFILE *' ft '* ( FIFO'
+   /* Put the fileid(s) we have into the 'entry.' stem      */
+   'SENTRIES'; queued2 = rc
+   i = 0
+   Do queued2-queued
+      i = i + 1
+      Parse pull entry.i
+      entry.i = left(entry.i,17)    /* Save fname and ftype */
+   End
+   'DROPBUF' bno
+ 
+   entry.0 = i
+   call Quicksort       /* sort elements of the entry array */
+ 
+   entrylen = 10      /* Length of each file name on screen */
+                           /* Number of entries on each row */
+   xentries = (columns % entrylen) - 1
+                      /* number of short columns of entries */
+   yentries = entry.0 % xentries
+                       /* Number of long columns of entries */
+   longcolumns = entry.0 // xentries
+ 
+                 /* Build a screen array of the entry names */
+   screen. = ''
+   k = 0
+   Do j = 1 to xentries
+      Do i = 1 to yentries
+            k = k + 1
+            screen.i.j  = left(entry.k,8)   /* set filename */
+            screenft.i.j  = substr(entry.k,10,8)   /* ftype */
+            /* Replace '+' in the name with a '*' */
+            If left(screen.i.j,1) = '+' Then
+               screen.i.j = '*' || substr(screen.i.j, 2)
+      End
+      If j <= longcolumns Then    /* The first columns each */
+         Do                          /* have one more entry */
+            k = k + 1
+            screen.i.j  = left(entry.k,8)   /* set filename */
+            screenft.i.j  = substr(entry.k,10,8)   /* ftype */
+            /* Replace '+' in the name with an '*' */
+            If left(screen.i.j,1) = '+' Then
+               screen.i.j = '*' || substr(screen.i.j, 2)
+         End
+   End
+   screen.0 = yentries + (longcolumns>0)   /* Lines of data */
+                                      /* words in most rows */
+   startline = 1   /* Begin showing first line of HELP file */
+   screenlines = rows-9-3      /* File area lines on screen */
+   showlines = min(screenlines, screen.0)
+ 
+ 
+   Do FOREVER
+      Call fsreset
+      title = center('Menu Help Information',columns-1)
+      menuname = env 'MENU'
+      title = menuname substr(title, length(menuname)+1)
+      Call fsdata protect,white,normal,1,1,length(title),title
+ 
+      title = 'The file names listed below represent',
+              menuname 'subcommands.'
+      Call fsdata protect,blue,normal,3,1,length(title),title
+ 
+      title = 'A file may be selected for viewing by placing',
+              'the cursor under any'
+      Call fsdata protect,blue,normal,5,1,length(title),title
+ 
+      title = 'character of the file wanted and pressing the',
+              'ENTER or the PF1 key.'
+      Call fsdata protect,blue,normal,6,1,length(title),title
+ 
+      title = 'A MENU file is indicated whan a name is',
+              'preceded by an asterisk (*).'
+      Call fsdata protect,blue,normal,7,1,length(title),title
+ 
+      title = 'For a description of the HELP operands and',
+              'options, type HELP HELP.'
+      Call fsdata protect,blue,normal,8,1,length(title),title
+ 
+      Call fscursor 10,1
+ 
+      lastrow = 9
+      Do i = startline for showlines
+         lastrow = lastrow + 1
+         screencol = 1
+         Do j = 1 to xentries
+            Call fsdata modified,white,normal, ,
+                 lastrow, screencol,           ,
+                 9,left(screen.i.j,9)
+ 
+            screencol = screencol + 10
+         End
+      End
+ 
+      /* save in case cursor is past last row with data     */
+      lastdatarow = lastrow
+                             /* now blank out the last rows */
+      Do i = showlines+1 to screenlines
+         lastrow = lastrow + 1
+         Call fsdata modified,white,normal,lastrow, ,
+                                    ,1,79,copies(' ',79)
+      End
+ 
+      pf='PF1=          2=          3= Quit   ',
+         ' 4= Return     5=          6=  '
+      Call fsdata protect,blue,normal,rows-1,1,length(pf),pf
+      pf='PF7= Backward 8= Forward  9=        ' ,
+         '10=           11=         12=       '
+      Call fsdata protect,blue,normal,rows,1,length(pf),pf
+ 
+      Call fsewrite unlock
+      Select
+         When aid = 'ENTER' Then
+            Do
+               /* restart if cursor out of range            */
+               If cursor_row > lastdatarow Then
+                  Signal submenu
+               entryrow = cursor_row - 9
+               entrycol = (cursor_col % 10) + 1
+               entryrow = entryrow + startline - 1
+               subcmd = left(screen.entryrow.entrycol,8)
+ 
+               /* Handle call menu entry starting with '*'  */
+               If left(subcmd,1) = '*' Then
+                  Do     /* Kill the leading '*' and call   */
+                         /* the menu for the selection      */
+                     subcmd = substr(subcmd,2)  /* Kill '*' */
+                     Call Nextscreen subcmd '$ MENU'
+ 
+                     /* Calling Nextscreen MENU processing  */
+                     /* from a MENU processor overlays the  */
+                     /* screen image. We basically start    */
+                     /* over to rebuild the screen for OUR  */
+                     /* level of processing.                */
+                     Signal submenu
+                  End
+               Else
+                  Do
+                      /* Get environment for filetype       */
+                      env = left(screenft.entryrow.entrycol,8)
+                      Do i = 1 to tasks.0
+                         If env = taskft.i Then
+                            Do
+                               env = tasknames.i
+                               Leave i
+                            End
+                      End
+                      Call Nextscreen env '$' subcmd
+                  End
+            End
+         When aid = 'PF3' Then
+            Do
+               Call fsreset
+               Return
+            End
+         When aid = 'PF4' Then
+            Do
+               Call fsreset
+               Exit 0
+            End
+         When aid = 'PF7' Then
+            Do
+               /* New first line from file*/
+               startline = startline - screenlines
+               If startline < 1 Then startline = 1
+               /* Show this many lines */
+               showlines = min(screenlines, ,
+                                     screen.0 + 1 - startline)
+            End
+         When aid = 'PF8' Then
+            Do /* Calculate new line range */
+               /* New first line from file */
+               startline = startline + screenlines
+               If startline > screen.0 Then
+                  startline = screen.0 + 1 - showlines
+               /* Show this many lines */
+               showlines = min(screenlines, ,
+                                    screen.0 + 1 - startline)
+            End
+         Otherwise
+            Nop
+      End
+   End /* FOREVER */
+ 
+/*----------------------------------------------------------*/
+/*                                                          */
+/* HELP topic subcommand                                    */
+/*----------------------------------------------------------*/
+topiccmd:
+   Do i = 1 to tasks.0
+      If tasknames.i = env Then
+         Leave i
+   End
+   If i > tasks.0 Then              /* Get out if not found */
+      Call Errmsg 28 'Invalid topic:' env
+ 
+   ft = taskft.i                      /* Set HELP file type */
+   If right(ft,1) = '*' Then
+      Do                    /* task filetype has a wildcard */
+         'MAKEBUF'; bno = rc
+         /* Put the fileid we will display onto the stack   */
+         'LISTFILE' subcmd ft '* ( FIFO'
+         If rc <> 0 Then
+            Do
+               Call Errmsg 16 ,
+                         'HELP file '''subcmd ft''' not found'
+               'DROPBUF' bno
+            End
+         Parse pull . ft .
+         'DROPBUF' bno
+      End
+ 
+   Else
+      Do                   /* task filetype has no wildcard */
+         'STATE' subcmd ft '*'
+         If rc <> 0 Then
+            Call Errmsg 16 ,
+                         'HELP file '''subcmd ft''' not found'
+      End
+ 
+                     /* Read HELP file into the lines. stem */
+   'EXECIO * DISKR' subcmd ft '*  ( FINIS STEM LINES.'
+   If lines.0 = 0 Then
+      Call Errmsg 16 'HELP file '''subcmd ft''' not found'
+ 
+                      /* Process HELPxxx2 file if it exists */
+   'STATE' subcmd ft'2' '*'
+   If rc = 0 Then
+      Do
+         'EXECIO * DISKR' subcmd ft'2 * ( FINIS STEM LINES2.'
+         /* Append HELPxxx2 file lines to HELPxxx array     */
+         i = lines.0 + 1
+         lines.i = ' '
+         Do j = 1 to lines2.0
+            i = i + 1
+            lines.i = lines2.j
+         End
+         lines.0 = i
+         drop lines2.
+      End
+ 
+ 
+   Call fsclear
+   startline2 = 1  /* Begin showing first line of HELP file */
+   screenlines2 = rows-4-3     /* File area lines on screen */
+   showlines2 = min(screenlines2, lines.0)    /* # of lines */
+   Do FOREVER
+      Call fsreset
+      title = center('Help Information',columns-1)
+      title = env subcmd substr(title, Length(subcmd ft)+1)
+      Call fsdata protect,white,normal,1,1,length(title),title
+      j = 3
+      Do i = startline2 for showlines2
+         j = j + 1
+         lines.i = left(lines.i,79)
+         Call fsdata modified,green,normal,j, ,
+                                    ,1,length(lines.i),lines.i
+      End
+ 
+      pf='PF1=          2= Top      3= Quit     4= Return   ',
+          ' 5=            6=  '
+      Call fsdata protect,blue,normal,rows-1,1,length(pf),pf
+      pf='PF7= Backward 8= Forward  9=         10=          ',
+         '11=           12=       '
+      Call fsdata protect,blue,normal,rows,1,length(pf),pf
+ 
+      Call fsewrite unlock
+ 
+      Select
+         When aid = 'PF2' Then
+            Do /* Calculate new line range */
+               startline2 = 1
+               showlines2 = min(screenlines2, ,
+                                      lines.0 + 1 - startline2)
+            End
+         When aid = 'PF3' Then
+            Do; Call fsreset; Return; End
+         When aid = 'PF4' Then
+            Do; Call fsreset; Exit 0; End
+         When aid = 'PF7' Then
+            Do /* Calculate new line range */
+               startline2 = startline2 - screenlines2
+               If startline2 < 1 Then startline2 = 1
+               showlines2 = min(screenlines2, ,
+                                      lines.0 + 1 - startline2)
+            End
+         When aid = 'PF8' Then
+            Do /* Calculate new line range */
+               startline2 = startline2 + screenlines2
+               If startline2 > lines.0 Then
+                  startline2 = lines.0 + 1 - showlines2
+               showlines2 = min(screenlines2, ,
+                                      lines.0 + 1 - startline2)
+            End
+         Otherwise
+      End
+ 
+   End /* FOREVER */
+   Return
+ 
+/************************************************************/
+/*                                                          */
+/* Produce an error message and exit from this command      */
+/*                                                          */
+/************************************************************/
+Errmsg: Procedure
+   Parse arg returncode message
+   Call fsreset
+   Say strip(message)
+   Exit returncode
+ 
+/************************************************************/
+/* Given an array entry. of entry.0 elements, the result of */
+/* sorting the array in place is to arrange elements of     */
+/* entry. so that entry.1 <= entry.2 <= ... <= entry.N      */
+/* Quicksort by C. entry. R. Hoare is a sorting algorithm   */
+/* in place. It has a worst-case running time that is       */
+/* O(N**2); Its expected running time is O(N*lgN).          */
+/* Copyright © 1998-2021 Vladimír Zábrodský,                */
+/* Blansko, Czech Republic                                  */
+/************************************************************/
+ 
+Quicksort: procedure expose entry.
+   N = entry.0
+   S = 1; StackL.1 = 1; StackR.1 = N
+   Do until S = 0
+      L = StackL.S; R = StackR.S; S = S - 1
+      Do until L >= R
+         I = L; J = R; P = (L + R) % 2
+         If entry.L > entry.P Then
+            Do
+               W = entry.L; entry.L = entry.P; entry.P = W
+            End
+         If entry.L > entry.R Then
+            Do
+               W = entry.L; entry.L = entry.R; entry.R = W
+            End
+         If entry.P > entry.R Then
+            Do
+               W = entry.P; entry.P = entry.R; entry.R = W
+            End
+         X = entry.P
+         Do until I > J
+            Do I = I while entry.I < X; End
+            Do J = J by -1 while X < entry.J; End
+            If I <= J Then
+               Do
+                  W = entry.I; entry.I = entry.J; entry.J = W
+                  I = I + 1; J = J - 1
+               End
+         End
+         If J - L < R - I Then
+           Do
+              If I < R Then
+                 Do
+                    S = S + 1; StackL.S = I; StackR.S = R
+                 End
+               R = J
+           End
+        Else
+           Do
+              If L < J Then
+                 Do
+                    S = S + 1; StackL.S = L; StackR.S = J
+                 End
+              L = I
+           End
+      End /* until L >= R */
+   End /* until S = 0 */
+   Return

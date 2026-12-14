@@ -1,0 +1,303 @@
+MATCH                                                     CMS User Area command
+ 
+The MATCH  program will compare two files and create a third file describing
+their differences.
++----------+------------------------------------------------------------------+
+| MATCH    | old-file-id new-file-id  [update-file-id] [( options [)]]        |
+|          | options:                                                         |
+|          |   BUFSIZE   *            | n                                     |
+|          |   COLUMNS   1 *          | n m                                   |
+|          |   ISEQUENCE * 8          | n m                                   |
+|          |   LINECOUNT 55           | n                                     |
+|          |   NSEQUENCE 1000 1000    | n m                                   |
+|          |   PRECISION 15           | n                                     |
+|          |   DATASTREAM | MSGSTREAM | UPDSTREAM                             |
+|          |   HEADER     | NOHEADER                                          |
+|          |   INCZERO    | NOINCZERO                                         |
+|          |   INSZERO    | NOINSZERO                                         |
+|          |   SEQUENCED  | NOSEQUENCED                                       |
+|          |   TRAILER    | NOTRAILER                                         |
+|          |   TYPE       | TERMINAL  | PRINTER  | PRT                        |
+|          |   UPDCTL     | NOUPDCTL                                          |
++----------+------------------------------------------------------------------+
+where:
+ 
+Old-file-id is the file identifier (name, type, and mode) of the
+         base (unmodified) file. The filemode may be specified as an asterisk
+         ("*") in order to use the first copy of the file found on any accessed
+         disk.
+ 
+New-file-id is the file identifier (name, type, and mode) of the
+         modified (new) file. The filemode may be specified as an asterisk
+         ("*") in order to use the first copy of the file found on any
+         accessed disk. The filename, filetype, or filemode may be specified
+         as an equal sign ("=") in order to use the same filename, filetype,
+         or filemode (respectively) as was specified for the base file.
+         Note that if "*" is specified as the base file's mode and "=" is
+         specified as the modified file's mode, then "*" will result as the
+         modified file's mode (and not the actual filemode of the base file).
+ 
+Update-file-id is the file identifier (name, type, and mode) of the
+         output (update) file when output is to be written onto a CMS disk.
+         The filename, filetype, or filemode may be specified
+         as an equal sign ("=") in order to use the same filename, filetype,
+         or filemode (respectively) as was specified for the modified file.
+         Please note that
+         an asterisk ("*") is not allowed as the update file mode
+         (and so an equal sign ("=") may not be specified
+         if "*" is specified as the modified file's mode).
+ 
+Notes on Creation of the Update File:
+ 
+  If the update file identifier is supplied, then, by default, an
+  update stream suitable for use by the CMS UPDATE command will be
+  written to disk.
+  If the update file identifier is omitted, then, by default, an
+  update stream consisting of control messages together with the
+  deleted and inserted records will be typed at the console.
+ 
+  For more information, refer to the description of the command
+  option groups "TYPE & PRINT" and "DATASTREAM & MSGSTREAM & UPDSTREAM",
+  below.
+ 
+Options:
+ 
+ 
+STACK    specifies that the information is placed in the stack, instead of
+         being displayed in a message. It is optionally followed by the
+         keyword names LIFO or FIFO to indicate how the line is placed into
+         the stack.
+ 
+BUFsize  Specifies the size of the input and output buffers, in records,
+         to be used for fixed-length record files (usually, variable-length
+         record files are read and written a single record at a time).
+         A value of "*" may be used to specify that the buffer is to hold
+         as many records as will fit in 4096 bytes (one page) or one record,
+         whichever value is greater.
+ 
+COLumns  Specifies the columns of the old and new file records
+         which contain data to be compared. The starting and ending column
+         values must both be specified. See the notes on "Record Sequencing
+         and Data Columns" for more information.
+ 
+ISEQuenc Specifies the columns of the old and new file records
+         which contain sequence numbers. The starting column and number
+         length must both be specified. See the notes on "Record Sequencing
+         and Data Columns" for more information.
+ 
+LINecoun Specifies the number of lines on each page of printed
+         output. A value of zero ("0") may be specified to suppress both
+         pagination and the printing of a title line on the first page
+         (to print the title line and treat output as a single page only,
+         use a very large value, say "999999999").
+ 
+NSEQuenc Specifies how new sequence numbers are to be generated, if
+         needed. Both a starting sequence number and an increment value must
+         be specified.
+         This option applies both to the process of imputting sequence
+         numbers when none are present in the input file and to the adding
+         of new records at the end of the file (when a low sequence number
+         is available, but no high sequence number limit is available).
+ 
+PREcisio Specifies the precision to be used in the hash comparison
+         algorithm. Please note that the option value must lie between
+         ten ("10") and twenty-five ("25"), inclusive.
+ 
+DATAstre Specifies that output is to consist of a series of
+         control messages together with the deleted and inserted data
+         lines. This option is the default when the update file identifier
+         is omitted from the command line.
+ 
+MSGstrea Specifies that output is to consist of a series of
+         control messages only. The deleted and inserted data lines
+         are not written.
+ 
+UPDstrea Specifies that output is to consist of control
+         statements suitable for use by the CMS UPDATE facility.
+         Inserted data lines are written after insert or replace
+         statements. Deleted data lines are not written.
+         This option is the default when an update file identifier
+         is supplied on the command line.
+ 
+HEADer   Specifies that a header message describing the
+         files being compared is to be typed at the terminal
+         before the comparison operation begins.
+         This option is the default at all times.
+ 
+NOHEADer Specifies that the comparison header message
+         is not to be typed.
+ 
+INCZero  Specifies that sequence increments of zero on CMS
+         UPDATE control statements are allowed. This option and
+         its antithesis are effective only when the UPDSTREAM option
+         is in effect.
+ 
+NOINCZer Specifies that sequence increments of zero on CMS
+         UPDATE control statements are not allowed. When this option
+         is in effect, insertion or replacement blocks will be
+         expanded into larger replacement blocks (gathering nonupdated
+         records from the input file) until a sequence range is found
+         which will generate a nonzero sequence increment. This option
+         is the default whenever a CMS UPDATE stream is being created.
+ 
+INSZero  Specifies that records may be inserted at the beginning
+         of a file (after sequence number or "record number" zero).
+         This option is the default when either then DATASTREAM or MSGSTREAM
+         options are in effect.
+ 
+NOINSZer Specifies that records may not be inserted at the
+         beginning of a file. Instead, the first record of the file
+         will be replaced with a block consisting of the inserted
+         records followed by the first record.
+         This option is the default when the UPDSTREAM option
+         is in effect since, currently, the CMS UPDATE command
+         will not insert records at the file begin.
+ 
+SEQuence Specifies that input records contain sequence numbers
+         and, when possible, output records are to contain sequence
+         numbers.
+         This option is the default when the
+         old input file consists of fixed-length, 80-character records.
+         See the notes on "Record Sequencing and Data Columns"
+         for more information.
+ 
+NOSEQuen Specifies that input records do not contain
+         sequence numbers and output records are not to contain
+         sequence numbers. This option is the default when the old
+         input file contains anything other than fixed-length,
+         80-character, records.
+         See the notes on "Record Sequencing and Data Columns"
+         for more information.
+ 
+TRAILer  Specifies that one or more trailer messages describing
+         the results of the file comparison are to be typed at the terminal
+         after the comparison operation completes. This option is the
+         default at all times.
+ 
+NOTRAILe Specifies that the comparison trailer messages are not
+         to be typed.
+ 
+TERMinal Specifies that output is to be typed at the console.
+         This option is recognized only when the update file identifier
+         is omitted from the command line and is the default in that case.
+ 
+TYPE     Same as TERMINAL option.
+ 
+PRInter  Specifies that output is to be written to the printer.
+         This option is recognized only when the update file identifier
+         is omitted from the command line.
+ 
+PRT      Same as PRINTER option.
+ 
+UPDCtl   Specifies that CMS UPDATE control statements (any
+         record beginning "./") found in the input files are not
+         to take part in the comparison operation. Update statements
+         found in the old file will be ignored. Update statements
+         found in the new file will be outputted intact.
+         This option is the default when the UPDSTREAM option
+         is in effect.
+ 
+NOUPDCtl Specifies that CMS UPDATE control statements in
+         the input files are not processed specially. These records
+         take part in the comparison operation just as do all other
+         records in the files. This option is the default when
+         either the DATASTREAM or MSGSTREAM option is in effect.
+ 
+File Processing Notes:
+ 
+  The two input files used by this program may have any
+  record format and length. The output file will
+  contain variable-length records if either of the two
+  input files contain variable-length records. If both
+  of the two input files contain fixed-length records,
+  then the output file will also contain fixed-length
+  records. In either case, the maximum output record
+  length will be the maximum of the two input record
+  lengths.
+ 
+  Note that the two input files must be similarly
+  sequenced, in the sense that the COLUMNS and
+  ISEQUENCE options must apply to both files.
+  Sequence numbers (if any) on the modified file's
+  records are ignored; however, the sequencing may
+  affect the data positions (if "col n *" or "col * n"
+  were specified or defaulted to).
+ 
+  Fixed-length-record files are processed more
+  efficiently than variable-length-record-files. If a
+  file's record format is fixed, we read and write
+  groups of records (see the description of the
+  BUFSIZE option) into a large storage buffer. If
+  the record format is variable, then records are
+  generally read and written only one at a time.
+ 
+Record Sequencing and Data Columns:
+ 
+  The COLUMNS and ISEQUENCE options control the
+  positions and lengths of both the data columns and
+  the sequence numbers in a record. The NOSEQUENCE
+  option may be used to specify that input records do
+  not contain sequence numbers (if necessary, sequence
+  numbers will be imputted based on the value of the
+  NSEQUENCE option).
+ 
+  Sequence number columns are specified as "S1 SL",
+  where S1 is the starting sequence number column and
+  SL is the length of the sequence number. Data
+  columns are specified as "C1 C2", where C1 is the
+  starting data column and C2 is the ending data
+  column.
+ 
+  If the starting sequence column, S1, is specified as
+  an asterisk ("*"),
+  then sequence numbers are assumed to lie at the
+  end of the record: The value of S1 is calculated to
+  be "RECLEN-SL+1".
+ 
+  If the sequence number length, SL, is specified as an
+  asterisk ("*"),
+  then sequence numbers are assumed to be of
+  variable length: The value of SL is calculated by
+  scanning up from S1 to the start of the sequence
+  number (first nonblank) and then scanning up to the
+  end of the sequence number (first blank).
+ 
+  If the starting data column number, C1, is specified
+  as an asterisk ("*"),
+  then the record data is assumed to follow
+  the sequence number field (or lie at the start of the
+  record if no sequence numbers are present): The value
+  of C1 is calculated to be "S1+SL" (or 1).
+ 
+  If the ending data column number, C2, is specified as
+  an asterisk ("*"),
+  then the record data is assumed to extend up
+  to, but not including, the start of the sequence
+  number field (or up to the end of the record if no
+  sequence numbers are present): The value of C2 is
+  calculated to be "S1-1" (or RECLEN).
+ 
+  If the value of "S1+SL-1" is greater then the current
+  record length, then it will be truncated by setting
+  SL equal to "RECLEN-S1+1".
+ 
+  If the value of C2 is greater then the current record
+  length, then it will be truncated by setting C2 equal
+  to the record length.
+ 
+  Note that S1=* implies that sequence numbers follow
+  the data on a record and that C1=* implies that data
+  follows the sequence numbers on a record. Hence,
+  several combinations are not allowed and will result
+  in an error message. These are:
+    If S1=*, cannot have SL=* or C1=* (C2=* allowed).
+    If SL=*, cannot have S1=* or C2=* (C1=* allowed).
+    If C1=*, cannot have S1=* or C2=* (SL=* allowed).
+    If C2=*, cannot have SL=* or C1=* (C1=* allowed).
+  In general, it is advisable to use the option
+  combinations listed below, where "L" is the length of
+  the sequence number field and "R" is the length of
+  the record:
+    COL 1 * ISEQ * L - for sequencing at record end.
+    COL * R ISEQ 1 L - for fixed sequencing at record begin.
+    COL * R ISEQ 1 * - for variable sequencing at begin.

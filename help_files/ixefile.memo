@@ -1,0 +1,110 @@
+PURPOSE:
+     IXEFILE CONVERT PLI FILE ACCESS REQUESTS INTO THE CORRESPONDING CMS
+     COMMANDS FOR  "STATE","ERASE","FINIS","RDBUF", AND "WRBUF". THE USER
+     SHOULD BE FAMILIAR WITH THE OPERATION OF THESE COMMANDS AND THEIR
+     ERROR CODES.
+ 
+CALLING SEQUENCE:
+ 
+     CALL IXEFILE( FCB );
+ 
+   WHERE FCB (FILE CONTROL BLOCK) IF A PLI STRUCTURE IN THE FORM ILLUSTRATED
+   BELOW:
+ 
+     DCL 1 FCB,
+         2 COMMAND CHAR(8),  /*  CMS COMMAND DESIRED */
+         2 FILENAME CHAR(8), /* CMS FILENAME */
+         2 FILETYPE CHAR(8), /* CMS FILETYPE */
+         2 RECNUM FIXED BIN (31,0),
+                       /* RECORD NUMBER - RDBUF/WRBUF ONLY */
+         2 STATUS FIXED BIN(31,0),
+                       /* CMS RETURN CODE - 0 MEANS OK */
+         2 BUFFER CHAR(80),
+                      /* 80 BYTE RECORD TO BE READ OR WRITTEN */
+ 
+     THE 80 BYTE RECORD NEED NOT NECCESSARILY BE A SINGLE CHARACTER
+     STRING. THE NEXT 80 BYTES OF THE STRUCTURE (AFTER STATUS) ARE ALWAYS
+     USED. BINARY INTEGERS, CHARACTER STRINGS, FLOATING POINT NUMBERS, ETC.,
+     CAN BE USED IN THE FOLLOWING WAYS:
+ 
+       1. ADDING THEM TO STRUCTURE IN PLACE OF "BUFFER".
+ 
+       2. DEFINING ANOTHER STRUCTURE ON TOP OF "BUFFER", OR
+ 
+       3. CONVERTING ALL INFORMATION INTO  A CONCATENATED CHARACTER STRING
+          AND SEPARATING OUT ON INPUT BY "SUBSTR".
+ 
+ 
+     "RECNUM" MUST BE SET FOR RDBUF/WRBUF USAGE.  IT IS IGNORED FOR "STATE",
+     "ERASE", AND "FINIS". IF SEQUENTIAL READING AND WRITING IS TO BE DONE,
+     THE PLI PROGRAM MUST INCREMENT "RECNUM" OR SET IT TO ZERO. DURING
+     WRITING, IF THEFILE ALREADY EXISTS, IT IS REPLACED BY A NEW FILE.
+ 
+     "STATUS" IS THE CMS RETURN CODE FOR THE LAST IXEFILE ISSUED USING THAT
+     FCB. FOR EXAMPLE, RETURN CODE 12 FROM RDBUF INDICATES AN ATTEMPT TO READ
+     BEYOND THE CURRENT POSITION OF THE END-OF-FILE.(SEE EXAMPLE BELOW)
+ 
+EXAMPLE:
+     THE EXAMPLE BELOW DOES THE FOLLOWING:
+       A. ERASES THE FILE TEST1 DATA IF IT ALREADY EXISTED.
+ 
+       B. CREATES A FILE TEST1 DATA CONSISTING OF 25 RECORDS; EACH RECORD
+          CONTAINS A CHARACTER STRING REPRESENTING THE SQUARE OF THE CARD
+          NUMBER(THAT IS, THE THIRD CARD IN THE FILE CONTAINS THE NUMBER 9)
+ 
+       C. THE FILE IS CLOSED VIA "FINIS".
+ 
+       D. ASSUMING THE NUMBER OF CARDS IN THE FILE IS UNKNOWN, THE PROGRAM
+          ATTEMPTS TO READ THROUGH THE FILE UNTIL THE STATUS INICATES
+          THAT THE END-OF-FILE WAS REACHED.
+       E. THE FILE IS THEN READ BACKWARDS(THAT IS STARTING AT THE LAST CARD)
+ 
+       F. THE FILE IS CLOSED.
+ 
+ 
+ TESTFIL: PROC OPTIONS(MAIN);                                           FIL00010
+                                                                        FIL00020
+   DCL 1 FCB STATIC,                                                    FIL00030
+       2 COMMAND CHAR(8),                                               FIL00040
+       2 FILENAME CHAR(8)  INITIAL('TEST1'),                            FIL00050
+       2 FILETYPE CHAR(8)  INITIAL('DATA'),                             FIL00060
+       2 RECNUM FIXED BIN(31,0),                                        FIL00070
+       2 STATUS FIXED BIN(31,0),                                        FIL00080
+       2 BUFFER CHAR(80);                                               FIL00090
+                                                                        FIL00100
+   COMMAND='ERASE';                                                     FIL00110
+   CALL IXEFILE(FCB);                                                   FIL00120
+   COMMAND='WRBUF';                                                     FIL00130
+                                                                        FIL00140
+   DO J = 1 TO 25;                                                      FIL00150
+        BUFFER=J*J;                                                     FIL00160
+        RECNUM = J;                                                     FIL00170
+        CALL IXEFILE(FCB);                                              FIL00180
+   IF STATUS ^=0 THEN GO TO EOF;                                        FIL00190
+        DISPLAY(J||J*J);                                                FIL00200
+   END;                                                                 FIL00210
+                                                                        FIL00220
+   COMMAND = 'FINIS'; CALL IXEFILE(FCB);                                FIL00230
+   COMMAND = 'RDBUF';                                                   FIL00240
+                                                                        FIL00250
+   DO J =  1 TO 26 BY 1;                                                FIL00260
+        RECNUM = J;                                                     FIL00270
+        CALL IXEFILE(FCB);                                              FIL00280
+        IF STATUS^=0 THEN GO TO EOF;                                    FIL00290
+        DISPLAY(BUFFER);                                                FIL00300
+                                                                        FIL00310
+   END;                                                                 FIL00320
+                                                                        FIL00330
+ EOF: DISPLAY('STATUS ='||STATUS);                                      FIL00340
+      JMAX=J-1;                                                         FIL00350
+                                                                        FIL00360
+      DO J = JMAX TO 1 BY -1;                                           FIL00370
+        RECNUM = J;                                                     FIL00380
+        CALL IXEFILE(FCB);                                              FIL00390
+        DISPLAY(BUFFER);                                                FIL00400
+      END;                                                              FIL00410
+                                                                        FIL00420
+      COMMAND = 'FINIS'; CALL IXEFILE(FCB);                             FIL00430
+      DISPLAY('THATS ALL');                                             FIL00440
+                                                                        FIL00450
+ END;                                                                   FIL00460

@@ -1,0 +1,41 @@
+ PASRUN command:                                          Stanford Pascal EXEC
+ 
++----------+------------------------------------------------------------------+
+| PASRUN   | Mainprogram [ Subprogram1 ... Subprogram4] [ ( Options [)]]      |
++----------+------------------------------------------------------------------+
+ 
+where:
+ 
+Mainprogram
+          is the name of the Pascal main program to be executed the main
+          program must have been compiled by the Pascal compiler and must have
+          the filetype TEXT.
+ 
+Subpprogram1 ... Subprogram4
+          up to 4 Pascal subprograms (modules) compiled by the Pascal compiler
+          with a filetype of TEXT.
+ 
+Options:
+ 
+Runparms  up to 10 runtime parameters, each an 8 byte string due to CMS
+limitations.
+ 
+Usage:
+ 
+The PASRUN command is used to link (LOAD) and run (START) a Pascal program,
+with up to four subprograms. Runtime options, command line parameters, may be ad
+ded.
+ 
+The needed run time library objects: PASMATH, PASMONN, PASLIBX, PASUTILS and
+PASSNAPC are added automatically. They need not be specified on the PASRUN
+command. See more at Runtime Routines.
+ 
+If the program needs to access files, FILEDEFs for the DD names used by the
+program are required before issuing the PASRUN command. This is true for the
+Pascal standard files INPUT and OUTPUT, too.
+ 
+If you want INPUT and OUTPUT to be connected with the terminal, use the PASRUNS
+EXEC instead of PASRUN. PASRUNS means: PASRUN with Standard FILEDEFs for
+terminal I/O. See HELP PASCAL PASRUNS.
+ 
+For help on any PASCAL topic, enter HELP PASCAL topic.

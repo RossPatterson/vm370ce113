@@ -1,0 +1,117 @@
+AMSERV                                                    CMS User Area command
+   Use the AMSERV command to invoke Access Method Services to:                 
+                                                                               
+   * Define VSA catalogs, data spaces, or clusters                             
+   * Alter, list, copy, delete, export or import VSAM catalogs and data sets.  
+                                                                               
+   The format of the AMSERV command is:                                        
++----------+------------------------------------------------------------------+
+| AMserv   | fn1 [fn2|fn1]  [(options...[)]]                                  |
+|          |                                                                  |
+|          | options:                                                         |
+|          |    PRINT                                                         |
+|          |    TAPIN 18n|TAPn                                                |
+|          |    TAPOUT 18n|TAPn                                               |
++----------+------------------------------------------------------------------+
+   where:                                                                      
+                                                                               
+   fn1  specifies the filename of a CMS file with a filetype of AMSERV that    
+        contains  the  Access  Method Services  control  statements  to  be    
+        executed.   CMS searches  all  of your  accessed disks,  using  the    
+        standard search order, to locate the file.                             
+   fn2  specifies  the filename  of the  CMS file  that is  to contain  the    
+        Access Method Services listing; the  filetype is always LISTING. If    
+        fn2 is not specified,  the LISTING file will have the  same name as    
+        the AMSERV input file (fn1).                                           
+                                                                               
+        The LISTING  file is written  to the  first read/write disk  in the    
+        standard search order, usually your A-disk.  If a LISTING file with    
+        the same name already exists, it is replaced.                          
+                                                                               
+   Options:                                                                    
+                                                                               
+     PRINT   spools the output  listing to the virtual  printer, instead of    
+             writing  it to  disk. If  PRINT  is specified,  fn2 cannot  be    
+             specified.                                                        
+                                                                               
+     TAPIN 18n|TAPn                                                            
+             specifies that tape input is on the tape drive at the addresss    
+             indicated by 18n or  TAPn. n may be 1, 2,  3, or 4, indicating    
+             virtual addresses 181 through 184, respectively.                  
+                                                                               
+     TAPOUT 18n|TAPn                                                           
+             specifies that tape output should be written to the tape drive    
+             at the address indicated by 18n or  TAPn. n may be 1, 2, 3, or    
+             4,   indicating    virtual   addresses   181    through   184,    
+             respectively.                                                     
+                                                                               
+     Note:   If both TAPIR and TAPOUT  are specified, their  virtual device    
+     addresses must be different.                                              
+ 
+Usage Notes:                                                                   
+                                                                               
+   1.  To create a job stream for Access  Method Services, you can use the     
+       CMS  Editor to  create a  file with  the filetype  of AMSERV.   The     
+       editor automatically sets input margins at columns 2 and 72.            
+                                                                               
+   2.  Refer to  the DOS/VS  Access Method  Services User's  Guide, for  a     
+       description of Access Method Services control statements format and     
+       syntax. Restrictions placed on VSAM usage in CMS are listed in this     
+       publication, in "Appendix B: DOS/VS Access Method Services and VSAM     
+       Functions  Not Supported  in  CMS" and "Appendix  C:  OS/VS  Access     
+       Method Services and VSAM Functions Not Supported in CMS."               
+                                                                               
+   3.  You must  use the DLBL command  to identify the master  catalog and     
+       all disk  input and  output files for  Access Method  Services; the     
+       ddname  operand  of  the  DLBL command  corresponds  to  the  dname     
+       parameter following a FILE, INFILE, or OUTFILE keyword in an Access     
+       Method Services statement.                                              
+                                                                               
+   4.  When you use tape input and/or  output with the AMSERV command, you     
+       are prompted  to enter  the ddnames;  a maximum  of 16  ddnames are     
+       allowed for  either input  and output.  The  ddnames can  each have     
+       maximum of seven characters, and must be separated by blanks.           
+                                                                               
+       Since only one tape  can be attached at a time  for either input or     
+       output while  using AMSERV,  if you  you enter  more than  one tape     
+       ddname, the tape files must be the in sequence they are used in the     
+       input stream.                                                           
+                                                                               
+Additional Notes for CMS/DOS Users:                                            
+                                                                               
+   1.  You must  assign a logical unit  to be associated with  each ddname     
+       named in  a DLBL  command when you  use the  AMSERV command i n the     
+       CMS/DOS environment.                                                    
+                                                                               
+   2.  CMS internally issues an ASSGN command  for SISIPT, and locates the     
+       source file; therefore  you do not need  to assign it.  If  you use     
+       the TAPIN or TAPOUT options, CMS also issues ASSGN commands for the     
+       tape drives (assigning logical units SIS004 and SIS005).                
+                                                                               
+       Any other assignments and DLBL definitions  that are in effect when     
+       you  invoke the  AMSERV command  are  saved and  restored when  the     
+       command completes executing.                                            
+                                                                               
+                                                                               
+Responses:                                                                     
+                                                                               
+   The  CMS  Ready  message  indicates  that  Access  Method  Services has     
+   completed processing. If Access Method Services completed with a nozero     
+   return code, the return code is shown  in the Ready message. You should     
+   examine the LISTING  file created by AMSERV to determine the results of     
+   Access Method Services processing.                                          
+                                                                               
+      The publication DOS/VS  Messages,  Order  No. GC33-5379,  lists  and     
+   explains  all  of  the  messages generated by  Access  Method  Services     
+   together with the associated reason codes.                                  
+                                                                               
+   DMSAMS367R ENTER TAPE {INPUT|OUTPUT} DDNAMES:                               
+                                                                               
+        This message prompts  you to enter the ddnames associated with the     
+        tape files.                                                            
+                                                                               
+   DMSAMS722I FILE 'fn2 LISTING fm' WILL HOLD AMSERV OUTPUT                    
+                                                                               
+        This message is displayed when you enter a fn2 operand or when the     
+        listing is not being written on your A-disk; it tells you the file     
+        identifier of the output listing.                                      

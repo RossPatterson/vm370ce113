@@ -1,0 +1,14 @@
+SET                                                       CMS Transient command 
+                                                                                
++----------+------------------------------------------------------------------+ 
+|          |                                                                  | 
+| SET      | SYSNAME CMSDOS|CMSVSAM|CMSAMS|CMSSEG|name                        | 
+|          |                                                                  | 
++----------+------------------------------------------------------------------+ 
+                                                                                
+SYSNAME CMSDOS | CMSVSAM | CMSAMS | CMSSEG | name                               
+         lets you replace a saved system name entry in the SYSNAMES table with  
+         the name of an alternate, or backup system.  A separate SET SYSNAME    
+         command must be issued for each name entry to be changed.  CMSVSAM,    
+         CMSAMS, CMSDOS, and CMSBAM are the default names assigned to the       
+         systems when the CMS system is generated.                              

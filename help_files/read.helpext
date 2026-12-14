@@ -1,0 +1,44 @@
+READ                                              REXX Function Package Routine
+ 
+Use the READ external function of REXX to read a record from a file residing
+on a CMS minidisk.
+ 
+READ can be called as either an external  subroutine  (using  the  CALL
+instruction)  or as  an external  function  (using it  to  set the  value of  a
+variable):
+ 
++-----------------------------------------------------------------------------+
+| CALL READ fileid,record-number                                              |
+|          or                                                                 |
+| var=read(fileid,record-number)                                              |
++-----------------------------------------------------------------------------+
+ 
+where:
+ 
+fileid is  the filename, filetype,  and filemode  of the target  file; asterisk
+      may be specified for the filemode to force a search on all accessed disks
+ 
+record  number is  the number  of the  file record  to be  fetched, and  may be
+      omitted or specified as 0 if the "next" record is to be fetched
+ 
+The READ external function uses less  time than an EXECIO DISKR similarly used:
+EXECIO,  because  of  its  many  uses,  spends  more  time  evaluating  command
+arguments.
+ 
+If READ  is used in  the "CALL" form, then  the variable "RESULT"  will contain
+the fetched  record; if  used in  the form  "var=READ(...)" then  the specified
+variable ("var" in this case) will contain the fetched record.
+ 
+If  READ is  called as  an  external subroutine  (using CALL),  on return,  the
+variable RC will contain:
+ 
+ReturnCode  Meaning
+     0      normal completion
+    20      fileid contains an unacceptable character
+   100      no fileid specified
+   101      unacceptable fileid specified
+   102      unacceptable record number specified
+   107      the specified file does not exist
+ 
+Any other return code is usually accompanied  by an error message issued by CMS
+to explain the problem.

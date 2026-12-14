@@ -1,0 +1,99 @@
+1                                               EXTERNAL SYMBOL DICTIONARY                                      PAGE    1
+-SYMBOL   TYPE  ID   ADDR  LENGTH LDID                                                            ASM 0201 14.02 08/29/02
+0MWCSRTRC  SD  0001 000000 000200                                                                                        
+ MWCSRTWC  LD       000100        0001                                                                                   
+1                                                                                                               PAGE    2
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0000000                                1 MWCSRTRC CSECT                                                          MWC00010
+                                       2 * THIS CSECT CONTAINS TAPE AND READER CCWS - NO EXECUTEABLE CODE        MWC00020
+                                       3 * THIS FIRST CCW IS RESET, FOR TAPE READS TO A NO-OP (X'03')            MWC00030
+ 000000 2300000000000000               4          CCW   X'23',0,0,0  FEED AND SELECT STACKER CCW FOR READER      MWC00040
+                                       5 *        BSEPP STRIKES AGAIN... (READ AND SEL STACKER)         BSEP0422 MWC00050
+                                       6 *        CCW   X'22',0,0,0 READ FEED AND SELECT STACKER CCW FOR READER  MWC00060
+ 000008 0200000000000000               7          CCW   X'02',0,0,0                                              MWC00070
+ 000010 0200000000000000               8          CCW   X'02',0,0,0                                              MWC00080
+ 000018 0200000000000000               9          CCW   X'02',0,0,0                                              MWC00090
+ 000020 0200000000000000              10          CCW   X'02',0,0,0                                              MWC00100
+ 000028 0200000000000000              11          CCW   X'02',0,0,0                                              MWC00110
+ 000030 0200000000000000              12          CCW   X'02',0,0,0                                              MWC00120
+ 000038 0200000000000000              13          CCW   X'02',0,0,0                                              MWC00130
+ 000040 0200000000000000              14          CCW   X'02',0,0,0                                              MWC00140
+ 000048 0200000000000000              15          CCW   X'02',0,0,0                                              MWC00150
+ 000050 0200000000000000              16          CCW   X'02',0,0,0                                              MWC00160
+ 000058 0200000000000000              17          CCW   X'02',0,0,0                                              MWC00170
+ 000060 0200000000000000              18          CCW   X'02',0,0,0                                              MWC00180
+ 000068 0200000000000000              19          CCW   X'02',0,0,0                                              MWC00190
+ 000070 0200000000000000              20          CCW   X'02',0,0,0                                              MWC00200
+ 000078 0200000000000000              21          CCW   X'02',0,0,0                                              MWC00210
+ 000080 0200000000000000              22          CCW   X'02',0,0,0                                              MWC00220
+ 000088 0200000000000000              23          CCW   X'02',0,0,0                                              MWC00230
+ 000090 0200000000000000              24          CCW   X'02',0,0,0                                              MWC00240
+ 000098 0200000000000000              25          CCW   X'02',0,0,0                                              MWC00250
+ 0000A0 0200000000000000              26          CCW   X'02',0,0,0                                              MWC00260
+ 0000A8 0200000000000000              27          CCW   X'02',0,0,0                                              MWC00270
+ 0000B0 0200000000000000              28          CCW   X'02',0,0,0                                              MWC00280
+ 0000B8 0200000000000000              29          CCW   X'02',0,0,0                                              MWC00290
+ 0000C0 0200000000000000              30          CCW   X'02',0,0,0                                              MWC00300
+ 0000C8 0200000000000000              31          CCW   X'02',0,0,0                                              MWC00310
+ 0000D0 0200000000000000              32          CCW   X'02',0,0,0                                              MWC00320
+ 0000D8 0200000000000000              33          CCW   X'02',0,0,0                                              MWC00330
+ 0000E0 0200000000000000              34          CCW   X'02',0,0,0                                              MWC00340
+ 0000E8 0200000000000000              35          CCW   X'02',0,0,0                                              MWC00350
+ 0000F0 0200000000000000              36          CCW   X'02',0,0,0                                              MWC00360
+ 0000F8 0200000000000000              37          CCW   X'02',0,0,0                                              MWC00370
+                                      38          ENTRY MWCSRTWC                                                 MWC00380
+ 000100 0100000020000000              39 MWCSRTWC CCW   X'01',0,SIL,0    FIRST WRITE CCW                         MWC00390
+ 000108 0100000020000000              40          CCW   X'01',0,SIL,0                                            MWC00400
+ 000110 0100000020000000              41          CCW   X'01',0,SIL,0                                            MWC00410
+ 000118 0100000020000000              42          CCW   X'01',0,SIL,0                                            MWC00420
+ 000120 0100000020000000              43          CCW   X'01',0,SIL,0                                            MWC00430
+ 000128 0100000020000000              44          CCW   X'01',0,SIL,0                                            MWC00440
+ 000130 0100000020000000              45          CCW   X'01',0,SIL,0                                            MWC00450
+ 000138 0100000020000000              46          CCW   X'01',0,SIL,0                                            MWC00460
+ 000140 0100000020000000              47          CCW   X'01',0,SIL,0                                            MWC00470
+ 000148 0100000020000000              48          CCW   X'01',0,SIL,0                                            MWC00480
+ 000150 0100000020000000              49          CCW   X'01',0,SIL,0                                            MWC00490
+ 000158 0100000020000000              50          CCW   X'01',0,SIL,0                                            MWC00500
+ 000160 0100000020000000              51          CCW   X'01',0,SIL,0                                            MWC00510
+ 000168 0100000020000000              52          CCW   X'01',0,SIL,0                                            MWC00520
+ 000170 0100000020000000              53          CCW   X'01',0,SIL,0                                            MWC00530
+ 000178 0100000020000000              54          CCW   X'01',0,SIL,0                                            MWC00540
+ 000180 0100000020000000              55          CCW   X'01',0,SIL,0                                            MWC00550
+1                                                                                                               PAGE    3
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.02 08/29/02
+0000188 0100000020000000              56          CCW   X'01',0,SIL,0                                            MWC00560
+ 000190 0100000020000000              57          CCW   X'01',0,SIL,0                                            MWC00570
+ 000198 0100000020000000              58          CCW   X'01',0,SIL,0                                            MWC00580
+ 0001A0 0100000020000000              59          CCW   X'01',0,SIL,0                                            MWC00590
+ 0001A8 0100000020000000              60          CCW   X'01',0,SIL,0                                            MWC00600
+ 0001B0 0100000020000000              61          CCW   X'01',0,SIL,0                                            MWC00610
+ 0001B8 0100000020000000              62          CCW   X'01',0,SIL,0                                            MWC00620
+ 0001C0 0100000020000000              63          CCW   X'01',0,SIL,0                                            MWC00630
+ 0001C8 0100000020000000              64          CCW   X'01',0,SIL,0                                            MWC00640
+ 0001D0 0100000020000000              65          CCW   X'01',0,SIL,0                                            MWC00650
+ 0001D8 0100000020000000              66          CCW   X'01',0,SIL,0                                            MWC00660
+ 0001E0 0100000020000000              67          CCW   X'01',0,SIL,0                                            MWC00670
+ 0001E8 0100000020000000              68          CCW   X'01',0,SIL,0                                            MWC00680
+ 0001F0 0100000020000000              69          CCW   X'01',0,SIL,0                                            MWC00690
+ 0001F8 0100000020000000              70          CCW   X'01',0,SIL,0                                            MWC00700
+                             00020    71 SIL      EQU   X'20'                                                    MWC00710
+                                      72          END                                                            MWC00720
+1                                                  CROSS-REFERENCE                                              PAGE    4
+-SYMBOL    LEN   VALUE   DEFN    REFERENCES                                                       ASM 0201 14.02 08/29/02
+0MWCSRTWC 00008 00000100 00039  00038                                                                                    
+ SIL      00001 00000020 00071  00039 00040 00041 00042 00043 00044 00045 00046 00047 00048 00049 00050 00051 00052 00053
+                                00054 00055 00056 00057 00058 00059 00060 00061 00062 00063 00064 00065 00066 00067 00068
+                                00069 00070                                                                              
+1                                                  ASSEMBLER DIAGNOSTICS AND STATISTICS                         PAGE    5
+-                                                                                                 ASM 0201 14.02 08/29/02
+0NO STATEMENTS FLAGGED IN THIS ASSEMBLY                                                                                  
+ HIGHEST SEVERITY WAS    0                                                                                               
+ OPTIONS FOR THIS ASSEMBLY                                                                                               
+   ALIGN, ALOGIC, BUFSIZE(STD), NODECK, ESD, FLAG(0), LINECOUNT(55), LIST, NOMCALL, YFLAG, WORKSIZE(2097152)             
+   NOMLOGIC, NUMBER, OBJECT, NORENT, RLD, STMT, NOLIBMAC, TERMINAL, NOTEST, XREF(SHORT)                                  
+   SYSPARM()                                                                                                             
+ WORK FILE BUFFER SIZE/NUMBER = 7294/ 1                                                                                  
+ TOTAL RECORDS READ FROM SYSTEM INPUT         72                                                                         
+ TOTAL RECORDS READ FROM SYSTEM LIBRARY        0                                                                         
+ TOTAL RECORDS PUNCHED                        12                                                                         
+ TOTAL RECORDS PRINTED                        99                                                                         

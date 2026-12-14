@@ -1,0 +1,34 @@
+PUNCH                                             REXX Function Package Routine
+ 
+Use the PUNCH external subroutine of REXX to send one line to your virtual
+punch.
+ 
+The PUNCH external subroutine does not return data to the caller as an
+external function would do, so the CALL instruction of REXX must be used:
+ 
++-----------------------------------------------------------------------------+
+| CALL PUNCH data                                                             |
++-----------------------------------------------------------------------------+
+ 
+where data is the literal string or  variable containing the line to be sent to
+your virtual punch,  and must be 80 bytes  or less in length (if  the length is
+less than 80, the  punched record will be padded on the right  with blanks to a
+length of 80)
+ 
+The PUNCH  external subroutine uses  less time than  EXECIO when the  latter is
+used for the same  purpose: EXECIO, because of its many  uses, spends more time
+evaluating the command arguments.
+ 
+Please note  that this subroutine does  NOT close your virtual  punch: once you
+finish sending  punch records,  CP CLOSE  00D should be  issued to  release the
+punch file.
+ 
+On return from the PUNCH external subroutine, the variable RC will contain:
+ 
+ReturnCode  Meaning
+     0      normal completion
+     1      subroutine called with an unacceptably large argument
+            (data longer than 80)
+     2      subroutine called with no arguments
+     3      subroutine called with a null (zero-length) argument
+     4      subroutine was unable to set a return code

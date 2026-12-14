@@ -1,0 +1,18 @@
+SET                                                       CMS Transient command 
+                                                                                
++----------+------------------------------------------------------------------+ 
+|          |                                                                  | 
+| SET      | UPSI nnnnnnnn|OFF                                                | 
+|          |                                                                  | 
++----------+------------------------------------------------------------------+ 
+                                                                                
+UPSI nnnnnnnn | OFF                                                             
+         sets the User Program Switch Indicator (UPSI) byte to the specified    
+         bit string, or resets the UPSI byte to binary zeros.                   
+                                                                                
+         nnnnnnnn sets the UPSI byte to the specified bit string.  If you enter 
+         fewer than eight digits, the UPSI byte is filled in from the left and  
+         zero-padded to the right.  If you enter an "x" for any digit, the      
+         corresponding bit in the UPSI byte is left unchanged.                  
+                                                                                
+         OFF resets the UPSI byte to binary zeros.                              

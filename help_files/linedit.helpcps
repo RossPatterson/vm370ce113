@@ -1,0 +1,13 @@
++----------+------------------------------------------------------------------+ 
+| SET      | LINEDit   ON|OFF                                                 | 
++----------+------------------------------------------------------------------+ 
+                                                                                
+LINEDit ON | OFF                                                                
+         controls the line editing functions.  ON specifies that the line       
+         editing functions and the symbols of the VM/370 system are to be used  
+         to edit virtual processor console input requests.  This establishes    
+         line editing features in systems that do not normally provide them.    
+         OFF specifies that no character or line editing is to be used for the  
+         virtual machine operating system.  When you log on VM/370, LINEDIT is  
+         set on.                                                                
+                                                                                

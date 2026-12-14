@@ -1,0 +1,55 @@
+SSERV                                                     CMS User Area command
+                                                                               
+   Use the  SSERV command in  CMS/DOS to copy,  display, print, or  punch a    
+   book from  a DOS/VS source statement  library.                              
+                                                                               
+   The format of the SSERV command is:                                         
++----------+------------------------------------------------------------------+
+| RSERV    | sublib bookname [ft|COPY] [(options...[)]]                       |
+|          |                                                                  |
+|          | options:                                                         |
+|          | DISK     PRINT     PUNCH     TERM                                |
++----------+------------------------------------------------------------------+
+   where:                                                                      
+                                                                               
+   sublib    specifies the source statement sublibrary in which the book is    
+             cataloged.                                                        
+                                                                               
+   bookname  specifies the name of the book in the DOS private or system       
+             source statement sublibrary.                                      
+                                                                               
+   ft        specifies  the filetype  of the  file  to be  created on  your    
+             A-disk.  ft defaults  to COPY if a filetype  is not specified.    
+             The filename is always the same as the bookname.                  
+                                                                               
+   Options:  You  may enter as many options  as you wish,  depending on the    
+   functions you want to perform.                                              
+                                                                               
+     DISK     copies the book to a CMS file.                                   
+                                                                               
+     PUNCH    punches the book on the virtual punch.                           
+                                                                               
+     PRINT    spools a copy of the book to your virtual printer.               
+                                                                               
+     TERM     displays the book on your terminal.                              
+ 
+Usage Notes:                                                                   
+                                                                               
+   1.  If you want to copy books from private libraries, you must issue an     
+       ASSGN command for the logical unit  SYSSLB and identify the library     
+       on a DLBL command line using a ddname of IJSYSSL.                       
+                                                                               
+       If you want  to copy books from  the system library, you  must have     
+       entered the CMS/DOS  environment specifying the mode  letter of the     
+       system residence volume.                                                
+                                                                               
+   2.  You  should  not  use  the  SSERV command  to  copy  books  from  E     
+       sublibraries,  since they  are in  "edited"  (that is,  compressed)     
+       form.  Use the ESERV  command to copy and de-edit macros  from an E     
+       sublibrary.                                                             
+                                                                               
+                                                                               
+Responses:                                                                     
+                                                                               
+   When you  use the TERM  option,  the specified book is displayed at the     
+   terminal.                                                                   

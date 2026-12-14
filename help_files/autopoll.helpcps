@@ -1,0 +1,12 @@
++----------+------------------------------------------------------------------+ 
+| SET      | AUTOPoll  ON|OFF                                                 | 
++----------+------------------------------------------------------------------+ 
+                                                                                
+AUTOPoll ON | OFF                                                               
+         controls whether or not cp tests each BTAM autopoll CCW to see if it   
+         has been dynamically modified.  ON indicates that CP bypasses testing  
+         and the guest operating system (VS1) will notify CP after any autopoll 
+         CCW has been modified by issuing a DIAGNOSE instruction code X'0028'.  
+         OFF causes CP to check each autopoll CCW after each channel program    
+         execution which carries substantial overhead and is the default        
+         setting when a user logs on.                                           

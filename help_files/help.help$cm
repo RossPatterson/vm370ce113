@@ -1,0 +1,37 @@
+HELP                                                           CMS EXEC command
+ 
+Use the HELP command to display usage information for VM System commands.
+The format of the HELP command is:
++----------+------------------------------------------------------------------+
+|          |                                                                  |
+|          | +-                               -+                              |
+| HELP     | | [component-name] command-name   |                              |
+|          | | component-name   MENU           |                              |
+|          | +-                               -+                              |
+|          |                                                                  |
+|          | When no operands are specified, a list of                        |
+|          | available HELP tasks is displayed.                               |
++----------+------------------------------------------------------------------+
+where:
+ 
+default
+         When no operands are specified, in fullscreen mode, the HELP command
+         displays a main task menu. From there you can easily navigate to more
+         specific information.
+         Note: The task menu is not available on a line mode terminal.
+ 
+[component-name] command-name
+         displays the HELP file for a specific command name. The command
+         name is the name of a CP or CMS command, a subcommand, or a
+         statement. The component is the name of a group containing the
+         command. The complete set of component-names is specified in the
+         HELP HELPTASK file on the 19D U disk. If the component-name is
+         omitted, then the command-name information displayed is from a
+         search of the component-names listed in that HELP HELPTASK file.
+ 
+component-name MENU
+         displays a selection screen for commands in a specified component-name
+ 
+ 
+Note: The BRIEF, ALL and MORE options from the previous version of the HELP
+      command are accepted but ignored by this HELP command.

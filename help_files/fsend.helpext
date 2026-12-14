@@ -1,0 +1,21 @@
+FSEND                                             REXX Function Package Routine
+ 
+Use  the  FSEND  external  subroutine  to   clear  the  screen,  end  the  REXX
+full-screen function  package interface,  and return control  of the  screen to
+CP.
+ 
+The FSEND external  subroutine  does not  return  data to  the  caller as  an
+external function would do, so the CALL instruction of REXX must be used:
+ 
++-----------------------------------------------------------------------------+
+| CALL FSEND                                                                  |
++-----------------------------------------------------------------------------+
+ 
+(FSEND takes no arguments.)
+ 
+After FSEND,  FSVARS must  be called  before any  full-screen function  is used
+again. For information on initializing  the REXX full-screen interface function
+package, enter---> HELP REXXEXT FSVARS
+ 
+For general  information on  the REXX  full-screen interface  function package,
+enter---> HELP REXXEXT FULLSCRE

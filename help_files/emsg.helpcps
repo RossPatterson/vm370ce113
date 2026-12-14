@@ -1,0 +1,25 @@
++----------+------------------------------------------------------------------+ 
+| SET      | EMSG      ON|OFF|CODE|TEXT                                       | 
++----------+------------------------------------------------------------------+ 
+EMSG ON | OFF | CODE | TEXT                                                     
+         controls error message handling.  ON specifies that both the error     
+         code and text are displayed at the terminal.  OFF specifies that no    
+         error message is to be displayed.  CODE specifies that only the error  
+         code is be displayed.  TEXT specifies that only text is displayed.     
+         When you log on to VM/370, EMSG is set to TEXT.                        
+                                                                                
+         If the console is being spooled for error messages from CP, the OFF    
+         setting is ignored for the spooled output and the full error message   
+         appears in the spooled output.  The other three settings result in     
+         spooled output that matches the console printout.                      
+                                                                                
+         It is the responsibility of the operating system running under CP to   
+         determine whether or not its own error messages will honor the EMSG    
+         setting in the spooled output.                                         
+                                                                                
+         Note:  CMS always recognizes EMSG settings for all error (E),          
+         information (I), and warning (W) messages, but ignores the EMSG        
+         setting and displays the complete message (error code and text) for    
+         all response (R), severe error (S), and terminal (T) messages.  Also,  
+         data written by means of type in, such as a list of names following a  
+         message, are not controlled by the EMSG operand.                       

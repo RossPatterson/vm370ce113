@@ -1,0 +1,16 @@
+NUCXDROP                                                  CMS Transient command 
+                                                                                
+Use the NUCXDROP command to unload a previously loaded CMS nucleus extension.   
+                                                                                
++----------+------------------------------------------------------------------+ 
+| NUCXDROP | name                                                             | 
++----------+------------------------------------------------------------------+ 
+where:                                                                          
+                                                                                
+name     is the name of the nucleus extension to be dropped.                    
+                                                                                
+Please note there is currently no NUCXLOAD command, because VM/370 CMS does not 
+have relocation information in MODULE files. However, programs can copy         
+non-relocatable code (without address constants) into dynamically allocated     
+memory and establish that code as a Nucleus Extension using the NUCEXT macro.   
+TEXT files can be loaded as Nucleus Extensions with the NUCXTEXT command.       

@@ -1,0 +1,30 @@
+IDENTIFY                                                    CMS Nucleus command
+ 
+Use the IDENTIFY command to display information about your user ID and node,
+the user ID of your RSCS server, the date, time, timezone, and day of the week.
++----------+------------------------------------------------------------------+
+| IDENTIFY | [( STACK [LIFO | FIFO] | FIFO | LIFO  [)]]                       |
++----------+------------------------------------------------------------------+
+ 
+Options:
+ 
+STACK    specifies that the information is placed in the stack, instead of
+         being displayed in a message. It is optionally followed by the
+         keyword names LIFO or FIFO to indicate how the line is placed into
+         the stack.
+ 
+FIFO     specifies that the information is placed in the stack in first in
+         first out order.
+ 
+LIFO     specifies that the information is placed in the stack in last in
+         first out order.
+ 
+Usage notes:
+ 
+1.  The user ID and node information are retrieved from a CP Q USERID command.
+    The date, time of day, and the time zone are retrieved from a CP QUERY TIME
+    command. A CP QUERY CPUID returns the CPU serial number and IDENTIFY
+    displays digits 3 through 8. The CPUID is used to determine the RSCS userID,
+    by searching the SYSTEM NETID file which contains records of the form:
+ 
+    CPUserial nodename rscsname

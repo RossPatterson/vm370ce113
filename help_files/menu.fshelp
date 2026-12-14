@@ -1,0 +1,56 @@
+------------------------- Help topics for CMS :
+ 
+   ACCESS     ASSEMBLE   CLS        CMSCMDS    CMSQUERY   CMSSET     COMPARE
+   CONWAIT    COPYFILE   DDR        DEBUG      DISK       DISKMAP    DROPBUF
+   EDIT       EE         EMIT       ERASE      EXEC       EXECIO     EXPLOIT
+   FILEDEF    FLIST      FORMAT     FSCTL      FSHELP     FSLIST     FSQRY
+   FSVIEW     GCC        GCCLIB     GENDIRT    GENMOD     GLOBAL     HB
+   HI         HO         HT         HX         IDENTIFY   INCLUDE    LISTFILE
+   LOAD       LOADMOD    MACLIB     MAKEBUF    MATCH      MODMAP     MOVEFILE
+   NUCXDROP   NUCXMAP    NUCXTEXT   PRINT      PUNCH      READCARD   RELEASE
+   RENAME     RESLIB     RO         RT         RUN        SCAN       SEGMENT
+   SENTRIES   SO         SORT       START      STATE      STATEW     SVCTRACE
+   SYNOBYM    TAPE       TAPPDS     TE         TS         TXTLIB     TYPE
+   UPDATE     VMARC      VMFPLC2    XLIST
+ 
+ 
+------------------------- Help topics for CP :
+ 
+   ADSTOP     ASTERISK   ATTN       BEGIN      CHANGE     CLOSE      COUPLE
+   CP         CPCMDS     CPQUERY    CPSET      DEFINE     DETACH     DISCONN
+   DISPLAY    DUMP       ECHO       EXTERNAL   INDICATE   LINK       LOGIN
+   LOGOFF     LOGON      LOGOUT     MESSAGE    NOTREADY   ORDER      PER
+   PURGE      REQUEST    RESET      REWIND     SLEEP      SPOOL      STORE
+   SYSTEM     TAG        TERMINAL   TRACE      TRANSFER
+ 
+ 
+------------------------- Help topics for others :
+ 
+   DIR        REXX       S380       WELCOME
+ 
+ 
+------------------------- Help topics for EE :
+ 
+   EE$CONFG   EE$CUST    EE$EDIT    EE$FILES   EE$MISC    EE$PREFX
+ 
+ 
+------------------------- Help topics for EDIT :
+ 
+   $DUP       ALTER      ALTERUP    AUTOSAVE   BACKWARD   BOTTOM     CASE
+   CHANGE     CHANGEUP   CMS        DELETE     DELETEUP   DOWN       DSTRING
+   EDIT       FILE       FIND       FINDUP     FMODE      FNAME
+ 
+ 
+------------------------- Help topics for EXEC :
+ 
+   ARGS       ASSIGN     BEGEMSG    BEGPUNCH   BEGSTACK   BEGTYPE    CONCAT
+   CONTINUE   CONTROL    DATATYPE   END        ERROR      EXIT       GOTO
+   HEX        IF         LENGTH     LITERAL    LOOP       SKIP       SPACE
+   TIME       VARS
+ 
+ 
+------------------------- Help topics for DEBUG :
+ 
+   BREAK      CAW        CSW        DEFINE     DUMP       GO         GPR
+   HX         ORIGIN     PSW        RETURN     SET        STORE
+ 

@@ -1,0 +1,13 @@
+SET                                                       CMS Transient command 
+                                                                                
++----------+------------------------------------------------------------------+ 
+|          |                                                                  | 
+| SET      | IMPCP ON|OFF                                                     | 
+|          |                                                                  | 
++----------+------------------------------------------------------------------+ 
+                                                                                
+IMPCP ON | OFF                                                                  
+         controls handling of command names that CMS does not recognize. ON     
+         passes command names that CMS does not recognize to CP; that is,       
+         unknown commands are considered to be CP commands.  OFF generates an   
+         error message at the terminal if a command is not recognized by CMS.   

@@ -1,0 +1,10 @@
+SET                                                       CMS Transient command 
+                                                                                
++----------+------------------------------------------------------------------+ 
+|          |                                                                  | 
+| SET      | EXECTRAC ON|OFF                                                  | 
+|          |                                                                  | 
++----------+------------------------------------------------------------------+ 
+                                                                                
+EXECTRAC ON | OFF                                                               
+         controls whether REXX EXEC statements are traced during execution.     

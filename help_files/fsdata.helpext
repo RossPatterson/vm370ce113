@@ -1,0 +1,62 @@
+FSDATA                                            REXX Function Package Routine
+ 
+Use the FSDATA external subroutine to create  an entry in the list of fields on
+the screen.  (If the  new field  overlaps any  existing fields,  the overlapped
+fields are cleared and dropped from the list.)
+ 
+The FSDATA  external  subroutine  does not  return  data to  the  caller as  an
+external function would do, so the CALL instruction of REXX must be used:
+ 
++-----------------------------------------------------------------------------+
+| CALL FSDATA attribute,color,highlighting,row,column,length,data,varname     |
++-----------------------------------------------------------------------------+
+ 
+where:
+ 
+attribute is  one of the  "general field  attribute" values returned  by FSVARS
+         (or zero if none of these is desired)
+ 
+color   is one of the "extended color  attribute" values returned by FSVARS (or
+         omit the color argument if the default, usually GREEN, is to be used)
+ 
+highlighting is  one of the  "extended highlighting attribute"  values returned
+         by FSVARS (or omit this argument  if no extended highlighting is to be
+         used)
+ 
+row      is the line on  the screen on which the field is  to start (and should
+         be within the range whose maximum  is returned for the "rows" variable
+         by FSVARS)
+ 
+column   is the  screen column in  which the field is  to start (and  should be
+         within the range whose maximum  is returned for the "columns" variable
+         by FSVARS)
+ 
+length   is the size of the data field (not including the attribute byte)
+ 
+data     is  the information  to be  placed  in the  field when  the screen  is
+         written (if omitted, the field is filled with nulls)
+ 
+varname  is the name  of a REXX variable  which will be set to  the contents of
+         the field returned after a read:  this should normally be specified by
+         putting the variable name inside quotes
+ 
+For  information  on  initializing  the  REXX  full-screen  interface  function
+package (and getting  variables set for use as arguments  to FSDATA), enter--->
+HELP REXXEXT FSVARS
+ 
+By default,  the field  is unprotected  (meaning data  may be  entered), normal
+intensity, and  unmodified (meaning that the  field will not be  read unless it
+is changed  on the screen).  Most of the  attributes may be  combined; however,
+you should not use both DARK and HIGHLIGHT (nor should you want to).
+ 
+A field  should be  named if you  want to be  able to  clear or drop  the field
+using FSCLRFLD. The name of the field  is the value specified for the "varname"
+argument. The REXX variable name can not exceed 32 characters.
+ 
+If a field already exists at this  location, or is overlapped by the new field,
+it will be replaced.
+ 
+Fields are not permitted to extend beyond the end of the screen.
+ 
+For general  information on  the REXX  full-screen interface  function package,
+enter---> HELP REXXEXT FULLSCRE

@@ -1,0 +1,19 @@
++----------+------------------------------------------------------------------+ 
+| SET      | NOTRans   ON|OFF                                                 | 
++----------+------------------------------------------------------------------+ 
+NOTRans ON | OFF                                                                
+         controls CCW translation for CP.  NOTRANS can be specified only by a   
+         virtual machine that occupies the virtual=real space.  It causes all   
+         virtual I/O from the issuing virtual machine to bypass the CP CCW      
+         translation except under the following conditions:                     
+         o   SIO tracing active                                                 
+         o   First CCW not in the V=R region                                    
+         o   I/O operation is a sense command                                   
+         o   I/O device is a dial-up terminal                                   
+         o   I/O is for a non-dedicated device                                  
+         o   Pending device status                                              
+         Any of the above conditions forces CCW translation.                    
+                                                                                
+         To be in effect in the virtual=real environment, SET NOTRANS ON must   
+         be issued after the virtual=real machine is loaded via the IPL         
+         command.  (IPL sets the NOTRANS option to an OFF condition.)           

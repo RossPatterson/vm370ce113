@@ -1,0 +1,29 @@
+SEGMENT                                                   CMS Transient command 
+                                                                                
+Use the SEGMENT command to load or purge a VM Saved segment and make it         
+callable as a Nucleus Extension while it is loaded.                             
+                                                                                
++------------------+----------------------------------------------------------+ 
+| SEGMENT  LOAD    | name                                                     | 
+|                  |                                                          | 
+|                  | options:                                                 | 
+|                  | USER    SYSTEM  SHARE   NOSHARE                          | 
+|                  |                                                          | 
+| SEGMENT  DELETE  | name                                                     | 
+|                  |                                                          | 
++------------------+----------------------------------------------------------+ 
+where:                                                                          
+                                                                                
+name     identifies the saved segment name to be loaded above the               
+         highest address of the virtual machine.                                
+                                                                                
+USER     specifies that the saved segment is to be released during ABEND        
+         processing. This is the default.                                       
+                                                                                
+SYSTEM   specifies that the saved segment is not to be released during          
+         ABEND processing. If you do not specify SYSTEM, and ABEND processing   
+         occurs, the segment is released from the virtual machine.              
+                                                                                
+SHare    loads a shared copy of the saved segment.                              
+                                                                                
+NOSHare  loads a nonshared copy of the saved segment.                           

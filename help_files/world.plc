@@ -1,0 +1,3 @@
+ WORLD: PROC OPTIONS(MAIN);                                             WOR00010
+   PUT SKIP EDIT(' Hello, VM World' )(A);                               WOR00020
+   END WORLD;                                                           WOR00030

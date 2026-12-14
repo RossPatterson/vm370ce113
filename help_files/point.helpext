@@ -1,0 +1,40 @@
+POINT                                             REXX Function Package Routine
+ 
+Use the POINT external  subroutine of REXX to set the read  or write pointer to
+a specific record number in a file.
+ 
+The  POINT  external subroutine  does  not  return data  to  the  caller as  an
+external function would do, so the CALL instruction of REXX must be used:
+ 
++-----------------------------------------------------------------------------+
+| CALL POINT fileid,read-pointer,write-pointer                                |
++-----------------------------------------------------------------------------+
+ 
+where:
+ 
+fileid is  the filename, filetype,  and filemode  of the target  file; asterisk
+      may be specified for the filemode to force a search on all accessed disks
+ 
+read-pointer is  the number of  the next  file record to  be fetched on  a read
+      operation  against  this  file;  specify  0  to  leave  the  read-pointer
+      unchanged
+ 
+write-pointer is the number of the next  file record to be written in the file:
+      specify -1 if the next write should be appended to the end of the file
+ 
+Extreme care  should be used in  setting the write  pointer to a record  in the
+middle of a file consisting of variable-length records.
+ 
+On return from the POINT external subroutine, the variable RC will contain:
+ 
+ReturnCode  Meaning
+     0      normal completion
+    20      fileid contains an unacceptable character
+   100      no fileid specified
+   101      unacceptable fileid specified
+   102      unacceptable number specified for either read- or write-pointer
+   108      the specified file does not exist
+   109      no read- or write-pointer specified
+ 
+Any other return code is usually accompanied  by an error message issued by CMS
+to explain the problem.

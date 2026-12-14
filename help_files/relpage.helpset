@@ -1,0 +1,19 @@
+SET                                                       CMS Transient command 
+                                                                                
++----------+------------------------------------------------------------------+ 
+|          |                                                                  | 
+| SET      | RELPAGE ON|OFF                                                   | 
+|          |                                                                  | 
++----------+------------------------------------------------------------------+ 
+                                                                                
+RELPAGE ON | OFF                                                                
+         sets wheter or not unused pages frames of storage are to be released.  
+         ON releases (returns to CP) unused page frames of storage and sets     
+         them to binary zeros.  A page frame is considered usused whenever all  
+         of the storage allocated from it has been returned to CMS.             
+                                                                                
+         OFF prevents the release of unused page frames of storage as described 
+         in SET RELPAGE ON.  Use the SET RELPAGE OFF function when debugging or 
+         analyzing a problem so that the storage used is not released and can   
+         be examined.  Be aware that indiscriminate use of SET RELPAGE OFF can  
+         have a negative impact on overall system performance.                  

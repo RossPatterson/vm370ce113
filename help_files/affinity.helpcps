@@ -1,0 +1,10 @@
++----------+------------------------------------------------------------------+ 
+| SET      | AFFinity  ON|OFF                                                 | 
++----------+------------------------------------------------------------------+ 
+                                                                                
+AFFinity ON|OFF                                                                 
+         controls whether CP dispatches the virtual machine on the attached     
+         processor or the main processor in an attached processer system.  If   
+         OFF is specified, the virtual machine may be dispatched on either      
+         processor.  If ON is specified, the virtual machine is dispatched on   
+         the processor specified in the directory entry for the virtual machine.

@@ -1,0 +1,20 @@
++----------+------------------------------------------------------------------+ 
+| SET      | ASSIST OFF | [ON] [SVC | NOSVC] [TMR | NOTMR]                    | 
++----------+------------------------------------------------------------------+ 
+                                                                                
+         all functions of SET ASSIST operands pertain to VM/370 hardware        
+         assist.  VM/370 hardware assist consists of processor hardware that    
+         assists the processor in the execution of certain instructions, series 
+         of instructions, privileged operations, and interrupt processing that  
+         are normally handled by the control program portion of VM/370.         
+                                                                                
+         All, some, or none of the function performed by VM/370 hardware assist 
+         may be available on the processor that the virtual machine is logged   
+         on.  If the user requests VM/370 hardware assist and it is available   
+         and active, the request is honored; if VM/370 hardware assist is not   
+         active but is available and the user attempts to enable hardware       
+         assist, the virtual machine remembers the enabling attempt and an      
+         appropriate message is sent to the user.  When the system operator     
+         enables hardware assist, it is immediately utilized by the virtual     
+         machine.  In the event that hardware assist is not available or active 
+         on the system, an appropriate error message is issued.                 

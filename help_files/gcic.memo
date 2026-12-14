@@ -1,0 +1,235 @@
+                 GCIC Browser  / Editor         (Aug 23 2010)
+                 ======================
+ 
+GCIC is a full screen editor for VM370/r6, that uses the DIAL facility
+of CP, to peform full screen editng and browsing of CMS files.
+ 
+ 
+Running the application
+-----------------------
+ 
+EXecute the RUNGCIC (PROFILE) EXEC file to start the GCIC monitor.  GCIC will
+then issue a CP DISCON(ect), continuing to run in the  background.
+ 
+From any connected 3270 emulator (including the one you started GCIC from),
+issue a
+ 
+   DIAL <VM-USER-WHERE-GCIC-WAS-INSTALLED>
+ 
+e.g.   DIAL CMSUSER
+ 
+You should then be greeted by the GCIC Logon screen :
+ 
+-------------------------------------------------------------------
+ 
+ PRODUCT OF ROC
+                          VV        VV    MM        MM
+                          VV        VV    MMM      MMM
+                   3333333333     777777777777    MM00000000
+                  333333333333    77777777777MM  MM0000000000
+                  33      VV33    77VV    77  MMMM00MM      00
+                           V33     VV    77M   MM 00MM      00
+                            33    VV    77MM      00MM      00
+                         3333VV  VV    77 MM      00MM      00
+                         3333 VVVV     77 MM      00MM      00
+                            33 VV      77 MM      00MM      00
+                            33         77         00        00
+                  33        33         77         00        00
+                  333333333333         77          0000000000
+ 
+                        MULTI-USER FULL SCREEN INTERFACE
+         YOUR VM USER-ID ->  ________ <- PWRD (NDSP) ->    ________  <-
+ 
+-------------------------------------------------------------------
+ 
+ 
+FLIST
+-----
+ 
+After logon, an FLIST type entry panel is displayed :
+ 
+ 
+-------------------------------------------------------------------
+ 
+ ===========================================================
+ ENTER FLIST PARAMETERS:
+ FILE *           FILETYPE --->  *        FM --->  A
+      --------                   --------          -
+ ===========================================================
+ 
+-------------------------------------------------------------------
+ 
+After completing the flist FN / FT / FM entry panel the GFLIST screen is
+displayed:
+ 
+-------------------------------------------------------------------
+ 
+ =====================================================================
+ ENTER COMMAND -->  (B)
+                    ----------------------------------------
+ ___  **** TOP OF LIST *****
+ (C) $BUGS$   LIST     A1  F   132     26      5  08/15/10   16:57  CMS1
+ ___ AUTOSAVE TEMP     A1  F   132    186     31  08/23/10    3:18  CMS1
+ ___ $HELP$   GCICO    A1  F   132    147     25  08/19/10   16:32  CMS1
+ ___ $MOD$    GCIC     A1  F   132     27      5  08/06/10   13:57  CMS1
+ ___ $NEWS$   GCIC     A1  F   132     18      3  08/06/10   17:15  CMS1
+ ___ $NEWS$   ROCKY    A1  F   132     24      4  08/05/10   17:15  CMS1
+ ___ FILE1    MIKE     A1  F   132     66     11  08/22/10   20:45  CMS1
+ ....
+ ......  (additional files up to 'MOD' screen size selected not shown)
+ 
+========================================================================
+ (A) PF1=HLP PF2=BR PF3=RET PF4=ED ENT=EX PF7=BCK PF8=FWD PF9=SWAP
+ 
+-------------------------------------------------------------------
+ 
+Option F6=xfr.  This is for IND$FILE comatible file transfers.  On the transfer
+screen Just ue the normal IND$FILE parameters for your Emulator.  Type is CMS.
+ 
+ 
+GFlist Command Entry
+--------------------
+ 
+Commands to GFLIST can be entered in one of three ways:
+   1) Using the command line entry area (marked '(B)' above
+   2) Using the 'PREFIX' area (left column of '___' preceeding each file entry
+   3) Using the pre-assigned PF keys show on the bottom of the screen.
+ 
+ 
+ 
+GFLIST  Command Area commands
+-----------------------------
+ 
+SD  SORTS BY DATE (Y2K COMPATIBLE)
+SN  SORTS BY NAME
+ED  EDITS A FILE    -- PF4
+BR  BROWSES A FILE  -- PF2
+ 
+ 
+FLIST /  Browse / Edit  Common Commands
+ 
+CMS / CP <cmd>, where cmd =
+   - LINK   <usual LINK operands>
+   - Q(uery) <operands>
+   - REL(ease) FM (options
+ 
+Perform a CMS or CP query or LINK or REL command ('CMS' or 'CP' entered
+without operands does  'cms q disk').
+ 
+ 
+ 
+GFLIST Prefix area commands
+---------------------------
+ 
+After positioning the cursor in the prefix area :
+   PF2 (or 'BR') - BROWSE selected file.
+   PF4 (or 'ED') - Edit selected file
+ 
+ 
+ 
+GFLIST PF key commands
+----------------------
+ 
+ 
+PF1=HLP PF2=BR PF3=RET PF4=ED ENT=EX PF7=BCK PF8=FWD PF9=SWAP
+ 
+Most of the above should be self explanatory.
+ 
+PF9 (SWAP) will switch to a second GFLIST screen.
+ 
+The SWAP function can be used to cut / paste between two editing sessions.
+Is is further explained below in the EDITOR commands.
+ 
+ 
+ 
+GCIC EDITOR COMMANDS
+--------------------
+ 
+Command Line:
+=============
+TOP       - POSITION TO TOP OF FILE
+BOT       -   "      "  BOTTOM "
+SWAP (F9) - SWITCH TO SECOND FLIST / (BROWSE / EDIT) SESSION
+PASTE     - PASTE FROM SECOND EDIT SESSION
+ 
+ 
+/<string>  - search for <string>
+           - will find imbeded blanks but not trailing blanks
+           - from current position to end
+ 
+F<STRING>  - FIND LABEL (SEARCH FOR STRING STARTING IN COLUMN 1)
+             (WILL SEARCH FROM TOP FILE)
+ 
+CH /xxx/xxx/    from top of file  and up to trunc
+ 
+TRUNC  works with change (Defaults in there but you can change Them)
+ 
+FILE or SAVE will save the file
+NULLS ON OFF
+CAPS  ON OFF
+FN  changes the file name
+FM  changes the File mode
+FT  Changes the File TYPE
+UP nn    moves the screen up nn lines
+Down nn  moves the screen down nn lines
+RESET resets the cc c f mm m move attributes
+ 
+------------------------------
+ 
+LINE / PRFIX AREA COMMANDS
+============
+CC CC F       - Copy Block of Lines Marked By 'CC' TO F
+MM MM F       - move  "    "     "     "
+DD DD         - delete block of lines
+ 
+C F           - copy one line from 'c' to 'f'
+M F           - move "     "      "
+Inn<blank>    - insert nn line(s)
+Dnn<blank>    - delete "   "
+ 
+ `
+HEX           -  display the marked  record in HEX FORMAT
+                 You can edit and change the data in HEX display
+ 
+ -----------------------------------------------
+ SWAP and PASTE functions.
+ -----------------------------------------------
+ 
+ The SWAP (F9) (command line cmd), is used to switch between the
+ current editing session, and a second  GFLIST / EDIT session
+ 
+ After switching to the other session, the 'C' or 'CC' prefix area
+ commands can be used to mark a block of lines to be copied.
+ 
+ After marking the lines in the source / second editing session,
+ press F9 (or enter SWAP on the command line), to return to the
+ destination editing session.  Use the 'M' prefix command to mark
+ the copy destination, then enter PASTE on the editor command line.
+ 
+ ---------------------------------
+ 
+---------------------------------------------------
+** EDITOR PF keys SHIFT RIGHT 20  Shift LEFT 20  **
+---------------------------------------------------
+PF1  -  HLP
+PF2  -  <unassigned>
+PF3  - exit (no warnings if you didnt save it - you lost it)
+PF4
+PF5
+PF6
+PF7  - Page forward
+PF8  - Page backward
+PF9  - Swap
+PF10 - Scroll left  20 columns
+PF11 - Scroll right 20 columns
+PF5  - Repeat last search
+--------------------------
+ 
+ 
+ ** Additional  Notes ***
+ -------------------------
+ 
+ 
+GFLIST / GBROWSE  (EDITOR ?????) will disconnect after 20 minutes of
+inactivity
+ 

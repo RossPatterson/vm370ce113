@@ -1,0 +1,24 @@
+DOWN                                                        CMS EDIT subcommand
+ 
+Use the DOWN subcommand to advance the current line pointer forward in the
+file.  The line pointed to becomes the new current line.  The format of the
+DOWN subcommand is:
++----------+------------------------------------------------------------------+
+| DOwn     | [1|n]                                                            |
++----------+------------------------------------------------------------------+
+where:
+ 
+n        indicates the number of lines to advance the pointer, starting at the
+         current line.  If n is not specified, the current line pointer is
+         advanced one line.
+ 
+Usage Note:                                                                     
+                                                                                
+DOWN is equivalent to the NEXT and FORWARD subcommands.                         
+                                                                                
+Responses:                                                                      
+                                                                                
+When verification is on, the new current line is displayed at the terminal; if  
+the end of the file is reached, the message:                                    
+   EOF:                                                                         
+is displayed.                                                                   

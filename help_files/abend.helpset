@@ -1,0 +1,13 @@
+SET                                                       CMS Transient command 
+                                                                                
++----------+------------------------------------------------------------------+ 
+|          |                                                                  | 
+| SET      | ABEND cmd                                                        | 
+|          |                                                                  | 
++----------+------------------------------------------------------------------+ 
+                                                                                
+ABEND cmd                                                                       
+         sets the ABEND command to 'cmd', where 'cmd' is a CMS command or EXEC  
+         procedure.  When an ABEND occurs, 'cmd' is placed on the program stack 
+         to be executed after cleanup from the ABEND.  The ABEND buffer is then 
+         cleared to prevent recursion.                                          

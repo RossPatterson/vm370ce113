@@ -1,0 +1,115 @@
+1                                               EXTERNAL SYMBOL DICTIONARY                                      PAGE    1
+-SYMBOL   TYPE  ID   ADDR  LENGTH LDID                                                            ASM 0201 14.01 08/29/02
+0E15       SD  0001 000000 00002C                                                                                        
+1                                                                                                               PAGE    2
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.01 08/29/02
+0                                      1 *                                                                       TST00010
+                                       2 * THIS IS A TEST ROUTINE FOR THE CODE SUPPORTING THE E15 USER EXIT      TST00020
+                                       3 * IT CAUSES SORTF TO DELETE ALL RECORDS OF THE INPUT FILE FOR WHICH     TST00030
+                                       4 * THE SECOND LETTER OF IS 'Y'.                                          TST00040
+                                       5 *                                                                       TST00050
+ 000000                                6 E15      CSECT                                                          TST00060
+                             00000     7          USING E15,R15                                                  TST00070
+ 000000 900C D014      00014           8          STM   R0,R12,20(R13)     SAVE CALLER'S REGS                    TST00080
+ 000004 18CF                           9          LR    R12,R15        BETTER BASE REG                           TST00090
+                             00000    10          USING E15,R12                                                  TST00100
+                                      11          DROP  R15                                                      TST00110
+                                                                                                                         
+                             00000    13          USING PARMLIST,R1    CALLER GAVE US A POINTER TO THIS          TST00130
+ 000006 41F0 0008      00008          14          LA    R15,8          DON'T RETURN CODE                         TST00140
+ 00000A 5820 1000      00000          15          L     R2,RECADDR     POINT TO THIS RECORD                      TST00150
+ 00000E 1222                          16          LTR   R2,R2          MAYBE EOF?                                TST00160
+ 000010 4780 C026      00026          17          BZ    E15EXIT        YES, BEST NOT DO ANYTHING                 TST00170
+ 000014 1FFF                          18          SLR   R15,R15        ASSUME ZERO RETURN CODE                   TST00180
+ 000016 5020 D018      00018          19          ST    R2,24(,R13)    WANT REC. ADDR IN R1 AT RETN              TST00190
+ 00001A 95E8 2001      00001          20          CLI   1(R2),C'Y'     SECOND LETTER OF NAME 'Y'?                TST00200
+ 00001E 4770 C026      00026          21          BNE   E15EXIT        NO -- NO ACTION                           TST00210
+ 000022 41F0 0004      00004          22          LA    R15,4          IF YES, DELETE RECORD                     TST00220
+                                                                                                                         
+ 000026 980C D014      00014          24 E15EXIT  LM    R0,R12,20(R13)     RESTORE THEM                          TST00240
+ 00002A 07FE                          25          BR    R14            AND RETUNR                                TST00250
+1                                                                                                               PAGE    3
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.01 08/29/02
+0000000                               27 PARMLIST DSECT                                                          TST00270
+ 000000                               28 RECADDR  DS    F                                                        TST00280
+                                                                                                                         
+                                      30          REGEQU                                                         TST00300
+                                      31+         PUSH  PRINT                                                    00002200
+                                      32+*                                                                       00003000
+                                      33+***      SYMBOLIC REGISTER EQUATES                                      00004000
+                                      34+*                                                                       00005000
+0                                                                                                                        
+                                      36+* GENERAL PURPOSE REGISTERS                                             00007000
+                                                                                                                         
+                             00000    38+R0       EQU   0                                                        00009000
+                             00001    39+R1       EQU   1                                                        00010000
+                             00002    40+R2       EQU   2                                                        00011000
+                             00003    41+R3       EQU   3                                                        00012000
+                             00004    42+R4       EQU   4                                                        00013000
+                             00005    43+R5       EQU   5                                                        00014000
+                             00006    44+R6       EQU   6                                                        00015000
+                             00007    45+R7       EQU   7                                                        00016000
+                             00008    46+R8       EQU   8                                                        00017000
+                             00009    47+R9       EQU   9                                                        00018000
+                             0000A    48+R10      EQU   10                                                       00019000
+                             0000B    49+R11      EQU   11                                                       00020000
+                             0000C    50+R12      EQU   12                                                       00021000
+                             0000D    51+R13      EQU   13                                                       00022000
+                             0000E    52+R14      EQU   14                                                       00023000
+                             0000F    53+R15      EQU   15                                                       00024000
+                                                                                                                         
+                                      55+* FLOATING POINT REGISTERS                                              00026000
+                                                                                                                         
+                             00000    57+F0       EQU   0                                                        00028000
+                             00002    58+F2       EQU   2                                                        00029000
+                             00004    59+F4       EQU   4                                                        00030000
+                             00006    60+F6       EQU   6                                                        00031000
+                                                                                                                         
+                                      62+* EXTENDED CONTROL REGISTERS                                            00033000
+                                                                                                                         
+                             00000    64+C0       EQU   0                                                        00035000
+                             00001    65+C1       EQU   1                                                        00036000
+                             00002    66+C2       EQU   2                                                        00037000
+                             00003    67+C3       EQU   3                                                        00038000
+                             00004    68+C4       EQU   4                                                        00039000
+                             00005    69+C5       EQU   5                                                        00040000
+                             00006    70+C6       EQU   6                                                        00041000
+                             00007    71+C7       EQU   7                                                        00042000
+                             00008    72+C8       EQU   8                                                        00043000
+                             00009    73+C9       EQU   9                                                        00044000
+                             0000A    74+C10      EQU   10                                                       00045000
+                             0000B    75+C11      EQU   11                                                       00046000
+                             0000C    76+C12      EQU   12                                                       00047000
+                             0000D    77+C13      EQU   13                                                       00048000
+                             0000E    78+C14      EQU   14                                                       00049000
+                             0000F    79+C15      EQU   15                                                       00050000
+1                                                                                                               PAGE    4
+-  LOC  OBJECT CODE    ADDR1 ADDR2  STMT   SOURCE STATEMENT                                       ASM 0201 14.01 08/29/02
+0                                     81+         POP   PRINT                                                    00051100
+                                      82          END                                                            TST00310
+1                                                  CROSS-REFERENCE                                              PAGE    5
+-SYMBOL    LEN   VALUE   DEFN    REFERENCES                                                       ASM 0201 14.01 08/29/02
+0E15      00001 00000000 00006  00007 00010                                                                              
+ E15EXIT  00004 00000026 00024  00017 00021                                                                              
+ PARMLIST 00001 00000000 00027  00013                                                                                    
+ RECADDR  00004 00000000 00028  00015                                                                                    
+ R0       00001 00000000 00038  00008 00024                                                                              
+ R1       00001 00000001 00039  00013                                                                                    
+ R12      00001 0000000C 00050  00008 00009 00010 00024                                                                  
+ R13      00001 0000000D 00051  00008 00019 00024                                                                        
+ R14      00001 0000000E 00052  00025                                                                                    
+ R15      00001 0000000F 00053  00007 00009 00011 00014 00018 00018 00022                                                
+ R2       00001 00000002 00040  00015 00016 00016 00019 00020                                                            
+1                                                  ASSEMBLER DIAGNOSTICS AND STATISTICS                         PAGE    6
+-                                                                                                 ASM 0201 14.01 08/29/02
+0NO STATEMENTS FLAGGED IN THIS ASSEMBLY                                                                                  
+ HIGHEST SEVERITY WAS    0                                                                                               
+ OPTIONS FOR THIS ASSEMBLY                                                                                               
+   ALIGN, ALOGIC, BUFSIZE(STD), NODECK, ESD, FLAG(0), LINECOUNT(55), LIST, NOMCALL, YFLAG, WORKSIZE(2097152)             
+   NOMLOGIC, NUMBER, OBJECT, NORENT, RLD, STMT, NOLIBMAC, TERMINAL, NOTEST, XREF(SHORT)                                  
+   SYSPARM()                                                                                                             
+ WORK FILE BUFFER SIZE/NUMBER = 7294/ 1                                                                                  
+ TOTAL RECORDS READ FROM SYSTEM INPUT         31                                                                         
+ TOTAL RECORDS READ FROM SYSTEM LIBRARY       57                                                                         
+ TOTAL RECORDS PUNCHED                         3                                                                         
+ TOTAL RECORDS PRINTED                       115                                                                         

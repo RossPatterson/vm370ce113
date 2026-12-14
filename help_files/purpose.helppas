@@ -1,0 +1,30 @@
+New Stanford Pascal                                       Stanford Pascal EXEC
+ 
+Purpose:
+ 
+The EXECs: PASCAL, PASCOMP, PASC370, PASLINK, PASRUN, and PASRUNS invoke the
+New Stanford Pascal compiler to compile programs written in the Pascal language
+first into P-Code (pass 1) and then into 370 machine code, including program
+listings and diagnostics and, if desired, ASSEMBLY listings.
+ 
+The language implemented is Standard Pascal with several significant
+enhancements, for example:
+ 
+- new simplified datatypes like CHAR(n), STRING(n) and DECIMAL(n,m)
+- many new functions, similar to IBM's Pascal VS
+- const declarations of structured types
+- initializations of variables
+- static definitions
+- WITH clause in record type definitions
+- separate compilation of modules with external procedures
+- calling external procedures written in FORTRAN or ASSEMBLER language
+- reading and writing of text or binary files using arbitrary DD names
+- command line parameters
+- Pascal call trace and output of Pascal variables in PASSNAP error handler
+ 
+For more information please refer to the documentation sites:
+ 
+- http://bernd-oppolzer.de/job9.htm
+- https://github.com/StanfordPascal/Pascal
+ 
+For help on any PASCAL topic, enter HELP PASCAL topic.

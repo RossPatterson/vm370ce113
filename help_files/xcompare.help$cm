@@ -1,0 +1,379 @@
+ 
+XCOMPARE  (Cornell MODULE)
+ 
+Use  the  XCOMPARE  command  to  compare  two  CMS  disk  files  of  fixed-  or
+variable-length format on a record-for-record  basis.  XCOMPARE reports records
+that do  not match exactly,  even when the only  dissimilarity is one  of case.
+Output about differences can  be displayed at the terminal, on  disk, or on the
+virtual printer.  XCOMPARE can also be used to produce an update file in CMS or
+OS format.  XCOMPARE can even update the  sequence numbers of a CMS update file
+or load a  user-written exit routine for special processing  (e.g., to generate
+"change bar" information).   XCOMPARE is more flexible and  powerful than IBM's
+COMPARE command.
+ 
+FORM:
++----------------------------------------------------------------------------+
+|                                                                            |
+| XCOMPARE fileid1 fileid2 [optional fileid's] [(options[) [exit-options]]]  |
+|                                                                            |
+|  Options:  [TERM] [DISK] [PRINT] [LISTALL] [COL mm-nn] [SEQ mm-nn]         |
+|            [SIZE {nnn|nnnK|nnnM}] [CMSUPD|OSUPD|UPDSEQ]                    |
+|            [SYNCOUNT nnn] [$anyname|$BARSCR|$BARMEMO]                      |
+|                                                                            |
+|  Exit-options:  for $BARSCR,   [RC n [char]]                               |
+|                 for $BARMEMO,  [CC|NOCC]                                   |
+|                                                                            |
++----------------------------------------------------------------------------+
+ 
+PARM:
+ 
+fileid1 and fileid2
+     are  the  file  identifiers  of  the files  to  be  compared.   All  three
+     identifiers  (filename, filetype,  and  filemode)  must be  specified  for
+     fileid1  and may  be  specified for  fileid2.   Alternatively for  fileid2
+     through fileid7,  an equal  sign (=)  may be  used in  any part(s)  of the
+     fileid to  indicate that  the preceding  value is  to be  taken.  For  any
+     fileid an  asterisk (*)  may be specified  for filename,  filetype, and/or
+     filemode to indicate that the default value is to be used.  Or a slash (/)
+     may be  specified to indicate  that the remainder of  the fileid is  to be
+     defaulted.  The  default for fileid1 is  "COMPARE SYSUT1 *";  for fileid2,
+     "COMPARE = *".
+ 
+fileid3
+     is the file  identifier of the synchronization control  file.  The default
+     is "XCOMPARE  CNTRL *",  which will be  used if found  and fileid3  is not
+     specified.   The synchronization  file contains  records  which may  occur
+     frequently in the files  to be compared (for example, ".SP  1" in a SCRIPT
+     file) and which are  not to be used as a  basis for resynchronization when
+     they occur within a group of  unequal records.  (See "XCOMPARE SAMPLCTL *"
+     for an example.)  An incomplete synchronization control file can result in
+     an artificially high  number of differences reported between  the files to
+     be compared.  (See also "2." in EXAMPLES.)
+ 
+fileid4
+     is the file identification of the listing file produced if the DISK option
+     is specified.  The default is "XCOMPARE LISTING A1".
+ 
+fileid5
+     is the file  identification of the update  file produced if the  CMSUPD or
+     OSUPD option is specified.  The default is "filename1 UPDATE A1".
+ 
+fileid6
+     is the file  identification of the old  (input) update file if  the UPDSEQ
+     option is specified.  The default is "filename1 OLDUPD *".
+ 
+fileid7
+     is the file identification  of the new (output) update file  if the UPDSEQ
+     option is specified.  The default is "filename1 NEWUPD A1".
+ 
+ 
+OPTIONS:
+ 
+TERM
+     specifies that the output is to be  typed on the user's terminal.  This is
+     the default, except when DISK, PRINT, CMSUPD, or OSUPD has been specified.
+ 
+DISK
+     specifies that the output  is to be written into a CMS  file on disk.  The
+     default  file identification  ("XCOMPARE LISTING  A1") may  be changed  by
+     specifying fileid4.
+ 
+PRINT
+     specifies that the output is to be printed on the virtual printer.
+ 
+LISTALL
+     specifies that  all records, rather than  unequal records only, are  to be
+     written to the output (terminal, disk, and/or printer).
+ 
+COL mm-nn
+     defines  specific  columns  to  be compared.   The  comparison  begins  at
+     position mm of each  record in both files.  The comparison  proceeds up to
+     and  including column  nn.  If  nn is  not specified,  the default  ending
+     position is the last character of each record (the logical record length).
+     The "-" is required and may not be preceded or followed by a blank.
+ 
+SEQ mm-nn
+     specifies  the column  numbers  containing the  sequence  numbers for  the
+     CMSUPD, OSUPD, or UPDSEQ options.  The  default is the first eight columns
+     for RECFM V  files and the last  eight columns for RECFM  F files (usually
+     73-80).
+ 
+SIZE nnn or SIZE nnnK or SIZE nnnM
+     may be  used to limit  the virtual storage  used for the  comparison.  The
+     more virtual  storage available, the  greater the  limit on the  number of
+     consecutive  unequal records  which  can be  processed.   By default,  the
+     program uses all available storage.
+ 
+CMSUPD
+     specifies that an update deck for the  CMS UPDATE command is to be written
+     to the  file specified by fileid5  (default "filename1 UPDATE  A1").  This
+     update deck may  be used to update file  1 to file 2.   No terminal output
+     will  appear, unless  the TERM  option is  specified.  (See  also "3."  in
+     EXAMPLES.)
+ 
+OSUPD
+     specifies that an update deck for the OS IEBUPDTX program is to be written
+     to the  file specified by fileid5  (default "filename1 UPDATE  A1").  This
+     update deck may  be used to update file  1 to file 2.   No terminal output
+     will  appear unless  the  TERM option  has  been  specified.  This  option
+     overrides the CMSUPD option, if both are given.
+ 
+UPDSEQ
+     specifies that  the sequence numbers  in an  old (input) update  deck read
+     from the file  specified by fileid6 (default "filename1 OLDUPD  *") are to
+     be updated  to produce  a new  (output) update  deck written  to the  file
+     specified by  fileid7 (default  "filename1 NEWUPD A1").   In this  file, a
+     sequence number  that includes  an "*" indicates  that XCOMPARE  could not
+     figure out a reasonable new sequence  number.  The old update deck applies
+     to the  source read  from file  1; the  new update  deck applies  the same
+     update to the source read from file  2.  The input source and update files
+     (files 1, 2, and 6) must conform to  the rules for the CMS UPDATE command.
+     (See also "4." in EXAMPLES.)
+ 
+SYNCOUNT
+     Normally, XCOMPARE resynchronizes  on the first matching  line following a
+     series of differences.  SYNCOUNT can be used to specify that more than one
+     consecutive  identical line  is required  in order  to resynchronize.   If
+     XCOMPARE  is used  to  compare  the following  two  files,  the output  is
+     misleading because  resynchronization occurs  on "Line  3" rather  than on
+     "Line 2" in File 2.  Specifying SYNCOUNT 2 corrects the problem.
+          File 1:                     File 2:
+          Line 1                      Line 1
+          Line 2                      Difference
+          Line 3                      Line 3
+          Line 4                      (Not Really)
+                                      Line 2
+                                      Line 3
+                                      Line 4
+     (See also "2." in EXAMPLES.)
+ 
+$anyname
+     specifies the name of a text file  which is dynamically loaded and invoked
+     by XCOMPARE  to perform  specialized formatting  functions instead  of the
+     standard XCOMPARE output.  See "Writing Exit  Routines" in XCOMPARE MEMO *
+     for a description of how to write your own exit routine.
+ 
+$BARSCR [RC n [char]]
+     specifies that  an output  file ("filename1 $BARSCR  A1") will  be created
+     which contains  SCRIPT revision code control  words (".RC n char,"  ".RC n
+     ON,"  and ".RC  n  OFF") that  show  how fileid1  was  modified to  create
+     fileid2.  The output file can be renamed and SCRIPTed to produce a file in
+     which the changed lines are marked by "char."  This option is intended for
+     use when  the contents  of fileid1 and  fileid2 include  SCRIPT formatting
+     control words.
+ 
+     $BARSCR supports  an option "RC  n [char]"  for setting the  revision code
+     number and  the revision  code character  (SLAC enhancement).   "n" is  an
+     integer between  1 and 99  that indicates  the current revision  level and
+     "char" is an optional, single, non-blank character that identifies changed
+     lines in the SCRIPTed output file.  "RC 1 |" is the default.  Note that RC
+     is not an option for XCOMPARE and must  follow the ")".  (See also "6." in
+     EXAMPLES and HELP SCRIPT RC.)
+ 
+     To  perform the  function, the  user  exit, $BARSCR  TEXT, is  dynamically
+     loaded and invoked.  (See also "Usage Note 5" in NOTES.)
+ 
+$BARMEMO  [CC|NOCC]
+     specifies that  an output file ("filename1  $BARMEMO A1") will  be created
+     that contains  change bars that  show how  fileid1 was modified  to create
+     fileid2.   This option  was originally  designed to  show changes  between
+     versions  of  MEMO files  but  can  be  useful  for almost  any  filetype.
+     $BARMEMO supports  an option  [CC|NOCC] for  specifying whether  the input
+     files  contain carriage  control  characters;  the  default  is NOCC.   To
+     specify CC:
+ 
+          XCOMPARE fileid1 fileid2 ($BARMEMO) CC
+ 
+     Note that CC is NOT an option for  XCOMPARE and must follow the ")".  (See
+     also "5." in EXAMPLES.)
+ 
+     To perform  this function,  the user exit,  $BARMEMO TEXT,  is dynamically
+     loaded and invoked.
+ 
+NOTES:
+ 
+Extensions:
+ 
+ 1.  The IBM COMPARE  program compares on a record-for-record  basis and cannot
+     deal with inserted or deleted records.   XCOMPARE can identify, within the
+     limits of  available storage, any number  of inserted or  deleted records.
+     The SYNCOUNT option and/or a synchronization  control file can be provided
+     to improve the quality and utility of the output.  For more information on
+     the comparison algorithm used, see "Algorithm" in XCOMPARE MEMO *.
+ 
+ 2.  The IBM  COMPARE program  requires identical  record formats  for the  two
+     files to be  compared.  This program imposes no  such restriction; records
+     are padded on the right with blanks where necessary.
+ 
+ 3.  Unlike COMPARE,  XCOMPARE can compare  two sequence-numbered CMS  files to
+     produce an  update file that  updates the first  file to the  second file.
+     The update  file is  in CMS UPDATE  command format  (CMSUPD option)  or OS
+     IEBUPDTX program format (OSUPD option).
+ 
+ 4.  Given two  CMS files with differences  in content and/or  sequence numbers
+     and an update file  which applies to the first file,  XCOMPARE can produce
+     an update file with the correct sequence numbers to apply the same changes
+     to the second file (UPDSEQ option).  Both update files must conform to the
+     rules for the CMS UPDATE command.
+ 
+ 5.  XCOMPARE can compare  two CMS files and provide  information regarding the
+     similarities and  differences to a  dynamically loaded, user  exit routine
+     that  can  perform  special processing  ($anyname  option).   $BARSCR  and
+     $BARMEMO, which generate change bar information for SCRIPT and MEMO files,
+     are examples provided by XCOMPARE's author.
+ 
+ 6.  XCOMPARE  has  more  flexibility  than  COMPARE  in  fileid  specification
+     ("fileid1  and fileid2")  and in  output destination  and contents  (DISK,
+     PRINT, and LISTALL options).
+ 
+Usage Notes:
+ 
+ 1.  To stop the  display of dissimilar records, use the  CMS Immediate command
+     HT.
+ 
+ 2.  If  a file  does not  exist on  a  specified disk,  that disk's  read-only
+     extensions are also searched.
+ 
+ 3.  The  amount  of  CPU  time required  to  resynchronize  after  a  mismatch
+     increases as the square of the number of consecutive inserted, deleted, or
+     replaced records.  Thus, it requires approximately 100 times more CPU time
+     to process 100 inserted records than  to process 10 inserted records.  The
+     amount of virtual storage required to successfully complete the comparison
+     is directly  proportional to the  maximum record  size and to  the maximum
+     number  of  consecutive  inserted,  deleted,  or  replaced  records.   See
+     "Algorithm"  and  "Synchronization  File"  in XCOMPARE  MEMO  *  for  more
+     information.
+ 
+ 4.  Certain comparison  problems which can not  be processed directly  by this
+     program can sometimes be converted to a suitable format using a relatively
+     simple conversion program.  For example, when processing free format text,
+     an inserted word or sentence might  cause an entire paragraph to mismatch.
+     An extremely simple SPITBOL (SNOBOL) program could be used to reformat the
+     text with  each sentence  beginning on a  new line;  in this  format, only
+     inserted, deleted,  or changed sentences would  appear in the  output.  Or
+     try the following CMS pipeline:
+ 
+          PIPE < INPUT SCRIPT * | SPLIT AFTER STRING /. / | > OUTPUT SCRIPT A
+ 
+     When preparing free format input (such as SCRIPT files), consider using an
+     input format suitable for XCOMPARE, should that ever become necessary.
+ 
+ 5.  Herb Weiner,  then of Cornell  University, wrote this  command, originally
+     named COMPARE, in 1975 and significantly enhanced it in 1978.  The command
+     was  broadly distributed  through the  Waterloo  VM Mods  Tape (Version  1
+     1978-87, Version 2 1987-today).  A variant of Version 1 also circulated on
+     the HEPVM tape.  Version  2 of the command came to  HEPVMx in 1992 through
+     Stanford  Linear   Accelerator  Center   (SLAC).   This   includes  SLAC's
+     enhancement of  the $BARSCR  option.  HEPVMx  stands for  an international
+     High Energy Physics VM - now with UNIX - collaboration.  See XCOMPARE MEMO
+     * for more information.
+ 
+ 
+Return Codes:
+ 
+     0  - Files are identical.
+     4  - Files are identical, but a warning has been issued.
+     8  - The files are not identical.
+     12 - The files are completely different; not a single match was found.
+     16 - Insufficient virtual storage to complete comparison.
+     20 - Unable to load exit routine.
+     24 - Identical fileid's specified.
+     28 - File not found.
+     32 - Value specified for SEQ option is greater than record size.
+     36 - Ending value of COL or SEQ option is less than starting value.
+     41 - Insufficient virtual storage to complete comparison.
+ 
+EXAMPLES:
+ 
+ 1.  To determine the changes between two files named TEST ASSEMBLE (one on the
+     A-disk and the second on the B-disk):
+ 
+          XCOMPARE TEST ASSEMBLE A = = B
+ 
+     Any records that do not match are displayed at the terminal.
+ 
+ 2.  To  reduce  the  number  of artificial  differences  detected  above  when
+     XCOMPARE resynchronized on a frequently occurring line:
+ 
+          XCOMPARE TEST ASSEMBLE A = = B ASM CNTRL A
+ 
+     The  third input  file,  ASM CNTRL  A,  contains  commonly used  Assembler
+     statements  that XCOMPARE  should  not  use for  resynchronization,  e.g.,
+     "SPACE" and "*".   (If a file XCOMPARE CNTRL  * is found, it  will be used
+     for resynchronization if the third input file is not specified.)
+ 
+     The SYNCOUNT option can  also be used, by itself or  in conjunction with a
+     synchronization  control   file,  to   reduce  the   number  of   spurious
+     differences, e.g.:
+ 
+          XCOMPARE TEST ASSEMBLE A = = B (SYNCOUNT 2
+ 
+ 3.  To create a  CMS update file named TESTOLD UPDATE A  that, when applied to
+     the file TESTOLD ASSEMBLE A, will result in the file TESTNEW ASSEMBLE A:
+ 
+          XCOMPARE TESTOLD ASSEMBLE A TESTNEW = =  (CMSUPD
+ 
+     The first two input files must contain sequence numbers.
+ 
+     You usually need to  edit a "$" onto the update  control statements in the
+     output file (TESTOLD  UPDATE A) to obtain sequence numbers  on the changed
+     records when the update is applied.
+ 
+ 4.  To make a  new version of an old update file (CMSHLQ  MIV1M010 G) to apply
+     to a new version of the source:
+ 
+          XCOMPARE CMSHLQ ASSEMBLE G = = A / / /  = MIV1M010 G (UPDSEQ
+ 
+     The output update file, CMSHLQ NEWUPD  A, contains sequence numbers on the
+     "./  I", "./  R", and  "./ D"  control statements  that apply  to the  new
+     version  of the  source, CMSHLQ  ASSEMBLE  A.  If  XCOMPARE cannot  assign
+     reasonable new  sequence numbers, it  puts an "*"  to their left.   In any
+     case, the new update file should be checked, and any corrections (e.g., to
+     the control statements) should be edited in before use.
+ 
+ 5.  To highlight  with change bars information that has  been modified between
+     two versions of a memo:
+ 
+          XCOMPARE TEKNEWS1 MEMO A TEKNEWS2 MEMO A ($BARMEMO
+ 
+     In these memos, column 1 does not contain carriage control characters.
+ 
+     The output  file, TEKNEWS1  $BARMEMO A,  has change  bars (|)  inserted in
+     column 1 where TEKNEWS1 was modified to make TEKNEWS2.
+ 
+ 6.  To generate SCRIPT revision code words for the second revision of a SCRIPT
+     file, using a control file, SCRIPT  NOMATCH G, that contains common SCRIPT
+     formatting words that should not be used for resynchronization:
+ 
+          XCOMPARE EQUIP2 SCRIPT C EQUIP3 = A SCRIPT NOMATCH G($BARSCR) RC 2 +
+ 
+     The output file,  EQUIP2 $BARSCR A, contains  the text of EQUIP3  SCRIPT A
+     plus ".RC  2 +"  at the  beginning of the  file to  set the  revision code
+     character  and ".RC  2 ON"  and ".RC  2 OFF"  around each  of the  changed
+     line(s) of text.
+ 
+     To display at your terminal the formatted version of the revised file with
+     changed lines indicated by a + at the left:
+ 
+          SCRIPT EQUIP2 $BARSCR
+ 
+ 
+The source and documentation for XCOMPARE can be found on the 191 disk
+belonging to the XCOMPARE userid.
+ 
+XCOMPARE CNTRL has been modified to include CMSLIB MACLIB so that it is
+possible to build XCOMPARE on VM/370 CMS without any changes but with
+warnings produced as result of the use of FORM=E file system macros.
+ 
+To build XCOMPARE:
+ 
+VMFASM XCOMPARE XCOMPARE
+LOAD XCOMPARE
+GENMOD XCOMPARE
+ 
+VMFASM $BARMEMO XCOMPARE
+ 
+VMFASM $BARSCR XCOMPARE
+ 
+Copy XCOMPARE MODULE, $BARMEMO TEXT and $BARSCR TEXT to the Y disk along
+with a copy of XCOMPARE SAMPLCTL renamed to XCOMPARE CNTRL.

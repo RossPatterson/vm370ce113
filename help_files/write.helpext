@@ -1,0 +1,46 @@
+WRITE                                             REXX Function Package Routine
+ 
+Use the WRITE external subroutine of REXX to write a record to a file.
+ 
+The  WRITE  external subroutine  does  not  return data  to  the  caller as  an
+external function would do, so the CALL instruction of REXX must be used:
+ 
++-----------------------------------------------------------------------------+
+| CALL WRITE fileid,data,record-number                                        |
++-----------------------------------------------------------------------------+
+ 
+where:
+ 
+fileid is  the filename, filetype,  and filemode  of the target  file; asterisk
+      may be specified for the filemode to force a search on all accessed disks
+ 
+data is the record to be written to the file
+ 
+record  number is  the number  of the  file record  to be  written, and  may be
+      omitted or specified as 0 if the "next"  record is to be written or -1 if
+      the "data" is to be appended at the end of the file
+ 
+The WRITE  external subroutine uses  less time  than an EXECIO  DISKW similarly
+used: EXECIO,  because of its  many uses,  spends more time  evaluating command
+arguments.
+ 
+An  explict OPEN  should  be done  if  the  file to  which  you're writing  has
+variable-length  records  longer  than  255  bytes.  For  further  information,
+enter---> HELP REXXEXT OPEN
+ 
+Extreme care  should be used in  setting the write  pointer to a record  in the
+middle of a file consisting of variable-length records.
+ 
+On return from the WRITE external subroutine, the variable RC will contain:
+ 
+ReturnCode  Meaning
+     0      normal completion
+    20      fileid contains an unacceptable character
+   100      no fileid specified
+   101      unacceptable fileid specified
+   102      unacceptable record number specified
+   110      specified "data" exceeds the file's record length
+   111      no data specified for write operation
+ 
+Any other return code is usually accompanied  by an error message issued by CMS
+to explain the problem.

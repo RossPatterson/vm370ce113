@@ -1,0 +1,4 @@
+ TEST: PROC OPTIONS(MAIN);                                                      
+ DISPLAY('The rabbit squeaks to the world.');                                   
+ RETURN;                                                                        
+ END;                                                                           

@@ -1,0 +1,40 @@
+PRINT                                             REXX Function Package Routine
+ 
+Use the PRINT external subroutine of REXX to send one line to your virtual
+printer.
+ 
+The PRINT external subroutine does not return data to the caller as an
+external function would do, so the CALL instruction of REXX must be used:
+ 
++-----------------------------------------------------------------------------+
+| CALL PRINT data                                                             |
+|      -or-                                                                   |
+| CALL PRINT cc,data                                                          |
++-----------------------------------------------------------------------------+
+ 
+where:
+ 
+cc  if specified, is a carriage control character (if not specified, a space is
+    sent as  carriage control);  if specified, cc must be exactly one character
+    in length
+ 
+data is the literal string or variable containing the line to be sent, and must
+    be 132 bytes or less in length
+ 
+The PRINT  external subroutine uses  less time than  EXECIO when the  latter is
+used for the same  purpose: EXECIO, because of its many  uses, spends more time
+evaluating the command arguments.
+ 
+Please note that this subroutine does  NOT close your virtual printer: once you
+finish sending  lines of print,  CP CLOSE 00E should  be issued to  release the
+print file for printing.
+ 
+On return from the PRINT external subroutine, the variable RC will contain:
+ 
+ReturnCode  Meaning
+     0      normal completion
+     1      subroutine called with an unacceptably large argument
+            (cc longer than 1, data longer than 132)
+     2      subroutine called with no arguments
+     3      subroutine called with a null (zero-length) argument
+     4      subroutine was unable to set a return code

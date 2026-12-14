@@ -1,0 +1,16 @@
++----------+------------------------------------------------------------------+ 
+| SET      | PAGEX     ON|OFF                                                 | 
++----------+------------------------------------------------------------------+ 
+                                                                                
+PAGEX ON | OFF                                                                  
+         controls the pseudo page fault portion of the VM/VS handshaking        
+         feature.  PAGEX ON or OFF should only be issued for a virtual machine  
+         that has the VM/VS handshaking feature active.  It can only be         
+         specified for a virtual machine that has the extended control mode     
+         (ECMODE) option.  PAGEX ON sets on the pseudo page fault portion of    
+         handshaking; PAGEX OFF sets it off.  When you log on to VM/370, PAGEX  
+         is set OFF.  Also, each time you IPL your virtual machine, PAGEX is    
+         set off.  If you want to use the pseudo page fault handling portion of 
+         handshaking, you must issue SET PAGEX ON after you load your operating 
+         system.                                                                
+                                                                                

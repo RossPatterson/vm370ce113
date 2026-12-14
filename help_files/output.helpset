@@ -1,0 +1,17 @@
+SET                                                       CMS Transient command 
+                                                                                
++----------+------------------------------------------------------------------+ 
+|          |                                                                  | 
+| SET      | OUTPUT [xx a]                                                    | 
+|          |                                                                  | 
++----------+------------------------------------------------------------------+ 
+                                                                                
+OUTPUT [xx a]                                                                   
+         sets a hexadecimal representation displayed at the terminal to be      
+         translated to a specified character.                                   
+                                                                                
+         OUTPUT xx a translates the specified hexadecimal representation xx to  
+         the specified character 'a' for all xx characters displayed at the     
+         terminal.                                                              
+                                                                                
+         OUTPUT returns all characters to their default translation.            

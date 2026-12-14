@@ -1,0 +1,24 @@
+PASC370                                                   Stanford Pascal EXEC
+ 
+Run the P-Code translator (Pass 2).
++----------+------------------------------------------------------------------+
+| PASC370  | pcodefile                                                        |
++----------+------------------------------------------------------------------+
+ 
+where:
+ 
+pcodefile
+          is the name of the P-Code object file to be translated to 370
+          machine code.  The file must have filetype PASCAL and must have a
+          RECFM F, fixed record format and LRECL 80, logical record length of
+          80.
+ 
+Usage:
+ 
+This command is normally not needed by the end user. It calls the compiler pass
+two only. It is called internally by the PASCAL EXEC.
+ 
+The result are listings and diagnose outputs and a file with the filetype of
+TEXT.
+ 
+For help on any PASCAL topic, enter HELP PASCAL topic.

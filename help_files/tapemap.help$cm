@@ -1,0 +1,229 @@
+TAPEMAP                                                   CMS Transient command
+ 
+Use the TAPEMAP command to describe the contents of a tape. The tape
+must be mounted on a tapedrive which is attached to the issuer's virtual
+machine. The format of the command is:
+ 
++-----------+--------------------------------------------------------+
+|           |                                                        |
+| TAPEMAP   | <parms...>                                             |
+|           |                                                        |
++-----------+--------------------------------------------------------+
+where "Parms" are:
+ 
+BBCopy=Yes      The BBCOPY parameter specifies how blocks containing errors are
+       ---      to be handled.  Specify NO to cause blocks that may contain
+       No       errors to be skipped by MAP=DATA, MAP=ALTDATA, and OUTPUT
+                parameter processing.  The default is YES.
+ 
+BBLimit=n       The BBLIMIT parameter specifies the number of input errors that
+        32      will be allowed.  TAPEMAP execution will terminate when the
+        --      specified number of recoverable errors have occurred.  The
+                default is 32.  Note that TAPEMAP may terminate before this
+                limit is reached if certain serious errors occur.
+ 
+BLKsize=n       The BLKSIZE parameter  is used to specify the block size of the
+                input and output files for OUTPUT parameter  processing.  If no
+                value is specified, the value from the file label or the
+                actual block size will be used.
+ 
+Blocks=n        The BLOCKS parameter  is used in conjunction with the MAP and
+       All      OUTPUT parameter s to specify the number of blocks from each file
+       Actual   to be processed.  Specify ALL or ACTUAL to process all blocks.
+       5        The default value is 5.
+       -
+ 
+BLP             The BLP parameter  will bypass label processing.  This will cause
+                labels to be treated as data files and the tape to be treated
+                as unlabeled.
+ 
+CC=None         The CC parameter specifies whether or not input records are
+   Yes          assumed to contain carriage control characters when processed
+   Ansi         by the OUTPUT parameter .  YES, ANSI, and ASA all indicate that
+   Asa          ANSI standard control characters are present.  IBM and M
+   Ibm          indicate that IBM machine codes are present.  The default is
+   M            taken from the tape labels for labeled tapes, otherwise the
+                default is NONE.
+ 
+Code=Ebcdic     The CODE parameter specifies the character set used when MAP=DATA
+     ------     or MAP=ALTDATA is specified.  The default is EBCDIC unless the
+     Ascii      tape contains ANS labels.
+ 
+Data=n          The DATA parameter is used in conjunction with the MAP=DATA and
+     All        MAP=ALTDATA parameters to limit the number of bytes of data
+     Actual     printed from each block.  Specify ALL or ACTUAL to print all
+     80         the data in the blocks.  The default value is 80.
+     --
+ 
+DATAFrom=n      The DATAFROM (or DFROM) parameter  is used in conjunction with the
+DFrom    0      MAP=DATA and MAP=ALTDATA parameter s to specify a starting point
+         -      for data printing within each block.  The default value is 0
+                (the start of the block).
+ 
+DENsity=200     The DENSITY parameter is used to specify the density of the input
+        556     tape, but is only meaningful when used with seven-track
+        800     drives.  Nine-track drives will automatically select the
+        1600    correct density if it is available on the drive.  On seven-
+        6250    track drives, TAPEMAP will attempt to determine the correct
+                density if the specified value is not correct.  Seven-track
+                drives support only 200, 556, and 800 bpi.  The actual density
+                of the tape will be determined and listed by TAPEMAP for both
+                seven and nine-track drives.
+ 
+DFrom=n         The DFROM parameter is the same as DATAFROM (described above).
+ 
+DIsk            The DISK parameter will cause the printed output to be directed
+                to a disk file named TAPEMAP LISTING.  The filemode is deter-
+                mined by the OUTFMODE parameter.
+ 
+Eot             The EOT parameter  will cause processing to stop when the logical
+---             end-of-tape is reached.  This is usually indicated by two
+                consecutive tape marks with no intervening data blocks (an
+                empty file).  EOT is the default.
+ 
+FOR=n           The FOR parameter specifies the number of files to be processed
+                by the MAP and OUTPUT parameters.  There is no default limit.
+                This parameter should be specified after the FROM parameter if both
+                are used.
+ 
+From=n          The FROM parameter specifies the first file on the tape to be
+     1          processed by the MAP and OUTPUT parameters.  The default is 1,
+     -          the first file.
+ 
+LEAVE           The LEAVE parameter causes the tape to be left at the end (or
+                wherever mapping stops) when TAPEMAP ends.  The default is
+                REWIND.  The NOREWIND parameter  affects tape positioning before
+                mapping.  REWIND and LEAVE affect the position after mapping.
+ 
+LINecount=n     The LINECOUNT parameter  specifies the number of data lines on
+          55    each page of output.  The number of lines printed on each page
+          --    is the LINECOUNT value plus five heading lines.  The default
+                is 55.
+ 
+LOng            The LONG parameter causes extended information to be listed from
+                tape labels.  The additional information includes the gener-
+                ation number and version, the name of the job that created the
+                file, and tape drive and system identification.
+ 
+LRecl=n         The LRECL parameter is used to specify the logical record length
+                of the input and output files for OUTPUT parameter  processing.
+                If no value is specified, TapeMap will select a value based on
+                any available label information, the BLKSIZE, and RECFM.
+ 
+Map=Labels      The MAP parameter is used to specify the type of printed map to
+    DSN         be produced.  LABELS will cause only data from tape labels to
+    Files       be printed.  DSN is similar to LABELS, but will stop
+    Blocks      processing after the header of the last file to be processed
+    Data        when limited by the THRU or FOR parameter .  FILES will cause a
+    Altdata     summary of each file to be printed (this includes block size
+                data, block counts, and an estimate of the length of each file
+                in feet).  BLOCKS will cause a description of the data blocks
+                to be printed.  DATA will cause data from the blocks to be
+                printed in both hexadecimal and character forms. ALTDATA will
+                cause data from the blocks to be printed in character form
+                with sixty-four characters per line.  The number of blocks
+                from each file printed is controlled by the BLOCKS parameter, and
+                the number of bytes of data printed from each block is
+                controlled by the DFROM and DATA parameters.  The default for IBM
+                and ANS labeled tapes is LABELS.  FILES is the default for
+                unlabeled tapes.
+ 
+NODETail        The NODETAIL parameter  will suppress the detailed listing of the
+                contents of files in CMS TAPE or VMFPLC2 format.  DETAIL is
+                the default.
+ 
+NODIsk          The NODISK parameter will suppress the creation of the TAPEMAP
+------          LISTING disk file.  This is the default.
+ 
+NOEOT           The NOEOT parameter will cause processing to continue after the
+                logical end-of-tape is encountered.  This may be useful for
+                unlabeled tapes that do not follow the normal end-of-tape
+                convention (two consecutive tape marks with no intervening
+                data blocks).  This parameter should be used carefully and only
+                when absolutely necessary.  The Operations Supervisor should
+                be notified when a job using this parameter is submitted, since
+                operator intervention may be required to prevent running the
+                tape off the reel.  The THRU parameter can be used to specify the
+                last file to be processed if the number of files actually on
+                the tape is known.
+ 
+NOPrint         The NOPRINT parameter will suppress spooled print output under
+                CMS.  NOPRINT is the default.
+ 
+NOREWind        The NOREWIND parameter suppresses the initial rewind of the tape.
+                When NOREWIND is specified mapping begins wherever the tape is
+                positioned.  This means that the file counts and length
+                estimates may be incorrect.  The NOREWIND parameter affects tape
+                positioning before mapping.  REWIND and LEAVE affect the
+                position after mapping.
+ 
+NOTerminal      The NOTERM parameter will suppress console output under CMS.
+ 
+NOType          NOTYPE is a synonym for NOTERMINAL.
+ 
+OUTFmode=fm     The OUTFMODE parameter supplies the filemode for the disk output
+         A1     files created for the DISK and OUTPUT parameters under CMS.  A
+         --     disk must be accessed at the specified mode.  The default is
+                A1.
+ 
+Output          The OUTPUT parameter will cause the data from the tape to be
+                formatted and sent to disk files named TAPEMAP FILEnnnn.
+                The BLKSIZE, CC, LRECL, and RECFM parameters and label information
+                (if available) are used to determine the output format.  BLKSIZE, CC,
+                and RECFM should reflect the actual format of the input file or there
+                may be undesirable results.  The filemode under CMS is determined by
+                the OUTFMODE parameter .
+ 
+Print           The PRINT parameter will cause printed output to be sent to
+                the spooled printer.
+ 
+Recfm=Auto      The RECFM parameter specifies the input and output record format
+      ----      to be used with processing for the OUTPUT parameter .  AUTO (or ?)
+      ?         will cause TapeMap to determine the format from the label
+      F         information (if present) or the data itself.  The default is
+      FB        AUTO.  Spanned records (VS and VBS) are not currently
+      V         supported.
+      VB
+ 
+REWind          The REWIND parameter causes the tape to be rewound after it is
+------          mapped.  REWIND is the default; see also the LEAVE parameter .
+                The NOREWIND parameter  affects tape positioning before mapping.
+                REWIND and LEAVE affect the position after mapping.
+ 
+Short           The SHORT parameter will cause abbreviated data to be printed
+-----           from tape labels.  This will include file number and name,
+                format, and the creation and expiration dates.  SHORT is the
+                default.  Specify LONG for additional information about each
+                file.
+ 
+TAPn            The TAPn parameter specifies the input tape unit. The default
+                is TAP1.
+ 
+TErminal        The TERMINAL parameter will cause printed output to be directed
+--------        to the console.  TERMINAL is the default.
+ 
+Through=n       The THRU parameter specifies the number of the last file on the
+Thru    Eot     tape to be processed.  The default value EOT will cause all
+        ---     files to the logical end-of-tape to be processed.
+        End
+        ---
+ 
+TO=n            The TO parameter is used to specify a limit for the number of
+   Eot          files processed.  The number of the last file processed will
+   ---          be one less than the TO parameter  value.  The default value EOT
+   End          will cause all files to the logical end-of-tape to be
+   ---          processed.
+ 
+TYpe            TYPE is a synonym for TERMINAL.
+ 
+Volume          The VOLUME (or VOLSER) parameter will cause only the tape
+Volser          density, format, and volume name (if any) to be printed.
+                Specifying this parameter will cause TapeMap to read only the
+                first block on the tape.
+ 
+Usage Notes
+ 
+1.    Refer to the "TapeMap User's Guide and Reference" (available from the
+      MANUAL command) for more information.
+ 
+2.    TapeMap was written by David Elbon at the University of Kentucky.

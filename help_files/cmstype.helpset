@@ -1,0 +1,11 @@
+SET                                                       CMS Transient command 
+                                                                                
++----------+------------------------------------------------------------------+ 
+|          |                                                                  | 
+| SET      | CMSTYPE HT|RT                                                    | 
+|          |                                                                  | 
++----------+------------------------------------------------------------------+ 
+                                                                                
+CMSTYPE HT | RT                                                                 
+         controls whether the output of commands issued during execution of a   
+         REXX EXEC is suppressed or displayed.                                  
