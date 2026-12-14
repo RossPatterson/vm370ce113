@@ -1,0 +1,96 @@
+/* Minidisk and file checksum tool for VM/370 Community Edition release builder. */
+/* Requires PLUNGER, PIPMOD, and OPTION LNKNOPAS. */
+
+Parse source . . MyName .
+Arg Userid Vaddr . '(' Operation .
+If Operation <> '' then Do
+    Signal on Error name Operation_Err
+    Signal value Operation
+End
+
+/* Read minidisk details and checkum the files on them. */
+ChecksumMDisks:
+'EXECUTIL FREEADDR 199'
+Pull FreeVAddr .
+'EXECUTIL FREEMODE Z'
+Pull FreeMode .
+
+Signal on Error name Main_Err
+
+VAddr = Right(VAddr, 3, '0')
+
+/* Checksum each file and then the list of checksums. */
+'PIPE (name ChecksumFiles)' ,
+    '  literal' Userid VAddr ,                  /* LinkAccRelDet needs input.*/
+    '| rexx (' MyName 'EXEC)' ,                /* Get and then drop the disk.*/
+        '( LinkAccRelDet' FreeVAddr FreeMode ,
+    '| spec /LISTFILE * */ 1 w3 nw ' ,          /* Build LISTFILE cmd.       */
+        '/( ISODATE LABEL NOHEADER/ nw' ,
+    '| command' ,                               /* Issue LISTFILE.           */
+    '| rexx (' MyName 'EXEC) ( AddFileChecksum' , /* Checksum the files.     */
+    '| sort w2' ,                               /* Sort by "*fn.ft".         */
+    '| >' Userid 'SUM' || VAddr 'A' ,           /* Write file for this disk. */
+    '| digest sha1' ,                           /* Checksum the whole list.  */
+    '| spec 1-* c2x 1 /*'Userid'.'VAddr'/ nw' ,  /* In 'shasum' style.       */
+    '| var DiskChecksumLine'                    /* Pass checksum out.        */
+
+'PIPE (name ChecksumMDisk)' ,
+    '  <' Userid 'SUMDISKS A' ,              /* Read list of disk checksums. */
+    '| nlocate /' || Userid || '.' || VAddr || '/' , /* Drop old copy of this*/
+    '| append var DiskChecksumLine' ,           /* Add new copy.             */
+    '| sort w2' ,                               /* Sort by "*userid.vaddr".  */
+    '| >' Userid 'CMSUT1 A'                     /* Write temp file.          */
+'COPY' Userid 'CMSUT1 A = SUMDISKS = (OLDD REPL' /*Replace disk checksum file*/
+'ERASE' Userid 'CMSUT1 A'                       /* Remove temp file.         */
+
+$RC = RC
+Signal off Error
+'SET CMSTYPE HT'
+'RELEASE' FreeMode
+'SET CMSTYPE RT'
+'CP DISCARD DETACH' FreeVAddr
+Exit $RC
+
+
+Main_Err:
+Say 'Error' RC 'in' MyName 'line' SigL':' SourceLine(SigL)
+Exit RC
+
+
+Operation_Err:
+Say 'Unknown operation:' Operation
+Exit 1
+
+
+/* Read file data details and add an MD5 checksum. */
+AddFileChecksum:
+Signal on Error name ACF_Err
+Do Forever
+    'PEEKTO LINE'                                /* Get LISTFILE line.        */
+    Parse var Line Fn Ft Fm .                    /* Just fileid.              */
+    'CALLPIPE (name AddFileChecksum)' ,
+        '  <' Fn Ft Fm ,                         /* Read file.                */
+        '| digest sha1' ,                        /* Checksum file data.       */
+        '| spec 1-* c2x 1 /*'Fn'.'Ft'/ nw' ,     /* In 'shasum' style.        */
+        '| *:'                                   /* Pass out.                 */
+    'READTO'
+End
+ACF_Err:
+Exit (RC <> 12) * RC
+
+
+/* Read minidisk details, and bracket downstream with LINK/ACCESS and RELEASE/DETACH. */
+LinkAccRelDet:
+Arg '(' . FreeVAddr FreeMode .
+Signal on Error name LARD_Err
+Do Forever
+    'PEEKTO LINE'
+    Parse var Line UserId VAddr .
+    Address COMMAND 'CP LINK' Userid VAddr FreeVAddr 'RR'
+    Address COMMAND 'ACCESS' FreeVAddr FreeMode '( MODE0'
+    'OUTPUT' UserId VAddr FreeMode
+    'READTO'
+    Address COMMAND 'RELEASE' FreeMode '( DET'
+End
+LARD_Err:
+Exit (RC <> 12) * RC

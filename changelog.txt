@@ -1,2 +1,3 @@
 VM/370 CE Builder Change Log
 ============================
+      - Add tools to checksum files.

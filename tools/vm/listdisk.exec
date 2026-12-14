@@ -1,0 +1,20 @@
+/* Minidisk listing tool for VM/370 Community Edition builder. */
+/* Requires PLUNGER and PIPMOD. */
+Arg DirFn DirFt DirFm .
+
+If DirFn = '' then DirFn = 'USER'
+If DirFt = '' then DirFt = 'DIRECT'
+'PIPE (end ? name ListDisk)'  ,
+    '  <' DirFn DirFt DirFm ,                 /* Read directory source file. */
+    '| strip leading' ,                         /* Remove leading blanks.    */
+    '| MDISK: nlocate 1.2 /MD/' ,               /* Skim out MDisk cards.     */
+    '| locate 1.1 /U/' ,                        /* Get User cards.           */
+    '| spec w2 1' ,                             /* Just the userid.          */
+    '| pad 9' ,                                 /* Pad to 8 plus a blank.    */
+    '| MERGE: juxtapose' ,                      /* Append vaddrs.            */
+    '| >' DirFn 'LISTDISK A' ,                  /* Write "userid vaddr".     */
+    '? MDISK:' ,                                /* Get MDisk cards.          */
+    '| spec w2 1' ,                             /* Just the vaddr.           */
+    '| pad left 3 0' ,                          /* 3 digits padded left.     */
+    '| MERGE:'                                  /* Pass to juxtapose.        */
+Exit RC
