@@ -1,3 +1,4 @@
 VM/370 CE Builder Change Log
 ============================
+      - Apply all help file updates from https://github.com/s390guy/vm370.
       - Add all help files from VM/370 CE 1.1.2.

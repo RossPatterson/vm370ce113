@@ -1,0 +1,14 @@
+CHECK380                                                            CMS MODULE
+ 
+Check for S/380 mode and sets the return code, as appropriate.
++-----------+----------------------------------------------------------------+
+| CHECK380  |                                                                |
++-----------+----------------------------------------------------------------+
+where:
+ 
+RC = 380
+         S/380 Mode enabled.
+ 
+RC = 370
+         S/380 Mode is not enabled.
+ 
