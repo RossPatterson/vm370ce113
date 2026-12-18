@@ -1,0 +1,6 @@
+*.exec      text linguist-language=REXX
+*.rexx      text linguist-language=REXX
+
+*.assemble  text linguist-language=Assembly
+*.copy      text linguist-language=Assembly
+*.macro     text linguist-language=Assembly
