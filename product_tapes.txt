@@ -3,3 +3,4 @@
 *
 
 *product userid file_count tape_filename
+brexx    CMSUSER 5 brexx

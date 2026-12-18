@@ -1,0 +1,44 @@
+/* Make the bREXX product tape. */
+Signal on Error
+
+/* 
+This script is invoked already logged in as CMSUSER with disks D-G empty
+and disk A empty except for the bREXX package VMARC files, and with the
+bREXX product tape already mounted.
+*/
+
+/* Unpack the package files. */
+'VMARC UNPK FILES    VMARC A * * A ( OLDDATE'
+'VMARC UNPK BREXXBIN VMARC A * * D ( OLDDATE'
+'VMARC UNPK BREXXSRC VMARC A * * E ( OLDDATE'
+'VMARC UNPK BRXHELP  VMARC A * * F ( OLDDATE'
+'EXPLOIT (BRXTOOLS) COPY &FN &FT E = = G (OLDDATE'
+'EXPLOIT (BRXTOOLS) ERASE &FN &FT E'
+'ERASE * VMARC A'
+
+/* Make the product tape. */
+/* File 1: Installation files. */
+'VMFPLC2 REW'
+'VMFPLC2 DUMP BREXX    MEMO     A (NOWTM DISK'
+'VMFPLC2 DUMP INSTPROD EXEC     A (NOWTM DISK'
+'VMFPLC2 WTM'
+/* File 2: Build-output files for MAINTC 193. */
+'VMFPLC2 DUMP *  *  D (NOWTM DISK'
+'VMFPLC2 WTM'
+/* File 3: Source files for MAINTC 393. */
+'VMFPLC2 DUMP *  *  E (NOWTM DISK'
+'VMFPLC2 WTM'
+/* File 4: Help files for MAINT 19D. */
+'VMFPLC2 DUMP *  *  F (NOWTM DISK'
+'VMFPLC2 WTM'
+/* File 5: Tools files for MAINTC 19C. */
+'VMFPLC2 DUMP *  *  G (NOWTM DISK'
+'VMFPLC2 WTM 2'
+
+Exit 0
+
+
+Error:
+Parse source . . Myname .
+Say 'Error' RC 'in' Myname 'line' SigL':' SourceLine(SigL)
+Exit RC

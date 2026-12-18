@@ -1,0 +1,44 @@
+/* Install the bREXX product tape. */
+
+/*
+This script must be invoked on userid MAINT with the tape positioned at
+bREXX file 2.
+*/
+
+Signal on Error
+
+/* Load the build-output files. */
+'LINK MAINTC 193 200 W'
+'ACCESS 200 Z ( ERASE'
+'VMFPLC2 LOAD * * Z ( DISK'
+'COPY NEWBREXX EXEC Z = = A (OLDDATE REPLACE'
+'RELEASE Z (DET'
+
+/* Load the source code. */
+'LINK MAINTC 393 200 W'
+'ACCESS 200 Z ( ERASE'
+'VMFPLC2 LOAD * * Z ( DISK'
+'RELEASE Z (DET'
+
+/* Load the help files. */
+'LINK MAINT 19D 200 W'
+'ACCESS 200 Z'
+'VMFPLC2 LOAD * * Z ( DISK'
+'RELEASE Z (DET'
+
+/* Load the tools. */
+'LINK MAINTC 19C 200 W'
+'ACCESS 200 Z ( ERASE'
+'VMFPLC2 LOAD * * Z ( DISK'
+'RELEASE Z (DET'
+
+/* Deploy the new bREXX. */
+'NEWBREXX'
+
+Exit 0
+
+
+Error:
+Parse source . . Myname .
+Say 'Error' RC 'in' Myname 'line' SigL':' SourceLine(SigL)
+Exit RC

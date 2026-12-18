@@ -1,3 +1,4 @@
 VM/370 CE Builder Change Log
 ============================
+      - Add package: bREXX.
       - Add tools for building product tapes.
